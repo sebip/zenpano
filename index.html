@@ -114,6 +114,7 @@
         <a href="./" data-t="nhome" aria-current="page">Home</a>
         <a href="dji-360-panorama.html" data-t="nguide">Guide</a>
         <a href="dji-360-settings.html" data-t="ntips">Shooting tips</a>
+        <a href="indexer.html" data-t="nindex">Indexer</a>
         <a class="triallink" href="#download" data-t="ntrial">Free trial</a>
         <a class="buylink" href="buy.html" data-t="nbuy">Buy a licence</a>
       </nav>
@@ -300,6 +301,11 @@
     </p>
   </section>
 
+  <div class="cta">
+    <p data-t="ixp">Already have hundreds of 360° photos? zenpano indexer (Windows) puts them on a map and turns them into virtual tours with floor plans.</p>
+    <p><a class="cardlink" href="indexer.html" data-t="ixa">See zenpano indexer →</a></p>
+  </div>
+
   <section id="download">
     <h2 data-t="dlh">Download and try it</h2>
     <p data-t="dlp">Free trial: no limit on panoramas, but each one carries a «zenpano · trial» watermark. A licence key removes it. A key is made for one device, a phone or a computer: open «Activate» in the app, copy the device code shown there and enter it on the buy page.</p>
@@ -405,7 +411,7 @@
     dlp: 'Probă gratuită: fără limită de panorame, dar fiecare iese cu un watermark «zenpano · trial». O cheie de licență îl scoate. Cheia se face pentru un singur dispozitiv, telefon sau calculator: deschizi «Activează» în aplicație, copiezi codul dispozitivului afișat acolo și îl introduci pe pagina de cumpărare.',
     price: 'Licența: 19 € pentru un dispozitiv (PC cu Windows sau telefon Android), 29 € pentru PC + telefon. O singură plată, fără abonament.',
     pricel: 'Cumpără o licență →', nbuy: 'Cumpără o licență', ntrial: 'Probă gratuită',
-    nhome: 'Acasă', nguide: 'Ghid', ntips: 'Sfaturi de fotografiere',
+    nhome: 'Acasă', nguide: 'Ghid', ntips: 'Sfaturi de fotografiere', nindex: 'Indexer',
     g1h: 'Povestea completă: de ce sfera DJI Fly iese moale și ce ai deja pe card',
     g1p: 'Unde stau cadrele originale pe cardul SD, cum merg DNG+ și închiderea cerului pe Android și Windows, și comparații din zboruri reale.',
     g1a: 'Citește ghidul →',
@@ -421,7 +427,9 @@
     sunp: 'Același zbor, aceeași vedere, cu fața spre soare. DJI Fly arde cerul până la alb; din cadrele RAW, zenpano păstrează norii și culoarea, iar orașul de dedesubt rămâne clar.',
     sunc: 'DJI Mini 2 · sfera DJI Fly, 4096 px lățime · zenpano din cadrele DNG, 16384 px lățime',
     lrh: 'Editezi întâi cadrele în Lightroom',
-    lrp: 'Pe Windows, zenpano lipește și cadrele editate în Lightroom Classic. Developezi un cadru, sincronizezi setările pe celelalte și le exporți cu plugin-ul zenpano: le salvează ca TIFF pe 16 biți, deschide zenpano și pornește lipirea. Când închizi zenpano, panorama terminată intră înapoi în catalog, ca JPG și, cu licență, ca TIFF pe 16 biți pentru editare mai departe. Plugin-ul vine cu descărcarea pentru Windows.'
+    lrp: 'Pe Windows, zenpano lipește și cadrele editate în Lightroom Classic. Developezi un cadru, sincronizezi setările pe celelalte și le exporți cu plugin-ul zenpano: le salvează ca TIFF pe 16 biți, deschide zenpano și pornește lipirea. Când închizi zenpano, panorama terminată intră înapoi în catalog, ca JPG și, cu licență, ca TIFF pe 16 biți pentru editare mai departe. Plugin-ul vine cu descărcarea pentru Windows.',
+    ixp: 'Ai deja sute de fotografii 360°? zenpano indexer (Windows) le pune pe hartă și le transformă în tururi virtuale cu planuri de etaj.',
+    ixa: 'Vezi zenpano indexer →'
   };
   var EN = {};
   document.querySelectorAll('[data-t]').forEach(function (n) { EN[n.dataset.t] = n.textContent; });

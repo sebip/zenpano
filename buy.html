@@ -71,13 +71,15 @@ header nav.main a:hover,header nav.main a:focus-visible,header nav.main a[aria-c
 header nav.main a.triallink{color:var(--teal); font-weight:600}
 header nav.main a.buylink{color:var(--accent); font-weight:600}
 .kicker{font-family:var(--display); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
+  h2.sect { margin: 44px 0 6px; font-size: 1.5rem; }
+  .how a + span { display: block; margin-top: 10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="brand" href="./">zenpano</a>
-    <div class="hright"><nav class="main" aria-label="Primary"><a href="./" data-t="nhome">Home</a><a href="dji-360-panorama.html" data-t="nguide">Guide</a><a href="dji-360-settings.html" data-t="ntips">Shooting tips</a><a href="./#download" class="triallink" data-t="ntrial">Free trial</a><a href="buy.html" class="buylink" data-t="nbuy" aria-current="page">Buy a licence</a></nav>
+    <div class="hright"><nav class="main" aria-label="Primary"><a href="./" data-t="nhome">Home</a><a href="dji-360-panorama.html" data-t="nguide">Guide</a><a href="dji-360-settings.html" data-t="ntips">Shooting tips</a><a href="indexer.html" data-t="nindex">Indexer</a><a href="./#download" class="triallink" data-t="ntrial">Free trial</a><a href="buy.html" class="buylink" data-t="nbuy" aria-current="page">Buy a licence</a></nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="ro" aria-pressed="false">RO</button>
@@ -95,7 +97,7 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
 
   <div class="done" id="done" hidden role="status">
     <h2 data-t="okh">Thank you, the payment went through</h2>
-    <p data-t="okp">Your licence key will arrive by e-mail, usually within a day. Paste it in «Activate» in zenpano. If nothing arrives in 48 hours, check spam and then write to us.</p>
+    <p data-t="okp">Your licence key will arrive by e-mail, usually within a day. Paste it in «Activate» in zenpano (or in zenpano indexer, for an indexer licence). If nothing arrives in 48 hours, check spam and then write to us.</p>
   </div>
 
   <div class="consent" id="consentbox">
@@ -131,9 +133,24 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
     </form>
   </div>
 
+  <h2 class="sect" id="indexer" data-t="ixs">zenpano indexer (Windows)</h2>
+  <p class="lede" data-t="ixl">A separate app with its own key: all your 360° photos on a map, virtual tours with floor plans, packages for clients. Its device code is in «Activate» in zenpano indexer.</p>
+  <div class="plans">
+    <form class="plan" data-plan="indexer" novalidate>
+      <h2 data-t="p3h">zenpano indexer · one PC</h2>
+      <div class="price">€29<small data-t="vat">VAT included in the EU</small></div>
+      <p data-t="p3p">One Windows PC. One payment, no subscription.</p>
+      <label><span data-t="codei">PC device code (from «Activate» in zenpano indexer, starts with W)</span>
+        <input type="text" name="code" autocomplete="off" spellcheck="false" placeholder="W1234-ABCDE" maxlength="16" aria-describedby="e3">
+      </label>
+      <p class="err" id="e3" aria-live="polite"></p>
+      <button class="btn" type="submit" data-t="buy3">Buy · €29</button>
+    </form>
+  </div>
+
   <div class="how">
-    <div><b data-t="w1h">Try first</b><span data-t="w1p">The trial has no limit on panoramas; only the watermark differs.</span> <a href="./#download" data-t="w1l">Download the free trial →</a></div>
-    <div><b data-t="w2h">Changed your phone or PC?</b><span data-t="w2p">Write to us with the new device code: a new key is free.</span></div>
+    <div><b data-t="w1h">Try first</b><span data-t="w1p">zenpano: the trial has no limit on panoramas; only the watermark differs.</span> <a href="./#download" data-t="w1l">Download the zenpano trial →</a><span data-t="w1q">zenpano indexer: the trial finds your whole archive; the first 15 scenes are fully active, and all you set up stays after activation.</span> <a href="indexer.html#download" data-t="w1m">Download the indexer trial →</a></div>
+    <div><b data-t="w2h">Changed your phone or PC?</b><span data-t="w2p">Write to us with the new device code, for zenpano or zenpano indexer: a new key is free.</span></div>
     <div><b data-t="w3h">Payment by Paddle</b><span data-t="w3p">Paddle.com is the reseller: it takes the payment, handles VAT and sends the receipt.</span></div>
   </div>
 
@@ -153,24 +170,30 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
     env: 'live',
     token: 'live_a7b3a55a268da082b8eb25bcbeb',          // client-side token: public by design
     price: { one: 'pri_01m6yh3j04tr61g4zy0j77cpmh',      // zenpano licence - 1 device, 19 EUR
-             both: 'pri_01m6yh5922cved0zxkt41259qn' }    // zenpano licence - PC + phone, 29 EUR
+             both: 'pri_01m6yh5922cved0zxkt41259qn',     // zenpano licence - PC + phone, 29 EUR
+             indexer: 'pri_01m8hfj6ct03vkjre23tcn5b9j' } // zenpano indexer licence - 1 PC, 29 EUR
   };
 
   var T = {
     ro: {
       sb: 'PAGINĂ DE TEST · Paddle sandbox · fără plăți reale. Card de test 4242 4242 4242 4242, orice dată viitoare, CVC 100.',
-      nhome: 'Acasă', nguide: 'Ghid', ntips: 'Sfaturi de fotografiere', ntrial: 'Probă gratuită', nbuy: 'Cumpără o licență',
+      nhome: 'Acasă', nguide: 'Ghid', ntips: 'Sfaturi de fotografiere', nindex: 'Indexer', ntrial: 'Probă gratuită', nbuy: 'Cumpără o licență',
       kicker: 'Pentru DJI Mini 2 · Mini 2 SE · Mini 4K · Mini 4 Pro · Mavic Air · în beta: Mini 3 · Mini 3 Pro · Air 3 · Air 2S · Mini 5 Pro · Mavic Pro',
       h1: 'Scoate watermark-ul: cumpără o cheie de licență',
       lede: 'O singură plată, fără abonament. Cheia merge fără internet și se face pentru dispozitivul tău, așa că avem nevoie de codul lui: deschide «Activează» în zenpano și copiază codul dispozitivului afișat acolo.',
       okh: 'Mulțumim, plata a trecut',
-      okp: 'Cheia de licență vine pe e-mail, de obicei în aceeași zi. O lipești în «Activează» în zenpano. Dacă nu vine în 48 de ore, uită-te în spam și apoi scrie-ne.',
+      okp: 'Cheia de licență vine pe e-mail, de obicei în aceeași zi. O lipești în «Activează» în zenpano (sau în zenpano indexer, pentru o licență de indexer). Dacă nu vine în 48 de ore, uită-te în spam și apoi scrie-ne.',
       p1h: 'Un dispozitiv', p1p: 'Un PC cu Windows sau un telefon Android.', vat: 'TVA inclus în UE',
       code: 'Codul dispozitivului (din «Activează»)', buy: 'Cumpără · 19 €',
       p2h: 'PC + telefon', p2p: 'Un PC cu Windows și un telefon Android: două chei.',
       codew: 'Codul PC-ului Windows (începe cu W)', codea: 'Codul telefonului Android (începe cu A)', buy2: 'Cumpără · 29 €',
-      w1h: 'Încearcă întâi', w1p: 'Proba nu are limită de panorame; diferă doar watermark-ul.', w1l: 'Descarcă versiunea de probă →',
-      w2h: 'Ți-ai schimbat telefonul sau PC-ul?', w2p: 'Scrie-ne cu noul cod de dispozitiv: cheia nouă e gratuită.',
+      ixs: 'zenpano indexer (Windows)', ixl: 'O aplicație separată, cu cheia ei: toate panoramele tale 360° pe hartă, tururi virtuale cu planul casei, pachete pentru clienți. Codul dispozitivului e în «Activează» din zenpano indexer.',
+      p3h: 'zenpano indexer · un PC', p3p: 'Un PC cu Windows. O singură plată, fără abonament.',
+      codei: 'Codul PC-ului (din «Activează» în zenpano indexer, începe cu W)', buy3: 'Cumpără · 29 €',
+      e_iw: 'zenpano indexer merge pe Windows: codul începe cu W.',
+      w1h: 'Încearcă întâi', w1p: 'zenpano: proba nu are limită de panorame; diferă doar watermark-ul.', w1l: 'Descarcă proba zenpano →',
+      w1q: 'zenpano indexer: proba găsește toată arhiva; primele 15 scene sunt complet active, iar tot ce lucrezi rămâne după activare.', w1m: 'Descarcă proba indexer-ului →',
+      w2h: 'Ți-ai schimbat telefonul sau PC-ul?', w2p: 'Scrie-ne cu noul cod de dispozitiv, pentru zenpano sau zenpano indexer: cheia nouă e gratuită.',
       w3h: 'Plata prin Paddle', w3p: 'Paddle.com e revânzătorul: încasează plata, se ocupă de TVA și trimite chitanța.',
       foot: 'zenpano este o aplicație independentă, neafiliată cu DJI. DJI, Mini și DJI Fly sunt mărci ale proprietarilor lor.',
       e_code: 'Codul are 10 caractere și începe cu W (Windows) sau A (Android), de exemplu W1234-ABCDE.',
@@ -185,6 +208,7 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
     en: {
       e_code: 'The code has 10 characters and starts with W (Windows) or A (Android), for example W1234-ABCDE.',
       e_w: 'The PC code starts with W.', e_a: 'The phone code starts with A.',
+      e_iw: 'zenpano indexer runs on Windows: the code starts with W.',
       e_pay: 'The payment could not start. Reload the page and try again.',
       e_cons: 'Please tick the box above to agree to immediate delivery of the key.',
       soonb: 'Available soon'
@@ -222,10 +246,10 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
   try {
     var given = normCode(new URLSearchParams(location.search).get('code'));
     if (given) {
-      var one = document.querySelector('form.plan [name=code]');
+      var one = document.querySelector(location.hash === '#indexer' ? 'form.plan[data-plan=indexer] [name=code]' : 'form.plan[data-plan=one] [name=code]');
       var both = document.querySelector('form.plan [name=' + (given[0] === 'W' ? 'codew' : 'codea') + ']');
       if (one) one.value = given;
-      if (both) both.value = given;
+      if (both && location.hash !== '#indexer') both.value = given;
     }
   } catch (e) {}
 
@@ -251,9 +275,12 @@ header nav.main a.buylink{color:var(--accent); font-weight:600}
       var err = f.querySelector('.err'), data = {}, bad = null;
       f.querySelectorAll('input').forEach(function (i) { i.removeAttribute('aria-invalid'); });
       err.textContent = '';
-      if (f.dataset.plan === 'one') {
+      if (f.dataset.plan === 'one' || f.dataset.plan === 'indexer') {
         var c = normCode(f.code.value);
-        if (!c) { bad = [f.code, 'e_code']; } else { data.device_code = c; f.code.value = c; }
+        if (!c) { bad = [f.code, 'e_code']; }
+        else if (f.dataset.plan === 'indexer' && c[0] !== 'W') { bad = [f.code, 'e_iw']; }
+        else { data.device_code = c; f.code.value = c; }
+        if (f.dataset.plan === 'indexer') data.product = 'indexer';
       } else {
         var w = normCode(f.codew.value), a = normCode(f.codea.value);
         if (!w) bad = [f.codew, 'e_code'];

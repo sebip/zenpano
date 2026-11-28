@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.">
+<title>zenpano indexer · 360° photo map, viewer &amp; offline virtual tours for Windows</title>
+<link rel="canonical" href="https://sebip.github.io/zenpano/indexer.html">
+<meta property="og:title" content="zenpano indexer: Your 360° photos on a map — and offline virtual tours, without a subscription">
+<meta property="og:description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.">
+<meta property="og:image" content="https://sebip.github.io/zenpano/img/indexer/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Same dusk palette, typography and one-column layout as index.html. */
+  :root{
+    color-scheme: dark;
+    --ground:#14161c; --surface:#1b1f27; --line:#2e3441;
+    --text:#e8eaf0; --dim:#98a1b2; --faint:#6b7486;
+    --accent:#f2a03d; --teal:#74d7d2;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --ui:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{background:var(--ground); color:var(--text); font-family:var(--ui); font-size:16px; line-height:1.55; margin:0}
+  .wrap{max-width:1080px; margin:0 auto; padding-inline:18px; padding-block:28px 64px; display:flex; flex-direction:column; gap:44px}
+  header{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .brand{font-family:var(--display); font-weight:700; font-size:24px; letter-spacing:-.01em; color:var(--text); text-decoration:none}
+  .brand:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:4px}
+  .lang{display:flex; gap:4px; border:1px solid var(--line); border-radius:8px; padding:3px}
+  .lang button{background:none; border:0; color:var(--dim); font:500 13px var(--mono); padding:4px 9px; border-radius:6px; cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent); color:#171009}
+  .lang button:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  .hright{display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+  header nav{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  header nav a{color:var(--dim); font:500 14px var(--display); text-decoration:none}
+  header nav a:hover,header nav a:focus-visible,header nav a[aria-current]{color:var(--text); text-decoration:underline}
+  header nav a.triallink{color:var(--teal); font-weight:600}
+  header nav a.buylink{color:var(--accent); font-weight:600}
+  footer{color:var(--faint); font-size:13px; border-top:1px solid var(--line); padding-top:16px}
+  footer nav{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:8px}
+  footer nav a{color:var(--dim)}
+
+  .hero{display:flex; flex-direction:column; gap:18px}
+  .kicker{font-family:var(--display); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
+  h1{font-family:var(--display); font-weight:700; font-size:clamp(30px,5.2vw,52px); line-height:1.08; letter-spacing:-.02em; margin:0; text-wrap:balance; max-width:22ch}
+  .lede{color:var(--dim); font-size:17px; max-width:62ch; margin:0}
+  .herobtns{display:flex; gap:10px; flex-wrap:wrap; margin:0}
+
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px 28px}
+  .fact{border-top:1px solid var(--line); padding-top:10px; min-width:0}
+  .fact b{display:block; font-family:var(--display); font-weight:600; font-size:16px}
+  .fact span{color:var(--dim); font-size:14.5px}
+
+  section h2{font-family:var(--display); font-weight:600; font-size:clamp(22px,3.2vw,30px); margin:0 0 8px; letter-spacing:-.01em; text-wrap:balance}
+  section > p{color:var(--dim); margin:0 0 18px; max-width:64ch}
+  section > p:last-child{margin-bottom:0}
+  .tlink{color:var(--teal)}
+  .tlink:focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:2px}
+
+  figure{margin:0; display:flex; flex-direction:column; gap:8px}
+  .shot{display:block; width:100%; max-width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:var(--surface)}
+  .pair{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:14px}
+  .pair figure{min-width:0}
+  figcaption{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint)}
+  .demo-action{margin:16px 0 0}
+
+  .kframe{width:100%; aspect-ratio:16/9; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+  .dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:4px}
+  .dlcard{border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--surface); display:flex; flex-direction:column; gap:12px; min-width:0}
+  .dlcard.pick{border-color:var(--accent)}
+  .dlcard h3{font-family:var(--display); font-weight:600; font-size:19px; margin:0}
+  .dlcard p{margin:0; color:var(--dim); font-size:14.5px}
+  .dlcard .btn{font-size:15px; padding:10px 18px}
+  .dlcard p.warn,.warn{color:var(--faint); font-size:12.5px; font-family:var(--mono); line-height:1.5}
+  .price{font-family:var(--display); font-weight:700; font-size:32px; line-height:1.05; color:var(--text)}
+  .price small{font:400 13.5px var(--ui); color:var(--dim); margin-left:8px}
+
+  .btn{display:inline-block; align-self:flex-start; background:var(--accent); color:#171009; font:600 16px var(--display); text-decoration:none; padding:12px 20px; border-radius:10px}
+  .btn.ghost{background:none; color:var(--teal); border:1px solid var(--line)}
+  .btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+
+  .faq{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+  .faq details{border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+  .faq summary{cursor:pointer; list-style:none; padding:14px 18px; font-family:var(--display); font-weight:600; font-size:16px; color:var(--text); display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; font-family:var(--mono); font-size:18px; color:var(--accent); flex:none; line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq summary:focus-visible{outline:2px solid var(--teal); outline-offset:-2px; border-radius:10px}
+  .faq details p{margin:0; padding:0 18px 16px; color:var(--dim); font-size:15px; max-width:66ch}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">zenpano</a>
+    <div class="hright">
+      <nav aria-label="Primary">
+        <a href="./" data-t="nstitch">Stitcher</a>
+        <a href="indexer.html" data-t="nindex" aria-current="page">Indexer</a>
+        <a class="triallink" href="#download" data-t="ntrial">Free trial</a>
+        <a class="buylink" href="buy.html" data-t="nbuy">Buy a licence</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-ro" data-lang="ro" aria-pressed="false">RO</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="kicker" data-t="kicker">Windows · Insta360 · GoPro Max · Ricoh Theta · Drones · 2:1 JPEGs · One .exe · Pay once</div>
+    <h1 data-t="h1">Your 360° photos on a map — and offline virtual tours, without a subscription</h1>
+    <p class="lede" data-t="lede">One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.</p>
+    <p class="herobtns"><a class="btn" href="#download" data-t="hb1">Free trial</a></p>
+    <figure>
+      <img class="shot" src="img/indexer/hero.jpg" loading="lazy" alt="zenpano indexer main window on Windows: map with grouped pins on the left and panorama cards with 360, variant, tour arrow and floor-plan badges on the right">
+      <figcaption><span data-t="heroc">Map with grouped pins on the left, cards with 360°, variant, tour and floor-plan badges on the right</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b data-t="f1h">One local .exe</b><span data-t="f1">Portable on Windows: no install, no account, no cloud.</span></div>
+    <div class="fact"><b data-t="f2h">360° cameras and drones</b><span data-t="f2">Finds tagged 360° JPEGs and untagged 2:1 exports across folders and network drives.</span></div>
+    <div class="fact"><b data-t="f3h">Tours and floor plans</b><span data-t="f3">Room names, arrows between rooms, info notes and a live orientation cone.</span></div>
+    <div class="fact"><b data-t="f4h">Package for a client</b><span data-t="f4">Export a standalone HTML .zip your client opens straight in a browser.</span></div>
+  </div>
+
+  <section>
+    <h2 data-t="tourh">Virtual tour and floor plan</h2>
+    <p data-t="tourp1">Give each panorama a room name, turn toward a doorway and place an arrow to the next room, or add «i» pins with short notes on details you want to point out. Upload one or more floor plan images and click to place each room on the plan.</p>
+    <p data-t="tourp2">As you look around, an orientation cone on the plan turns in real time to show where you are facing. It aligns automatically from your arrows to other rooms on the same plan, or with a click on a landmark such as a door or window. Your original photo files stay untouched.</p>
+    <figure>
+      <img class="shot" src="img/indexer/tour.jpg" loading="lazy" alt="360 viewer open inside an interior panorama showing a navigation arrow, an open info note and the floor plan panel on the right with room dots and an amber orientation cone">
+      <figcaption><span data-t="tourc">360° viewer with a tour arrow, an open note and the floor plan with its orientation cone</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="demo">
+    <h2 data-t="packh">Package for a client</h2>
+    <p data-t="packp1">Narrow the filters to the panoramas you want to share (up to 150 per package), enter a title and export a .zip with a self-contained index.html page. Your client unzips it and opens it straight from disk in any browser — no indexer, no server, no account — or you upload the folder to your own website.</p>
+    <p data-t="packp2">The package carries thumbnails, 360° views, your room names, tour arrows, notes and floor plans with orientation cones, plus a corner mini-plan or minimap and a bottom strip for rooms or nearby panoramas. No local disk paths are included, and visitors can switch between EN and RO.</p>
+    <figure>
+      <img class="shot" src="img/indexer/pack.jpg" loading="lazy" alt="Exported client package open in a browser: clean 360 panorama view with a corner mini-plan and a room strip along the bottom">
+      <figcaption><span data-t="packc">Exported client package in a browser: 360° tour, corner mini-plan and room strip</span></figcaption>
+    </figure>
+    <p class="demo-action"><a class="btn" href="demo-tour/index.html" target="_blank" rel="noopener" data-t="demobtn">Open the live demo tour →</a></p>
+  </section>
+
+  <section>
+    <h2 data-t="maph">Map, filters and panoramas without GPS</h2>
+    <p data-t="mapp1">Switch between street map and satellite, click a pin for a quick preview and «Open 360°», or jump from any card straight to its spot. Filter by date, camera, software, ISO, altitude, folder, room name or «only in the map area» so the list updates as you pan and zoom.</p>
+    <p data-t="mapp2">Panoramas without GPS — common from 360° cameras or re-exports — can be placed with a click on the map (one at a time, or the whole folder at once), by pasting coordinates, or matched by photo time against .gpx tracks from a phone or watch and DJI .srt files. Nothing is written to the files until you choose to.</p>
+    <div class="pair">
+      <figure>
+        <img class="shot" src="img/indexer/map.jpg" loading="lazy" alt="Satellite map with grouped panorama pins, an open pin popup with a thumbnail and Open 360 button, and the Esri attribution visible">
+        <figcaption><span data-t="mapc1">Satellite map with grouped pins and an open panorama preview</span></figcaption>
+      </figure>
+      <figure>
+        <img class="shot" src="img/indexer/place.jpg" loading="lazy" alt="Placing panoramas without GPS: top placement bar with coordinate input and the checkbox to place the rest of the folder at once">
+        <figcaption><span data-t="mapc2">Placing panoramas without GPS by click, coordinates or GPX / SRT track</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="varh">Grouped variants, writing GPS and KML</h2>
+    <p data-t="varp1">Multiple edits or re-exports of the same shot are grouped on a single card (×N). Inside the 360° viewer you can switch between variants while keeping the exact same viewing angle and mark the one you prefer (★), or tick «all variants» to show every file separately.</p>
+    <p data-t="varp2">With a licence, «Write locations into files» saves your hand-set locations into the JPEG EXIF GPS fields without re-encoding the image and keeping the file date (skipping files that already have GPS or extra metadata blocks that could be lost), and «Export KML» saves the shown located panoramas for Google Earth.</p>
+    <p><span data-t="varp3a">If you fly a DJI drone,</span> <a href="./" class="tlink" data-t="varp3l">zenpano (stitcher)</a> <span data-t="varp3b">builds full-resolution spheres and little planets from your card's frames; indexer recognizes little planets (*_tiny.jpg) saved next to panoramas and lets you open any sphere in it with «Send to zenpano».</span></p>
+    <figure>
+      <img class="shot" src="img/indexer/variants.jpg" loading="lazy" alt="360 viewer showing the Variants bar below the panorama with several edits of the same shot and the preferred version marked with a star">
+      <figcaption><span data-t="varc">Comparing grouped variants of the same panorama from the same viewing angle</span></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-t="privh">Local and private — and read-only on your network</h2>
+    <p data-t="privp1">Your photos stay on your disks and are not modified during indexing. The index, cached previews, floor plan copies, tour edits and licence live next to zenpano-indexer.exe — nothing from your archive is uploaded.</p>
+    <p data-t="privp2">The street and satellite map background comes from Esri and requires internet (and at most once a day the app refreshes its map keys from sebip.github.io, without sending archive data). Without internet, everything else still works: scanning, pins, list, filters, the 360° viewer, tours and floor plans.</p>
+    <p data-t="privp3">To browse from a phone or tablet on your local network, tick «Reachable from the network» before starting. From other devices the page is strictly read-only: viewing the map, filters and 360° tours works, while scanning, edits, exports and deleting are disabled.</p>
+  </section>
+
+  <!-- Video section: remove `hidden` on #video and uncomment the youtube-nocookie iframe with the real video ID once recorded. -->
+  <section id="video" hidden>
+    <h2 data-t="vh">See it in action</h2>
+    <p data-t="vp">From a folder of 360° JPEGs to a mapped archive, a virtual tour with a floor plan and a standalone client package.</p>
+    <!-- <iframe class="kframe" src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="zenpano indexer walkthrough on Windows" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+    <p style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px">
+      <a class="btn ghost" href="https://www.youtube.com/@zenpano" target="_blank" rel="noopener" data-t="vbc">All videos on YouTube</a>
+    </p>
+  </section>
+
+  <section id="download">
+    <h2 data-t="dlh">Free trial, licence and download</h2>
+    <p data-t="dlp1">Free trial: scanning finds your whole archive and shows the summary. The first 15 scenes are fully active (variants of the same shot share one slot); the rest appear as grey dots on the map and locked grey rows in the list. Virtual tours, floor plans, manual map placement and GPX/SRT sync all work in the trial.</p>
+    <p data-t="dlp2">Client packages exported in the trial carry a «zenpano indexer · trial» watermark and the «Made with zenpano indexer» footer (the 360° viewer inside the app stays clean). When you activate a licence, everything you worked on stays and every locked scene opens immediately without rescanning.</p>
+    <div class="dl">
+      <div class="dlcard">
+        <h3 data-t="dlwn">Windows · Free trial</h3>
+        <p data-t="dlwp">A single portable .exe, no install. Test on your own archive before buying.</p>
+        <a class="btn" href="https://github.com/sebip/zenpano-indexer/releases/latest" data-t="dlwb">Download for Windows</a>
+        <p class="warn" data-t="dlww1">Unsigned .exe: Windows SmartScreen may warn — click «More info» → «Run anyway».</p>
+        <p class="warn" data-t="dlww2">Keep it in a folder you can write to (not Program Files): the index, cache and licence stay next to the .exe.</p>
+        <p class="warn" data-t="dlww3">Works with already-exported 360° / 2:1 JPEGs (not raw camera files like .insv or .dng).</p>
+      </div>
+      <div class="dlcard pick">
+        <h3 data-t="lich">Licence · one Windows PC</h3>
+        <div class="price"><span>€29</span><small data-t="licpay">one-time payment, no subscription</small></div>
+        <p data-t="licp">Unlocks all scenes in your archive, removes the trial watermark from client packages (optional footer), and enables writing locations into files and KML export.</p>
+        <p><strong data-t="licunl">One payment: unlimited projects and client packages, no subscription and no fee per tour.</strong></p>
+        <a class="btn" href="buy.html#indexer" data-t="licbtn">Buy a licence</a>
+        <p class="warn" data-t="licact">Open «Activate» in the app, copy your computer's device code and enter it on the buy page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-t="faqh">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary data-t="q1">Which cameras work?</summary>
+        <p data-t="a1">Any 360° camera, drone or stitching tool that exports 2:1 JPEG panoramas — including Insta360, GoPro Max, Ricoh Theta and DJI drones. Files with a 360° panorama tag are confirmed automatically; untagged 2:1 JPEGs are detected too. Raw camera formats (.insv, .insp, .360, .dng) and TIFF files are skipped until exported as 2:1 JPEG.</p>
+      </details>
+      <details>
+        <summary data-t="q2">Does it work without internet?</summary>
+        <p data-t="a2">Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, without sending any archive data.)</p>
+      </details>
+      <details>
+        <summary data-t="q3">Where is my data stored?</summary>
+        <p data-t="a3">Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour arrows, notes and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing.</p>
+      </details>
+      <details>
+        <summary data-t="q4">What if I change my computer?</summary>
+        <p data-t="a4">A licence key is tied to one Windows PC, using the device code shown in «Activate». If you replace or reset your computer, write to us with the new device code and we will send a new key free of charge.</p>
+      </details>
+      <details>
+        <summary data-t="q5">Does it stitch panoramas too?</summary>
+        <p><span data-t="a5a">No — zenpano indexer works with already-stitched 360° / 2:1 JPEGs. If you fly a DJI drone and want to stitch the card's RAW (DNG) or JPG frames into a sharp 360° sphere, use</span> <a href="./" class="tlink" data-t="a5l">zenpano (stitcher)</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="Footer">
+      <a href="buy.html" data-t="nbuy2">Buy</a><a href="terms.html" data-t="nterms">Terms</a><a href="refund.html" data-t="nref">Refund policy</a><a href="privacy.html" data-t="npriv">Privacy</a><a href="https://www.youtube.com/@zenpano" target="_blank" rel="noopener">YouTube</a><a class="zp-mail" href="#" data-u="zenpanoapp" data-d="gmail.com"><span data-t="ncontact">Contact</span>: <span class="zp-addr">zenpanoapp (at) gmail.com</span></a>
+    </nav>
+    <span data-t="foot">zenpano is an independent app, not affiliated with DJI, Insta360, GoPro or Ricoh. All brand names are trademarks of their owners.</span>
+  </footer>
+</div>
+
+<script>
+  // language
+  var RO = {
+    nstitch: 'Stitcher',
+    nindex: 'Indexer',
+    ntrial: 'Probă gratuită',
+    nbuy: 'Cumpără o licență',
+    kicker: 'Windows · Insta360 · GoPro Max · Ricoh Theta · Drone · JPEG 2:1 · Un singur .exe · Plătești o dată',
+    h1: 'Panoramele tale 360° pe hartă și tururi virtuale offline, fără abonament',
+    lede: 'Un singur .exe pe Windows îți găsește panoramele 360° de pe disc, le pune pe hartă cu viewer 360° și exportă tururi virtuale HTML de sine stătătoare, cu săgeți, note și plan de etaj. Plătești o dată, fișierele rămân locale.',
+    hb1: 'Probă gratuită',
+    heroc: 'Harta cu pini grupați în stânga, cardurile cu ecusoane 360°, variante, tur și plan în dreapta',
+    f1h: 'Un singur .exe, local',
+    f1: 'Portabil pe Windows: fără instalare, fără cont, fără cloud.',
+    f2h: 'Camere 360° și drone',
+    f2: 'Găsește JPEG-uri 360° etichetate și exporturi 2:1 prin foldere și discuri de rețea.',
+    f3h: 'Tur și planul casei',
+    f3: 'Nume de camere, săgeți între încăperi, note și un con de orientare în timp real.',
+    f4h: 'Pachet pentru client',
+    f4: 'Exporți un .zip cu pagină HTML de sine stătătoare pe care clientul o deschide direct în browser.',
+    tourh: 'Turul virtual și planul casei',
+    tourp1: 'Dai fiecărei panorame un nume de cameră, privești spre ușă și pui o săgeată spre camera următoare, ori adaugi pini «i» cu note scurte pe detaliile de arătat. Încarci unul sau mai multe planuri de etaj și pui fiecare cameră pe plan cu un clic.',
+    tourp2: 'Când privești în jur, un con de orientare de pe plan se rotește în timp real și arată direcția privirii. Se aliniază automat din săgețile către alte camere de pe același plan sau cu un clic pe un reper, cum ar fi o ușă ori o fereastră. Fișierele foto originale rămân neatinse.',
+    tourc: 'Viewer 360° cu săgeată de tur, o notă deschisă și planul casei cu conul de orientare',
+    packh: 'Pachetul pentru client',
+    packp1: 'Restrângi filtrele la panoramele pe care vrei să le trimiți (cel mult 150 într-un pachet), pui un titlu și exporți un .zip cu o pagină index.html de sine stătătoare. Clientul îl dezarhivează și îl deschide direct de pe disc în orice browser — fără indexer, fără server, fără cont — sau urci folderul pe propriul site.',
+    packp2: 'Pachetul include miniaturi, previzualizări 360°, numele camerelor, săgețile de tur, notele și planurile cu con de orientare, plus un mini-plan sau o mini-hartă în colț și o bandă jos pentru camere ori panorame din apropiere. Nu conține căile de pe discul tău, iar vizitatorul poate comuta între EN și RO.',
+    packc: 'Pachetul pentru client deschis în browser: tur 360°, mini-plan în colț și banda de camere',
+    demobtn: 'Deschide turul demo live →',
+    maph: 'Harta, filtrele și panoramele fără GPS',
+    mapp1: 'Comuți între hartă stradală și satelit, dai clic pe un pin pentru previzualizare și «Deschide 360°» sau sari de pe orice card direct la locul lui. Filtrezi după dată, cameră, program, ISO, altitudine, folder, numele camerei ori «doar în zona hărții», ca lista să se actualizeze când miști harta.',
+    mapp2: 'Panoramele fără GPS — dese la camerele 360° sau la re-exporturi — le pui pe hartă cu un clic (una câte una ori tot folderul odată), lipind coordonate sau sincronizând după ora pozei cu trasee .gpx (telefon, ceas) și fișiere .srt DJI. Nimic nu se scrie în fișiere până nu alegi tu.',
+    mapc1: 'Harta satelit cu pini grupați și previzualizarea unei panorame',
+    mapc2: 'Plasarea panoramelor fără GPS cu clic, coordonate sau traseu GPX / SRT',
+    varh: 'Variante grupate, scriere GPS și KML',
+    varp1: 'Editările și re-exporturile aceleiași fotografii se grupează pe un singur card (×N). În viewer-ul 360° comuți între variante păstrând exact același unghi de vedere și o marchezi pe cea preferată (★), ori bifezi «toate variantele» ca să le vezi separat.',
+    varp2: 'Cu licență, «Scrie locurile în fișiere» salvează locurile puse manual în câmpurile EXIF GPS ale fișierelor JPEG fără recodificarea imaginii și păstrând data fișierului (sărind fișierele care au deja GPS ori metadate complexe ce s-ar putea pierde), iar «Export KML» salvează panoramele afișate cu loc pentru Google Earth.',
+    varp3a: 'Dacă zbori cu dronă DJI,',
+    varp3l: 'zenpano (stitcher)',
+    varp3b: 'face sfere la rezoluție mare și planete mici din cadrele de pe card; indexer-ul recunoaște planetele mici (*_tiny.jpg) de lângă panorame și îți permite să deschizi orice sferă în el cu «Trimite la zenpano».',
+    varc: 'Compararea variantelor grupate ale aceleiași panorame din același unghi de vedere',
+    privh: 'Local și privat — și accesibil doar pentru privit în rețeaua ta',
+    privp1: 'Pozele rămân pe discurile tale și nu sunt modificate la indexare. Indexul, previzualizările din cache, copiile planurilor, datele de tur și licența stau lângă zenpano-indexer.exe — nu se încarcă nimic din arhiva ta.',
+    privp2: 'Fundalul stradal și satelit al hărții vine de la Esri și cere internet (iar cel mult o dată pe zi programul își actualizează cheile hărții de pe sebip.github.io, fără să trimită date din arhivă). Fără internet, restul merge: scanarea, pinii, lista, filtrele, viewer-ul 360°, tururile și planurile.',
+    privp3: 'Ca să răsfoiești de pe telefon sau tabletă din rețeaua locală, bifezi «Accesibil din rețea» înainte să pornești programul. De pe alte dispozitive pagina e strict doar-privit: harta, filtrele și tururile 360° merg, iar scanarea, editările, exporturile și ștergerea sunt oprite.',
+    vh: 'Vezi cum merge',
+    vp: 'De la un folder cu JPEG-uri 360° la o arhivă pe hartă, un tur virtual cu plan de etaj și un pachet HTML pentru client.',
+    vbc: 'Toate videourile pe YouTube',
+    dlh: 'Probă gratuită, licență și descărcare',
+    dlp1: 'Probă gratuită: scanarea găsește toată arhiva și arată rezumatul. Primele 15 scene sunt complet active (variantele aceleiași poze împart un singur loc); restul apar ca puncte gri pe hartă și rânduri gri blocate în listă. Turul virtual, planul casei, plasarea pe hartă și potrivirea GPX/SRT merg și în probă.',
+    dlp2: 'Pachetele pentru client exportate în probă poartă un watermark «zenpano indexer · trial» și subsolul «Făcut cu zenpano indexer» (viewer-ul 360° din aplicație rămâne curat). După activare, tot ce ai lucrat rămâne și toate scenele blocate se deschid imediat, fără rescanare.',
+    dlwn: 'Windows · Probă gratuită',
+    dlwp: 'Un singur .exe portabil, fără instalare. Îl încerci pe propria arhivă înainte să cumperi.',
+    dlwb: 'Descarcă pentru Windows',
+    dlww1: '.exe nesemnat: Windows SmartScreen poate avertiza — alege «Mai multe informații» → «Rulează oricum».',
+    dlww2: 'Ține-l într-un folder în care poți scrie (nu în Program Files): indexul, cache-ul și licența stau lângă .exe.',
+    dlww3: 'Lucrează cu panorame JPEG 360° / 2:1 deja exportate (nu cu fișiere brute de cameră precum .insv sau .dng).',
+    lich: 'Licență · un singur PC cu Windows',
+    licpay: 'plată o singură dată, fără abonament',
+    licunl: 'O singură plată: proiecte și pachete pentru clienți nelimitate, fără abonament și fără taxă pe tur.',
+    licp: 'Deblochează toate scenele din arhivă, scoate watermark-ul de probă din pachetele pentru client (subsol opțional) și activează scrierea locurilor în fișiere și exportul KML.',
+    licbtn: 'Cumpără o licență',
+    licact: 'Deschide «Activează» în aplicație, copiază codul dispozitivului și introdu-l pe pagina de cumpărare.',
+    faqh: 'Întrebări frecvente',
+    q1: 'Ce camere merg?',
+    a1: 'Orice cameră 360°, dronă sau program de lipire care exportă panorame JPEG 2:1 — inclusiv Insta360, GoPro Max, Ricoh Theta și drone DJI. Fișierele cu etichetă de panoramă 360° sunt confirmate automat; sunt detectate și JPEG-urile 2:1 fără etichetă. Formatele brute de cameră (.insv, .insp, .360, .dng) și fișierele TIFF sunt sărite până le exporți ca JPEG 2:1.',
+    q2: 'Merge fără internet?',
+    a2: 'Da, cu excepția fundalului hărții. Scanarea, pinii, lista, filtrele, viewer-ul 360°, tururile virtuale, notele, planurile, potrivirea GPX/SRT și activarea licenței merg fără internet. Numai fundalul stradal și satelit al hărții vine de la Esri și cere conexiune la internet. (Cel mult o dată pe zi programul verifică și un fișier mic cu cheile hărții de pe sebip.github.io, fără să trimită date din arhivă.)',
+    q3: 'Unde stau datele?',
+    a3: 'Totul rămâne local, în folderul de lângă zenpano-indexer.exe: indexul, previzualizările din cache, copiile planurilor, locurile puse manual, săgețile de tur, notele și fișierul de licență. Ține programul într-un folder în care poți scrie, nu în Program Files. Folderele cu pozele originale nu sunt modificate la indexare.',
+    q4: 'Ce fac dacă schimb calculatorul?',
+    a4: 'O cheie de licență se face pentru un singur PC cu Windows, pe baza codului dispozitivului din «Activează». Dacă îți schimbi sau resetezi calculatorul, scrie-ne cu noul cod de dispozitiv și îți trimitem gratuit o cheie nouă.',
+    q5: 'Face și lipire?',
+    a5a: 'Nu — zenpano indexer lucrează cu panorame JPEG 360° / 2:1 deja lipite. Dacă zbori cu dronă DJI și vrei să lipești cadrele RAW (DNG) sau JPG de pe card într-o sferă 360° clară, folosește',
+    a5l: 'zenpano (stitcher)',
+    nbuy2: 'Cumpără',
+    nterms: 'Termeni',
+    nref: 'Politica de rambursare',
+    npriv: 'Confidențialitate',
+    ncontact: 'Contact',
+    foot: 'zenpano este o aplicație independentă, fără legătură cu DJI, Insta360, GoPro sau Ricoh. Toate numele de mărci aparțin proprietarilor lor.'
+  };
+  var EN = {};
+  document.querySelectorAll('[data-t]').forEach(function (n) { EN[n.dataset.t] = n.textContent; });
+  function lang(l) {
+    var T = l === 'ro' ? RO : EN;
+    document.querySelectorAll('[data-t]').forEach(function (n) { if (T[n.dataset.t]) n.textContent = T[n.dataset.t]; });
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    try { localStorage.setItem('zp-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { lang(b.dataset.lang); }); });
+  var start = 'en';
+  try { start = localStorage.getItem('zp-lang') || ((navigator.language || '').slice(0, 2) === 'ro' ? 'ro' : 'en'); } catch (e) {}
+  var h = (location.hash || '').slice(1).toLowerCase();
+  if (h === 'ro' || h === 'en') start = h;
+  if (start === 'ro') lang('ro');
+</script>
+<script src="mail.js" defer></script>
+<script data-goatcounter="https://zenpano.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

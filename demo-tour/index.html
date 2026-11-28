@@ -1,0 +1,1888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zenpano</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.min.css">
+<link rel="stylesheet" href="lib/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="lib/markercluster/MarkerCluster.Default.css">
+<link rel="stylesheet" href="lib/pannellum/pannellum.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, sans-serif; background: #14161a; color: #e8e8ea;
+    display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+  }
+  header {
+    padding: 10px 16px; background: #1c1f26; border-bottom: 1px solid #2a2e37;
+    display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap;
+  }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; color: #fff; }
+  header .stat { font-size: 12px; color: #9aa0ac; white-space: nowrap; }
+  .lang { display: flex; gap: 4px; margin-left: auto; }
+  .lang button {
+    background: none; border: 1px solid #353a45; color: #9aa0ac; border-radius: 4px;
+    padding: 3px 8px; cursor: pointer; font-size: 11px;
+  }
+  .lang button.on { background: #2a2e37; color: #fff; }
+  .btn {
+    background: #23262e; color: #e8e8ea; border: 1px solid #353a45; border-radius: 4px;
+    padding: 4px 10px; cursor: pointer; font-size: 12px;
+  }
+  .btn:hover { background: #2a2e37; }
+  main { flex: 1; display: flex; min-height: 0; }
+  #map-pane { flex: 1.3; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  #view-tabs {
+    display: flex; gap: 6px; padding: 6px 10px; background: #181b21;
+    border-bottom: 1px solid #2a2e37; overflow-x: auto; flex-shrink: 0;
+  }
+  .view-tab {
+    background: #23262e; color: #b8bcc4; border: 1px solid #353a45; border-radius: 4px;
+    padding: 4px 10px; cursor: pointer; font-size: 12px; white-space: nowrap;
+  }
+  .view-tab:hover { background: #2a2e37; color: #fff; }
+  .view-tab.active { background: #f59e0b; color: #14161a; border-color: #f59e0b; font-weight: 600; }
+  #map-area { flex: 1; min-width: 0; min-height: 0; position: relative; }
+  #map, #plan-view { position: absolute; inset: 0; }
+  #plan-view { background: #14161a; }
+  #list {
+    flex: 1; min-width: 320px; overflow-y: auto; padding: 10px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    align-content: start; gap: 8px;
+  }
+  .card {
+    cursor: pointer; border-radius: 6px; overflow: hidden; background: #1c1f26;
+    border: 1px solid #2a2e37; position: relative; transition: border-color .15s;
+  }
+  .card:hover { border-color: #4b5263; }
+  .card .thumb-box { position: relative; width: 100%; height: 105px; background: #0e1013; }
+  .card .thumb-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .meta { padding: 6px 8px; font-size: 11px; color: #9aa0ac; line-height: 1.35; }
+  .card .meta .name {
+    color: #e8e8ea; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 2px;
+  }
+  .card-actions { position: absolute; top: 5px; right: 5px; display: flex; gap: 4px; }
+  .map-btn {
+    font-size: 13px; line-height: 1;
+    background: rgba(20,22,26,.85); border: 1px solid #353a45; color: #e8e8ea;
+    border-radius: 4px; padding: 3px 5px; cursor: pointer;
+  }
+  .map-btn:hover { background: #2a2e37; }
+  #empty { grid-column: 1 / -1; text-align: center; color: #6b7280; padding: 40px 10px; font-size: 13px; }
+  #load-more {
+    grid-column: 1 / -1; padding: 10px; background: #23262e; color: #e8e8ea;
+    border: 1px solid #353a45; border-radius: 6px; cursor: pointer; font-size: 12px;
+  }
+  #load-more:hover { background: #2a2e37; }
+  footer {
+    padding: 9px 16px; background: #1c1f26; border-top: 1px solid #2a2e37;
+    font-size: 14px; font-weight: 500; color: #f59e0b; letter-spacing: .2px; text-align: center;
+  }
+  [hidden] { display: none !important; }
+  #viewer-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 1000;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #viewer-overlay.open { display: flex; }
+  #viewer {
+    width: 90vw; height: 80vh; max-width: 1400px; background: #0e1013;
+    border-radius: 6px; overflow: hidden; position: relative;
+  }
+  #viewer-pano { position: absolute; inset: 0; z-index: 1; }
+  .tour-hotspot {
+    width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .tour-hotspot-icon {
+    width: 30px; height: 30px; border-radius: 50%; background: rgba(20,22,26,.78);
+    border: 2.5px solid #fff; color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,.78), 0 0 0 1px rgba(0,0,0,.55);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s, border-color .15s, color .15s, background .15s;
+  }
+  .tour-hotspot:hover .tour-hotspot-icon, .tour-hotspot:focus-visible .tour-hotspot-icon {
+    border-color: #f59e0b; color: #f59e0b; background: rgba(20,22,26,.94); transform: scale(1.1);
+  }
+  .tour-hotspot-tip {
+    position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+    white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis;
+    padding: 4px 8px; border-radius: 4px; background: rgba(14,16,19,.92); color: #f3f4f6;
+    border: 1px solid #353a45; font-size: 12px; font-weight: 500; pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.55); opacity: 0; transition: opacity .12s;
+  }
+  .tour-hotspot:hover .tour-hotspot-tip, .tour-hotspot:focus-visible .tour-hotspot-tip { opacity: 1; }
+  .note-hotspot {
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .note-hotspot-icon {
+    width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.95);
+    border: 2px solid #14161a; color: #14161a;
+    box-shadow: 0 2px 8px rgba(0,0,0,.78), 0 0 0 1px rgba(0,0,0,.55);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .15s, background .15s, border-color .15s, color .15s;
+  }
+  .note-hotspot-tip {
+    position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: min(260px, 72vw); padding: 7px 10px; border-radius: 6px;
+    background: rgba(14,16,19,.95); color: #f3f4f6; border: 1px solid #474d5c;
+    font-size: 12px; line-height: 1.4; text-align: left;
+    box-shadow: 0 4px 14px rgba(0,0,0,.65);
+    pointer-events: none; opacity: 0; visibility: hidden;
+    transition: opacity .12s, visibility .12s;
+  }
+  .note-hotspot-text {
+    display: block; white-space: pre-line; overflow-wrap: break-word; word-break: break-word;
+  }
+  .note-hotspot-close {
+    display: none; position: absolute; top: 3px; right: 4px;
+    background: none; border: none; color: #9aa0ac;
+    font-size: 15px; line-height: 1; padding: 2px 5px; cursor: pointer; pointer-events: auto;
+  }
+  .note-hotspot-close:hover { color: #fff; }
+  .note-hotspot.open { z-index: 10; }
+  .note-hotspot.open .note-hotspot-icon, .note-hotspot:focus-visible .note-hotspot-icon {
+    background: #f59e0b; border-color: #14161a; color: #14161a; transform: scale(1.1);
+  }
+  .note-hotspot.open .note-hotspot-tip, .note-hotspot:focus-visible .note-hotspot-tip {
+    opacity: 1; visibility: visible;
+  }
+  .note-hotspot.open .note-hotspot-close { display: block; }
+  .note-hotspot.open .note-hotspot-text { padding-right: 16px; }
+  @media (hover: hover) and (pointer: fine) {
+    .note-hotspot:hover { z-index: 10; }
+    .note-hotspot:hover .note-hotspot-icon {
+      background: #f59e0b; border-color: #14161a; color: #14161a; transform: scale(1.1);
+    }
+    .note-hotspot:hover .note-hotspot-tip { opacity: 1; visibility: visible; }
+  }
+  .viewer-status {
+    position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; color: #d8dae0; font-size: 14px;
+    background: rgba(14,16,19,.72); pointer-events: none;
+  }
+  .viewer-status.error { color: #f0b0b0; }
+  #viewer-minimap {
+    position: absolute; top: 10px; right: 10px; z-index: 25;
+    background: #1c1f26; border: 1px solid #353a45; border-radius: 6px;
+    overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.55);
+  }
+  #viewer-minimap-canvas, #viewer-minimap-plan { width: 210px; height: 155px; background: #1c1f26; }
+  #viewer-minimap-plan { background: #14161a; }
+  #viewer-minimap.collapsed #viewer-minimap-canvas,
+  #viewer-minimap.collapsed #viewer-minimap-plan,
+  #viewer-minimap.collapsed #viewer-minimap-attr { display: none; }
+  #viewer-minimap-attr {
+    width: 210px; padding: 3px 6px; font-size: 9px; line-height: 1.25;
+    color: #b8bcc4; background: rgba(20, 22, 26, .94); border-top: 1px solid #2a2e37;
+    word-break: break-word;
+  }
+  #viewer-minimap-attr a { color: #93c5fd; text-decoration: none; }
+  #viewer-minimap-attr a:hover { text-decoration: underline; }
+  #viewer-minimap-toggle {
+    position: absolute; top: 5px; right: 5px; z-index: 500;
+    background: rgba(20,22,26,.88); color: #e8e8ea; border: 1px solid #444;
+    border-radius: 4px; padding: 2px 7px; font-size: 12px; line-height: 1.3; cursor: pointer;
+  }
+  #viewer-minimap-toggle:hover { background: #2a2e37; }
+  #viewer-minimap.collapsed #viewer-minimap-toggle {
+    position: static; display: inline-flex; align-items: center; gap: 4px;
+    border: none; background: #1c1f26; padding: 5px 9px; font-size: 11px;
+  }
+  #viewer-minimap.collapsed #viewer-minimap-toggle:hover { background: #2a2e37; }
+  #viewer-minimap .leaflet-control-zoom a {
+    width: 22px; height: 22px; line-height: 22px; font-size: 14px;
+    background: rgba(20,22,26,.88); color: #e8e8ea; border-color: #444;
+  }
+  #viewer-minimap .leaflet-control-zoom a:hover { background: #2a2e37; }
+  #viewer-minimap .leaflet-top.leaflet-left { top: 5px; left: 5px; }
+  #viewer-minimap .leaflet-control-zoom { margin: 0; border-color: #444; }
+  #viewer-nearby {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 15;
+    background: linear-gradient(to top, rgba(14,16,19,.92), rgba(14,16,19,.74));
+    border-top: 1px solid rgba(255,255,255,.08); padding: 6px 10px 8px;
+  }
+  .nearby-title {
+    font-size: 11px; color: #9aa0ac; margin-bottom: 5px; font-weight: 500;
+  }
+  .nearby-list {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; padding-bottom: 2px;
+  }
+  .nearby-card {
+    flex: 0 0 auto; width: 92px; padding: 0; background: #1c1f26; color: #e8e8ea;
+    border: 1px solid #353a45; border-radius: 5px; overflow: hidden; cursor: pointer;
+    text-align: left; transition: border-color .15s;
+  }
+  .nearby-card:hover { border-color: #f59e0b; }
+  .nearby-card.active { border-color: #f59e0b; background: #262118; box-shadow: 0 0 0 1px #f59e0b; }
+  .nearby-card.active .nearby-meta { color: #fef3c7; font-weight: 600; }
+  .nearby-card img { width: 100%; height: 42px; object-fit: cover; display: block; background: #0e1013; }
+  .nearby-card .nearby-meta {
+    padding: 3px 5px; font-size: 10px; color: #d8dae0; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; text-align: center;
+  }
+  #viewer-info {
+    color: #d8dae0; font-size: 12px; padding: 8px 16px; text-align: center;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
+  }
+  #viewer-close {
+    position: absolute; top: 14px; right: 20px; z-index: 10; font-size: 28px; color: #fff;
+    cursor: pointer; background: rgba(20,22,26,.65); border: 1px solid #444; border-radius: 50%;
+    width: 40px; height: 40px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  }
+  #viewer-close:hover { background: rgba(40,44,52,.9); }
+  .viewer-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; font-size: 22px; color: #fff;
+    cursor: pointer; background: rgba(20,22,26,.65); border: 1px solid #444; border-radius: 50%;
+    width: 44px; height: 44px; line-height: 1;
+  }
+  .viewer-nav:hover { background: rgba(40,44,52,.9); }
+  .viewer-nav:disabled { opacity: .25; cursor: default; }
+  .viewer-nav:disabled:hover { background: rgba(20,22,26,.65); }
+  #viewer-prev { left: 16px; }
+  #viewer-next { right: 16px; }
+  .leaflet-container { background: #1c1f26; }
+  .map-notice {
+    background: rgba(28, 31, 38, .92); color: #b8bcc4; border: 1px solid #353a45;
+    border-radius: 5px; padding: 5px 10px; font-size: 12px; line-height: 1.35;
+    max-width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  .marker-cluster span { color: #1c1f26; font-weight: 600; }
+  .popup-box img { width: 180px; max-width: 100%; display: block; border-radius: 4px; margin-bottom: 6px; }
+  .popup-box .popup-title { font-weight: 600; font-size: 12px; margin-bottom: 2px; word-break: break-word; }
+  .popup-box .popup-meta { font-size: 11px; color: #555; margin-bottom: 6px; }
+  .popup-box button {
+    font-size: 12px; padding: 4px 10px; cursor: pointer;
+    background: #1c1f26; color: #e8e8ea; border: 1px solid #353a45; border-radius: 4px;
+  }
+  .popup-box button:hover { background: #2a2e37; }
+  @media (max-width: 820px) {
+    body { height: auto; min-height: 100vh; min-height: 100dvh; }
+    main { flex-direction: column; }
+    #map-pane { flex: none; height: 45vh; height: 45dvh; min-height: 240px; }
+    #list { flex: 1; min-width: 0; overflow-y: visible; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    #viewer { width: 100vw; height: 74vh; height: 74dvh; border-radius: 0; }
+    #viewer-prev { left: 8px; }
+    #viewer-next { right: 8px; }
+    #viewer-close { top: 10px; right: 10px; }
+    #viewer-minimap { top: 8px; right: 8px; }
+    #viewer-minimap-canvas, #viewer-minimap-plan { width: 148px; height: 96px; }
+    #viewer-minimap-attr { width: 148px; font-size: 8px; padding: 2px 5px; }
+    #viewer-nearby { padding: 4px 8px 6px; }
+    .nearby-title { margin-bottom: 4px; }
+    .nearby-card { width: 82px; }
+    .nearby-card img { height: 34px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="pack-title">zenpano</h1>
+  <span class="stat" id="pack-stat"></span>
+  <div class="lang">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ro">RO</button>
+  </div>
+</header>
+<main>
+  <div id="map-pane">
+    <div id="view-tabs" hidden></div>
+    <div id="map-area">
+      <div id="map"></div>
+      <div id="plan-view" hidden></div>
+    </div>
+  </div>
+  <div id="list"></div>
+</main>
+<footer data-t="footer"></footer>
+
+<div id="viewer-overlay">
+  <button type="button" id="viewer-close" data-t-title="close">&times;</button>
+  <button type="button" id="viewer-prev" class="viewer-nav" data-t-title="prev">&#10094;</button>
+  <button type="button" id="viewer-next" class="viewer-nav" data-t-title="next">&#10095;</button>
+  <div id="viewer">
+    <div id="viewer-pano"></div>
+    <div id="viewer-minimap" hidden>
+      <button type="button" id="viewer-minimap-toggle"></button>
+      <div id="viewer-minimap-canvas"></div>
+      <div id="viewer-minimap-plan" hidden></div>
+      <div id="viewer-minimap-attr" hidden></div>
+    </div>
+    <div id="viewer-nearby" hidden></div>
+  </div>
+  <div id="viewer-info">
+    <button type="button" id="viewer-back" class="btn" hidden></button>
+    <span id="viewer-meta"></span>
+    <button type="button" id="viewer-show-map" class="btn" hidden></button>
+  </div>
+</div>
+
+<script src="lib/leaflet/leaflet.min.js"></script>
+<script src="lib/markercluster/leaflet.markercluster.js"></script>
+<script src="lib/pannellum/pannellum.js"></script>
+<script src="data.js"></script>
+<script>
+const DATA = window.ZP_DATA || { title: '', created: '', lang: 'en', panoramas: [] };
+const PANORAMAS = Array.isArray(DATA.panoramas) ? DATA.panoramas : [];
+const PLANS = Array.isArray(DATA.plans) ? DATA.plans : [];
+const MAP_KEY = (typeof DATA.mapKey === 'string') ? DATA.mapKey.trim() : '';
+
+// Interface strings in English and Romanian.
+const T = {
+  en: {
+    default_title: '360° Panoramas',
+    pano_one: '{n} panorama',
+    pano_many: '{n} panoramas',
+    map_streets: 'Map',
+    map_sat: 'Satellite',
+    map_bg_unavail: 'Map background unavailable right now; the pins still work.',
+    tab_map: 'Map',
+    unknown_date: 'unknown date',
+    open360: 'Open 360°',
+    show_map: 'Show on map',
+    show_map_title: 'Center the map on this panorama',
+    show_plan: 'Show on plan',
+    show_plan_title: 'Center the floor plan on this panorama',
+    loading: 'Loading …',
+    load_error: 'Could not load the panorama image.',
+    empty: 'No panoramas in this package.',
+    load_more: 'Load more ({a}/{b})',
+    close: 'Close',
+    prev: 'Previous',
+    next: 'Next',
+    back: '← Back',
+    back_title: 'Return to the previous panorama',
+    nearby: 'Nearby',
+    rooms: 'Rooms',
+    same_spot: 'same spot',
+    minimap_label: 'Map',
+    minimap_collapse: 'Collapse map',
+    minimap_expand: 'Expand map',
+    minimap_plan_label: 'Plan',
+    minimap_plan_collapse: 'Collapse plan',
+    minimap_plan_expand: 'Expand plan',
+    dir_n: 'N',
+    dir_ne: 'NE',
+    dir_e: 'E',
+    dir_se: 'SE',
+    dir_s: 'S',
+    dir_sw: 'SW',
+    dir_w: 'W',
+    dir_nw: 'NW',
+    footer: 'Made with zenpano indexer',
+  },
+  ro: {
+    default_title: 'Panorame 360°',
+    pano_one: '{n} panoramă',
+    pano_many: '{n} panorame',
+    pano_de: '{n} de panorame',
+    map_streets: 'Hartă',
+    map_sat: 'Satelit',
+    map_bg_unavail: 'Fundalul hărții nu e disponibil acum; pinii merg.',
+    tab_map: 'Hartă',
+    unknown_date: 'dată necunoscută',
+    open360: 'Deschide 360°',
+    show_map: 'Arată pe hartă',
+    show_map_title: 'Centrează harta pe această panoramă',
+    show_plan: 'Arată pe plan',
+    show_plan_title: 'Centrează planul pe această panoramă',
+    loading: 'Se încarcă …',
+    load_error: 'Imaginea panoramei nu a putut fi încărcată.',
+    empty: 'Nicio panoramă în acest pachet.',
+    load_more: 'Încarcă mai multe ({a}/{b})',
+    close: 'Închide',
+    prev: 'Precedenta',
+    next: 'Următoarea',
+    back: '← Înapoi',
+    back_title: 'Înapoi la panorama anterioară',
+    nearby: 'În apropiere',
+    rooms: 'Camere',
+    same_spot: 'același loc',
+    minimap_label: 'Hartă',
+    minimap_collapse: 'Restrânge harta',
+    minimap_expand: 'Extinde harta',
+    minimap_plan_label: 'Plan',
+    minimap_plan_collapse: 'Restrânge planul',
+    minimap_plan_expand: 'Extinde planul',
+    dir_n: 'N',
+    dir_ne: 'NE',
+    dir_e: 'E',
+    dir_se: 'SE',
+    dir_s: 'S',
+    dir_sw: 'SV',
+    dir_w: 'V',
+    dir_nw: 'NV',
+    footer: 'Făcut cu zenpano indexer',
+  },
+};
+
+let LANG = (DATA.lang === 'ro' || DATA.lang === 'en') ? DATA.lang : 'en';
+
+function t(key, vars) {
+  let s = T[LANG][key] ?? T.en[key] ?? key;
+  if (vars) for (const k in vars) s = s.split(`{${k}}`).join(vars[k]);
+  return s;
+}
+
+// Romanian uses "de panorame" for numbers whose last two digits are 0 or >= 20.
+function formatCount(n) {
+  if (n === 1) return t('pano_one', { n });
+  const r = n % 100;
+  if (LANG === 'ro' && n !== 0 && !(r >= 1 && r <= 19)) return t('pano_de', { n });
+  return t('pano_many', { n });
+}
+
+function hasCoords(p) {
+  return typeof p.lat === 'number' && typeof p.lon === 'number' && Number.isFinite(p.lat) && Number.isFinite(p.lon);
+}
+
+function hasAlt(p) {
+  return typeof p.alt === 'number' && Number.isFinite(p.alt);
+}
+
+function findPano(id) {
+  return PANORAMAS.find(x => x.id === id);
+}
+
+function findPlan(id) {
+  return PLANS.find(pl => pl.id === id) || null;
+}
+
+function hasPlanSpot(p) {
+  return Boolean(p && p.plan && Number.isFinite(p.plan.x) && Number.isFinite(p.plan.y) && findPlan(p.plan.id));
+}
+
+function hasAnyCoords() {
+  return PANORAMAS.some(hasCoords);
+}
+
+function displayName(p) {
+  return (p && (p.label || p.name)) || '';
+}
+
+function normalizeYaw(deg) {
+  return (((Number(deg) + 180) % 360) + 360) % 360 - 180;
+}
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  const titleText = DATA.title || t('default_title');
+  document.title = titleText;
+  document.getElementById('pack-title').textContent = titleText;
+  const statParts = [formatCount(PANORAMAS.length)];
+  if (DATA.created) statParts.push(DATA.created);
+  document.getElementById('pack-stat').textContent = statParts.join('  •  ');
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  document.querySelector('footer').style.display = DATA.footer === false ? 'none' : '';
+  for (const el of document.querySelectorAll('[data-t-title]')) el.title = t(el.dataset.tTitle);
+  for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', b.dataset.lang === LANG);
+}
+
+let map = null;
+let baseLayers = null;
+let layerControl = null;
+let activeLayerKey = 'streets';
+let markers = null;
+const markerById = new Map();
+
+let planMap = null;
+const planMarkerById = new Map();
+let activeMainTab = { type: 'map', id: null }; // { type: 'map' | 'plan', id: number | null }
+
+// ArcGIS Location Platform basemaps: Streets via Static Basemap Tiles v1 (512 px), Satellite via World Imagery (256 px).
+// Works from both http(s) and file:// using ?token= (no Referer needed). Attribution is mandatory everywhere Esri tiles appear.
+const ESRI_STATIC_BASE = 'https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1';
+const ESRI_IMAGERY_BASE = 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer';
+const ESRI_POWERED_HTML = 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>';
+const OSM_CREDIT_HTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">&copy; OpenStreetMap contributors</a>';
+const MAP_STYLES = {
+  streets: {
+    metaUrl: (key) => `${ESRI_STATIC_BASE}/arcgis/streets/static?token=${encodeURIComponent(key)}`,
+    tileUrl: (key) => `${ESRI_STATIC_BASE}/arcgis/streets/static/tile/{z}/{y}/{x}?token=${encodeURIComponent(key)}`,
+    fallbackCredits: 'Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, © OpenStreetMap contributors, and the GIS User Community',
+    includeOsm: true,
+    tileOpts: { tileSize: 512, zoomOffset: -1, minZoom: 1, maxZoom: 20 },
+  },
+  satellite: {
+    metaUrl: (key) => `${ESRI_IMAGERY_BASE}?f=json&token=${encodeURIComponent(key)}`,
+    tileUrl: (key) => `${ESRI_IMAGERY_BASE}/tile/{z}/{y}/{x}?token=${encodeURIComponent(key)}`,
+    fallbackCredits: 'Sources: Esri, Maxar, Earthstar Geographics, and the GIS User Community',
+    includeOsm: false,
+    tileOpts: { tileSize: 256, minZoom: 1, maxZoom: 20, maxNativeZoom: 19 },
+  },
+};
+const AUTH_ERROR_CODES = new Set([401, 403, 429, 498, 499]);
+
+let mapNoticeShown = false;
+let mapTileErrors = 0;
+let mapNoticeEl = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function formatEsriAttribution(credits, includeOsm) {
+  let text = esc(String(credits || '').trim());
+  const osmRe = /(?:(?:©|&copy;|&amp;copy;)\s*)?OpenStreetMap contributors/i;
+  if (osmRe.test(text)) {
+    text = text.replace(osmRe, OSM_CREDIT_HTML);
+  } else if (includeOsm) {
+    text = text ? `${text}, ${OSM_CREDIT_HTML}` : OSM_CREDIT_HTML;
+  }
+  if (!text) return ESRI_POWERED_HTML;
+  if (/powered by\s+esri/i.test(text)) return text;
+  return `${ESRI_POWERED_HTML} | ${text}`;
+}
+
+const styleAttrHtml = {
+  streets: formatEsriAttribution(MAP_STYLES.streets.fallbackCredits, true),
+  satellite: formatEsriAttribution(MAP_STYLES.satellite.fallbackCredits, false),
+};
+const styleMetaStarted = { streets: false, satellite: false };
+
+function updateLayerAttribution(layer, newAttr) {
+  if (!layer || !newAttr) return;
+  const oldAttr = layer.options.attribution;
+  if (oldAttr === newAttr) return;
+  const m = layer._map;
+  if (m && m.attributionControl && oldAttr) m.attributionControl.removeAttribution(oldAttr);
+  layer.options.attribution = newAttr;
+  if (m && m.attributionControl) m.attributionControl.addAttribution(newAttr);
+}
+
+function mountMapNotice() {
+  if (!map || mapNoticeEl) return;
+  const ctrl = L.control({ position: 'bottomleft' });
+  ctrl.onAdd = () => {
+    const div = L.DomUtil.create('div', 'map-notice');
+    div.textContent = t('map_bg_unavail');
+    L.DomEvent.disableClickPropagation(div);
+    mapNoticeEl = div;
+    return div;
+  };
+  ctrl.addTo(map);
+}
+
+function showMapNoticeOnce() {
+  if (mapNoticeShown) return;
+  mapNoticeShown = true;
+  mountMapNotice();
+}
+
+async function loadStyleAttribution(styleKey) {
+  if (!MAP_KEY || styleMetaStarted[styleKey]) return;
+  const spec = MAP_STYLES[styleKey];
+  if (!spec) return;
+  styleMetaStarted[styleKey] = true;
+  try {
+    const res = await fetch(spec.metaUrl(MAP_KEY));
+    if (AUTH_ERROR_CODES.has(res.status)) {
+      showMapNoticeOnce();
+      return;
+    }
+    if (!res.ok) return;
+    const body = await res.json().catch(() => null);
+    if (body && body.error && AUTH_ERROR_CODES.has(Number(body.error.code))) {
+      showMapNoticeOnce();
+      return;
+    }
+    if (body && typeof body.copyrightText === 'string' && body.copyrightText.trim()) {
+      const html = formatEsriAttribution(body.copyrightText, spec.includeOsm);
+      styleAttrHtml[styleKey] = html;
+      if (baseLayers && baseLayers[styleKey]) updateLayerAttribution(baseLayers[styleKey], html);
+      if (miniBaseLayers && miniBaseLayers[styleKey]) miniBaseLayers[styleKey].options.attribution = html;
+      updateMiniMapAttribution();
+    }
+  } catch (e) {}
+}
+
+function makeEsriLayer(styleKey) {
+  const spec = MAP_STYLES[styleKey];
+  const layer = L.tileLayer(spec.tileUrl(MAP_KEY), {
+    ...spec.tileOpts,
+    attribution: styleAttrHtml[styleKey],
+  });
+  layer.once('add', () => loadStyleAttribution(styleKey));
+  layer.on('tileload', () => { mapTileErrors = 0; });
+  layer.on('tileerror', () => {
+    if (mapNoticeShown) return;
+    mapTileErrors++;
+    if (mapTileErrors >= 3) showMapNoticeOnce();
+  });
+  return layer;
+}
+
+function createBaseLayers() {
+  if (!MAP_KEY) return null;
+  return {
+    streets: makeEsriLayer('streets'),
+    satellite: makeEsriLayer('satellite'),
+  };
+}
+
+function addLayerControl() {
+  if (!map || !baseLayers) return;
+  if (layerControl) layerControl.remove();
+  layerControl = L.control.layers({
+    [t('map_streets')]: baseLayers.streets,
+    [t('map_sat')]: baseLayers.satellite,
+  }).addTo(map);
+}
+
+function buildPopupEl(p) {
+  const wrap = document.createElement('div');
+  wrap.className = 'popup-box';
+
+  const labelText = displayName(p);
+  const img = document.createElement('img');
+  img.src = p.thumb;
+  img.alt = labelText;
+  wrap.appendChild(img);
+
+  if (labelText) {
+    const title = document.createElement('div');
+    title.className = 'popup-title';
+    title.textContent = labelText;
+    wrap.appendChild(title);
+  }
+
+  const meta = document.createElement('div');
+  meta.className = 'popup-meta';
+  const metaParts = [p.date || t('unknown_date')];
+  if (hasAlt(p)) metaParts.push(`${Math.round(p.alt)} m`);
+  meta.textContent = metaParts.join('  •  ');
+  wrap.appendChild(meta);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = t('open360');
+  btn.onclick = () => openViewer(p.id);
+  wrap.appendChild(btn);
+
+  return wrap;
+}
+
+function destroyPlanMap() {
+  if (planMap) {
+    planMap.remove();
+    planMap = null;
+  }
+  planMarkerById.clear();
+}
+
+function initPlanMap(pl) {
+  destroyPlanMap();
+  if (!pl || !pl.w || !pl.h) return;
+  const bounds = [[0, 0], [pl.h, pl.w]];
+  planMap = L.map('plan-view', {
+    crs: L.CRS.Simple,
+    minZoom: -6,
+    maxZoom: 4,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+    attributionControl: false,
+  });
+  L.imageOverlay(pl.img, bounds).addTo(planMap);
+  planMap.fitBounds(bounds, { padding: [16, 16] });
+
+  for (const p of PANORAMAS) {
+    if (!hasPlanSpot(p) || p.plan.id !== pl.id) continue;
+    const m = L.marker([(1 - p.plan.y) * pl.h, p.plan.x * pl.w]).addTo(planMap);
+    m.bindPopup(() => buildPopupEl(p));
+    planMarkerById.set(p.id, m);
+  }
+  planMap.invalidateSize();
+  planMap.fitBounds(bounds, { padding: [16, 16] });
+}
+
+function renderMainTabs() {
+  const tabsEl = document.getElementById('view-tabs');
+  tabsEl.innerHTML = '';
+  if (!PLANS.length) {
+    tabsEl.hidden = true;
+    return;
+  }
+  tabsEl.hidden = false;
+  if (hasAnyCoords()) {
+    const mapTab = document.createElement('button');
+    mapTab.type = 'button';
+    mapTab.className = 'view-tab' + (activeMainTab.type === 'map' ? ' active' : '');
+    mapTab.dataset.t = 'tab_map';
+    mapTab.textContent = t('tab_map');
+    mapTab.onclick = () => selectMainTab('map', null);
+    tabsEl.appendChild(mapTab);
+  }
+  for (const pl of PLANS) {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'view-tab' + (activeMainTab.type === 'plan' && activeMainTab.id === pl.id ? ' active' : '');
+    tab.dataset.planId = String(pl.id);
+    tab.textContent = pl.name;
+    tab.onclick = () => selectMainTab('plan', pl.id);
+    tabsEl.appendChild(tab);
+  }
+}
+
+function updateMainTabButtons() {
+  const tabsEl = document.getElementById('view-tabs');
+  for (const btn of tabsEl.querySelectorAll('.view-tab')) {
+    const isPlan = btn.dataset.planId !== undefined;
+    const isActive = isPlan
+      ? (activeMainTab.type === 'plan' && Number(btn.dataset.planId) === activeMainTab.id)
+      : (activeMainTab.type === 'map');
+    btn.classList.toggle('active', isActive);
+  }
+}
+
+function selectMainTab(type, planId) {
+  const mapEl = document.getElementById('map');
+  const planEl = document.getElementById('plan-view');
+  if (type === 'plan') {
+    const pl = findPlan(planId);
+    if (!pl) return;
+    const changed = activeMainTab.type !== 'plan' || activeMainTab.id !== pl.id;
+    activeMainTab = { type: 'plan', id: pl.id };
+    mapEl.hidden = true;
+    planEl.hidden = false;
+    updateMainTabButtons();
+    if (changed || !planMap) {
+      initPlanMap(pl);
+    } else {
+      planMap.invalidateSize();
+    }
+    return;
+  }
+  activeMainTab = { type: 'map', id: null };
+  planEl.hidden = true;
+  mapEl.hidden = false;
+  destroyPlanMap();
+  updateMainTabButtons();
+  if (!map) initMap();
+  else map.invalidateSize();
+}
+
+function initMainView() {
+  if (!PLANS.length) {
+    document.getElementById('view-tabs').hidden = true;
+    document.getElementById('plan-view').hidden = true;
+    document.getElementById('map').hidden = false;
+    activeMainTab = { type: 'map', id: null };
+    initMap();
+    return;
+  }
+  if (hasAnyCoords()) {
+    activeMainTab = { type: 'map', id: null };
+    renderMainTabs();
+    selectMainTab('map', null);
+  } else {
+    activeMainTab = { type: 'plan', id: PLANS[0].id };
+    renderMainTabs();
+    selectMainTab('plan', PLANS[0].id);
+  }
+}
+
+function initMap() {
+  if (map) return;
+  map = L.map('map', { worldCopyJump: true, minZoom: 1, maxZoom: 20 }).setView([20, 0], 2);
+
+  baseLayers = createBaseLayers();
+  if (baseLayers) {
+    baseLayers.streets.addTo(map);
+    map.on('baselayerchange', (e) => {
+      activeLayerKey = (e.layer === baseLayers.satellite) ? 'satellite' : 'streets';
+      syncMiniMapBaseLayer();
+    });
+    addLayerControl();
+    if (mapNoticeShown) mountMapNotice();
+  } else {
+    showMapNoticeOnce();
+  }
+
+  markers = L.markerClusterGroup();
+  const bounds = [];
+  for (const p of PANORAMAS) {
+    if (!hasCoords(p)) continue;
+    const m = L.marker([p.lat, p.lon]);
+    m.bindPopup(() => buildPopupEl(p));
+    markers.addLayer(m);
+    markerById.set(p.id, m);
+    bounds.push([p.lat, p.lon]);
+  }
+  map.addLayer(markers);
+  if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+}
+
+function showOnMap(id) {
+  const p = findPano(id);
+  if (!p) return;
+  if (viewerId !== null) closeViewer();
+  document.getElementById('map-pane').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  const preferPlan = hasPlanSpot(p) && (!hasCoords(p) || activeMainTab.type === 'plan');
+  if (preferPlan) {
+    selectMainTab('plan', p.plan.id);
+    const m = planMarkerById.get(id);
+    if (!m || !planMap) return;
+    planMap.invalidateSize();
+    planMap.panTo(m.getLatLng());
+    m.openPopup();
+    return;
+  }
+
+  if (hasCoords(p)) {
+    if (PLANS.length) selectMainTab('map', null);
+    const m = markerById.get(id);
+    if (!m || !map || !markers) return;
+    map.invalidateSize();
+    markers.zoomToShowLayer(m, () => m.openPopup());
+  }
+}
+
+const PAGE_SIZE = 60;
+let listShown = 0;
+
+function renderList() {
+  listShown = 0;
+  const el = document.getElementById('list');
+  el.innerHTML = '';
+  if (!PANORAMAS.length) {
+    const empty = document.createElement('div');
+    empty.id = 'empty';
+    empty.textContent = t('empty');
+    el.appendChild(empty);
+    return;
+  }
+  appendMoreCards();
+}
+
+function appendMoreCards() {
+  const el = document.getElementById('list');
+  const old = document.getElementById('load-more');
+  if (old) old.remove();
+
+  const next = PANORAMAS.slice(listShown, listShown + PAGE_SIZE);
+  for (const p of next) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openViewer(p.id);
+
+    const labelText = displayName(p);
+    const thumbBox = document.createElement('div');
+    thumbBox.className = 'thumb-box';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = p.thumb;
+    img.alt = labelText;
+    thumbBox.appendChild(img);
+    card.appendChild(thumbBox);
+
+    if (hasCoords(p) || hasPlanSpot(p)) {
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'map-btn';
+      mb.title = (hasPlanSpot(p) && !hasCoords(p)) ? t('show_plan') : t('show_map');
+      mb.innerHTML = '&#128506;';
+      mb.onclick = (e) => { e.stopPropagation(); showOnMap(p.id); };
+      actions.appendChild(mb);
+      card.appendChild(actions);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    if (labelText) {
+      const nameEl = document.createElement('div');
+      nameEl.className = 'name';
+      nameEl.textContent = labelText;
+      nameEl.title = labelText;
+      meta.appendChild(nameEl);
+    }
+    const line = document.createElement('div');
+    const parts = [p.date || '—'];
+    if (hasAlt(p)) parts.push(`${Math.round(p.alt)} m`);
+    line.textContent = parts.join('  •  ');
+    meta.appendChild(line);
+    card.appendChild(meta);
+
+    el.appendChild(card);
+  }
+
+  listShown += next.length;
+  if (listShown < PANORAMAS.length) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'load-more';
+    btn.textContent = t('load_more', { a: listShown, b: PANORAMAS.length });
+    btn.onclick = appendMoreCards;
+    el.appendChild(btn);
+  }
+}
+
+const DIR_KEYS = ['dir_n', 'dir_ne', 'dir_e', 'dir_se', 'dir_s', 'dir_sw', 'dir_w', 'dir_nw'];
+const NEARBY_MAX_METERS = 5000;
+const NEARBY_MAX_COUNT = 6;
+const MINIMAP_DEFAULT_ZOOM = 15;
+const MINIMAP_DEFAULT_STYLE = { radius: 5, color: '#93c5fd', fillColor: '#3b82f6', fillOpacity: 0.85, weight: 1.5 };
+const MINIMAP_ACTIVE_STYLE = { radius: 8, color: '#fef3c7', fillColor: '#f59e0b', fillOpacity: 1, weight: 2.5 };
+
+function haversineMeters(lat1, lon1, lat2, lon2) {
+  const R = 6371000;
+  const toRad = Math.PI / 180;
+  const dLat = (lat2 - lat1) * toRad;
+  const dLon = (lon2 - lon1) * toRad;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function bearingDeg(lat1, lon1, lat2, lon2) {
+  const toRad = Math.PI / 180;
+  const phi1 = lat1 * toRad;
+  const phi2 = lat2 * toRad;
+  const dLam = (lon2 - lon1) * toRad;
+  const y = Math.sin(dLam) * Math.cos(phi2);
+  const x = Math.cos(phi1) * Math.sin(phi2) -
+    Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLam);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+function formatDistance(meters) {
+  const m = Math.round(meters);
+  if (m < 1000) return `${m} m`;
+  const km = (meters / 1000).toFixed(1);
+  return `${LANG === 'ro' ? km.replace('.', ',') : km} km`;
+}
+
+function formatBearing(deg) {
+  return t(DIR_KEYS[Math.round(deg / 45) % 8]);
+}
+
+function getNearbyPanoramas(p) {
+  if (!p || !hasCoords(p)) return [];
+  const items = [];
+  for (const other of PANORAMAS) {
+    if (other.id === p.id || !hasCoords(other)) continue;
+    const dist = haversineMeters(p.lat, p.lon, other.lat, other.lon);
+    if (dist <= NEARBY_MAX_METERS) {
+      items.push({ pano: other, dist, bearing: bearingDeg(p.lat, p.lon, other.lat, other.lon) });
+    }
+  }
+  items.sort((a, b) => a.dist - b.dist);
+  return items.slice(0, NEARBY_MAX_COUNT);
+}
+
+let pannellumViewer = null;
+let viewerId = null;
+let viewerLoadSeq = 0;
+let viewerIsLoading = false;
+let tourHistory = [];
+const pendingViews = new Map();
+
+let miniMap = null;
+let miniBaseLayers = null;
+const miniMarkerById = new Map();
+let miniActiveId = null;
+let miniMapCollapsed = false;
+let miniMapHasCentered = false;
+
+let miniMode = 'map'; // 'map' | 'plan'
+let miniPlanMap = null;
+const miniPlanMarkers = new Map();
+let miniPlanId = null;
+let miniPlanActiveId = null;
+let miniPlanCone = null;
+let miniPlanConeRaf = 0;
+let miniPlanConeLastKey = '';
+
+function isMobileLayout() {
+  return window.matchMedia('(max-width: 820px)').matches;
+}
+
+function isViewerOpen() {
+  return document.getElementById('viewer-overlay').classList.contains('open');
+}
+
+// Load img/v_<id>.js dynamically so file:// avoids cross-origin WebGL errors.
+function loadViewScript(p) {
+  window.ZP_IMG = window.ZP_IMG || {};
+  if (window.ZP_IMG[p.id]) return Promise.resolve(window.ZP_IMG[p.id]);
+  if (pendingViews.has(p.id)) return pendingViews.get(p.id);
+
+  const promise = new Promise((resolve, reject) => {
+    if (!p.view) {
+      reject(new Error('missing_view_path'));
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = p.view;
+    s.async = true;
+    s.onload = () => {
+      const uri = window.ZP_IMG && window.ZP_IMG[p.id];
+      if (uri) {
+        resolve(uri);
+      } else {
+        s.remove();
+        pendingViews.delete(p.id);
+        reject(new Error('missing_image_data'));
+      }
+    };
+    s.onerror = () => {
+      s.remove();
+      pendingViews.delete(p.id);
+      reject(new Error('script_load_error'));
+    };
+    document.head.appendChild(s);
+  });
+
+  pendingViews.set(p.id, promise);
+  return promise;
+}
+
+function setViewerStatus(text, isError) {
+  viewerIsLoading = !isError;
+  const viewer = document.getElementById('viewer');
+  let msg = document.getElementById('viewer-status');
+  if (!msg) {
+    msg = document.createElement('div');
+    msg.id = 'viewer-status';
+    viewer.appendChild(msg);
+  }
+  msg.className = 'viewer-status' + (isError ? ' error' : '');
+  msg.textContent = text;
+}
+
+function clearViewerStatus() {
+  viewerIsLoading = false;
+  const msg = document.getElementById('viewer-status');
+  if (msg) msg.remove();
+}
+
+function getCurrentViewState() {
+  if (!pannellumViewer) return null;
+  try {
+    const yaw = pannellumViewer.getYaw();
+    const pitch = pannellumViewer.getPitch();
+    const hfov = pannellumViewer.getHfov();
+    if (Number.isFinite(yaw) && Number.isFinite(pitch) && Number.isFinite(hfov)) {
+      return { yaw, pitch, hfov };
+    }
+  } catch (_) {}
+  return null;
+}
+
+function buildArrowHotSpotElement(hotSpotDiv, labelText) {
+  const icon = document.createElement('span');
+  icon.className = 'tour-hotspot-icon';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  const poly = document.createElementNS(svgNS, 'polyline');
+  poly.setAttribute('points', '6 15 12 9 18 15');
+  svg.appendChild(poly);
+  icon.appendChild(svg);
+  hotSpotDiv.appendChild(icon);
+
+  const tip = document.createElement('span');
+  tip.className = 'tour-hotspot-tip';
+  tip.textContent = labelText;
+  hotSpotDiv.appendChild(tip);
+}
+
+let openNoteId = null;
+const noteHotSpotEls = new Map();
+
+function closeOpenNoteHotSpot() {
+  if (openNoteId === null) return;
+  const el = noteHotSpotEls.get(openNoteId);
+  if (el) el.classList.remove('open');
+  openNoteId = null;
+}
+
+function handleNoteHotSpotClick(e, hid) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (e && e.target && e.target.closest && e.target.closest('.note-hotspot-close')) {
+    closeOpenNoteHotSpot();
+    return;
+  }
+  const el = noteHotSpotEls.get(hid);
+  if (!el) return;
+  if (el.classList.contains('open')) {
+    el.classList.remove('open');
+    if (openNoteId === hid) openNoteId = null;
+  } else {
+    closeOpenNoteHotSpot();
+    el.classList.add('open');
+    openNoteId = hid;
+    fitNoteTip(el);
+  }
+}
+
+// Keep a note bubble inside the panorama: centred on the pin when it fits, pushed in from the edges otherwise,
+// and below the pin when there is no room above it (a pin near the top or a side, mostly on phones).
+function fitNoteTip(hotSpotDiv) {
+  const tip = hotSpotDiv.querySelector('.note-hotspot-tip');
+  const box = hotSpotDiv.closest('.pnlm-container') || document.getElementById('viewer-pano');
+  if (!tip || !box) return;
+  tip.style.transform = 'translateX(-50%)';
+  tip.style.top = '';
+  tip.style.bottom = '';
+  const b = box.getBoundingClientRect();
+  let r = tip.getBoundingClientRect();
+  if (r.top < b.top + 6) {
+    tip.style.bottom = 'auto';
+    tip.style.top = 'calc(100% + 6px)';
+    r = tip.getBoundingClientRect();
+  }
+  let shift = 0;
+  if (r.left < b.left + 6) shift = b.left + 6 - r.left;
+  else if (r.right > b.right - 6) shift = b.right - 6 - r.right;
+  if (shift) tip.style.transform = 'translateX(calc(-50% + ' + Math.round(shift) + 'px))';
+}
+
+function buildNoteHotSpotElement(hotSpotDiv, noteText, hid) {
+  noteHotSpotEls.set(hid, hotSpotDiv);
+  hotSpotDiv.addEventListener('mouseenter', () => fitNoteTip(hotSpotDiv));
+
+  const icon = document.createElement('span');
+  icon.className = 'note-hotspot-icon';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('width', '14');
+  svg.setAttribute('height', '14');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  const dot = document.createElementNS(svgNS, 'circle');
+  dot.setAttribute('cx', '12');
+  dot.setAttribute('cy', '7');
+  dot.setAttribute('r', '1.8');
+  dot.setAttribute('fill', 'currentColor');
+  svg.appendChild(dot);
+  const stem = document.createElementNS(svgNS, 'line');
+  stem.setAttribute('x1', '12');
+  stem.setAttribute('y1', '11.5');
+  stem.setAttribute('x2', '12');
+  stem.setAttribute('y2', '18.5');
+  stem.setAttribute('stroke', 'currentColor');
+  stem.setAttribute('stroke-width', '3');
+  stem.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(stem);
+  icon.appendChild(svg);
+  hotSpotDiv.appendChild(icon);
+
+  const tip = document.createElement('div');
+  tip.className = 'note-hotspot-tip';
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'note-hotspot-close';
+  closeBtn.textContent = '×';
+  closeBtn.title = t('close');
+  closeBtn.setAttribute('aria-label', t('close'));
+  tip.appendChild(closeBtn);
+
+  const textEl = document.createElement('span');
+  textEl.className = 'note-hotspot-text';
+  textEl.textContent = noteText;
+  tip.appendChild(textEl);
+
+  hotSpotDiv.appendChild(tip);
+}
+
+function buildHotSpots(p) {
+  const out = [];
+  if (p && Array.isArray(p.links)) {
+    for (const link of p.links) {
+      const target = findPano(link.to);
+      if (!target) continue;
+      out.push({
+        pitch: Number(link.pitch) || 0,
+        yaw: Number(link.yaw) || 0,
+        type: 'custom',
+        cssClass: 'tour-hotspot',
+        createTooltipFunc: (div) => buildArrowHotSpotElement(div, displayName(target)),
+        clickHandlerFunc: (e) => {
+          if (e && e.stopPropagation) e.stopPropagation();
+          openViewer(target.id, { historyMode: 'push', viaArrowFrom: p.id });
+        },
+      });
+    }
+  }
+  if (p && Array.isArray(p.notes)) {
+    p.notes.forEach((note, idx) => {
+      if (!note || typeof note.text !== 'string' || !note.text) return;
+      const hid = `note-${idx}`;
+      out.push({
+        pitch: Number(note.pitch) || 0,
+        yaw: Number(note.yaw) || 0,
+        type: 'custom',
+        cssClass: 'note-hotspot',
+        createTooltipFunc: (div) => buildNoteHotSpotElement(div, note.text, hid),
+        clickHandlerFunc: (e) => handleNoteHotSpotClick(e, hid),
+      });
+    });
+  }
+  return out;
+}
+
+function mountPannellum(p, dataUri, viewState) {
+  const panoEl = document.getElementById('viewer-pano');
+  openNoteId = null;
+  noteHotSpotEls.clear();
+  if (pannellumViewer) {
+    pannellumViewer.destroy();
+    pannellumViewer = null;
+  }
+  panoEl.innerHTML = '';
+  const opts = {
+    type: 'equirectangular',
+    panorama: dataUri,
+    autoLoad: true,
+    compass: false,
+    strings: { loadingLabel: t('loading') },
+    hotSpots: buildHotSpots(p),
+  };
+  if (viewState) {
+    if (Number.isFinite(viewState.yaw)) opts.yaw = viewState.yaw;
+    if (Number.isFinite(viewState.pitch)) opts.pitch = viewState.pitch;
+    if (Number.isFinite(viewState.hfov)) opts.hfov = viewState.hfov;
+  }
+  pannellumViewer = pannellum.viewer('viewer-pano', opts);
+  syncMiniPlanConeLoop();
+}
+
+function updateBackButton() {
+  const btn = document.getElementById('viewer-back');
+  btn.hidden = tourHistory.length === 0;
+  btn.textContent = t('back');
+  btn.title = t('back_title');
+}
+
+function renderViewerInfo(p) {
+  const meta = document.getElementById('viewer-meta');
+  const showBtn = document.getElementById('viewer-show-map');
+  updateBackButton();
+  if (!p) {
+    meta.textContent = '';
+    showBtn.hidden = true;
+    return;
+  }
+
+  const parts = [];
+  const labelText = displayName(p);
+  if (labelText) parts.push(labelText);
+  parts.push(p.date || t('unknown_date'));
+  if (p.w && p.h) parts.push(`${p.w}×${p.h}`);
+  if (hasAlt(p)) parts.push(`${Math.round(p.alt)} m`);
+  meta.textContent = parts.join('  •  ');
+
+  if (hasCoords(p) || hasPlanSpot(p)) {
+    const planOnly = hasPlanSpot(p) && !hasCoords(p);
+    showBtn.hidden = false;
+    showBtn.title = t(planOnly ? 'show_plan_title' : 'show_map_title');
+    showBtn.textContent = '';
+    showBtn.innerHTML = '&#128506; ';
+    showBtn.appendChild(document.createTextNode(t(planOnly ? 'show_plan' : 'show_map')));
+    showBtn.onclick = () => showOnMap(p.id);
+  } else {
+    showBtn.hidden = true;
+    showBtn.onclick = null;
+  }
+}
+
+function updateViewerNav(id) {
+  const idx = PANORAMAS.findIndex(x => x.id === id);
+  const prevBtn = document.getElementById('viewer-prev');
+  const nextBtn = document.getElementById('viewer-next');
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx < 0 || idx >= PANORAMAS.length - 1;
+  prevBtn.onclick = (e) => { e.stopPropagation(); if (idx > 0) openViewer(PANORAMAS[idx - 1].id, { historyMode: 'push' }); };
+  nextBtn.onclick = (e) => { e.stopPropagation(); if (idx >= 0 && idx < PANORAMAS.length - 1) openViewer(PANORAMAS[idx + 1].id, { historyMode: 'push' }); };
+}
+
+function updateMiniMapAttribution() {
+  const attrEl = document.getElementById('viewer-minimap-attr');
+  if (!attrEl) return;
+  if (!isViewerOpen() || miniMode !== 'map' || miniMapCollapsed || !MAP_KEY) {
+    attrEl.hidden = true;
+    return;
+  }
+  const key = activeLayerKey === 'satellite' ? 'satellite' : 'streets';
+  attrEl.innerHTML = styleAttrHtml[key] || ESRI_POWERED_HTML;
+  attrEl.hidden = false;
+}
+
+function syncMiniMapBaseLayer() {
+  updateMiniMapAttribution();
+  if (!miniMap || !miniBaseLayers) return;
+  const target = miniBaseLayers[activeLayerKey] || miniBaseLayers.streets;
+  const other = activeLayerKey === 'satellite' ? miniBaseLayers.streets : miniBaseLayers.satellite;
+  if (other && miniMap.hasLayer(other)) miniMap.removeLayer(other);
+  if (target && !miniMap.hasLayer(target)) target.addTo(miniMap);
+}
+
+function updateMiniMapToggle() {
+  const wrap = document.getElementById('viewer-minimap');
+  const btn = document.getElementById('viewer-minimap-toggle');
+  const isPlan = miniMode === 'plan';
+  wrap.classList.toggle('collapsed', miniMapCollapsed);
+  if (miniMapCollapsed) {
+    btn.textContent = '';
+    btn.innerHTML = isPlan ? '&#128208; ' : '&#128506; ';
+    btn.appendChild(document.createTextNode(t(isPlan ? 'minimap_plan_label' : 'minimap_label')));
+    btn.title = t(isPlan ? 'minimap_plan_expand' : 'minimap_expand');
+    btn.setAttribute('aria-label', t(isPlan ? 'minimap_plan_expand' : 'minimap_expand'));
+  } else {
+    btn.textContent = '−';
+    btn.title = t(isPlan ? 'minimap_plan_collapse' : 'minimap_collapse');
+    btn.setAttribute('aria-label', t(isPlan ? 'minimap_plan_collapse' : 'minimap_collapse'));
+  }
+}
+
+function stopMiniPlanConeLoop() {
+  if (miniPlanConeRaf) {
+    cancelAnimationFrame(miniPlanConeRaf);
+    miniPlanConeRaf = 0;
+  }
+}
+
+function hideMiniPlanCone() {
+  if (miniPlanCone && miniPlanMap && miniPlanMap.hasLayer(miniPlanCone)) {
+    miniPlanMap.removeLayer(miniPlanCone);
+  }
+  miniPlanCone = null;
+  miniPlanConeLastKey = '';
+}
+
+function getMiniPlanConeState() {
+  if (!isViewerOpen() || document.hidden || miniMode !== 'plan' || miniMapCollapsed) return null;
+  if (!miniPlanMap || viewerId === null) return null;
+  const p = findPano(viewerId);
+  if (!p || !hasPlanSpot(p) || p.plan.id !== miniPlanId) return null;
+  if (typeof p.plan.heading !== 'number' || !Number.isFinite(p.plan.heading)) return null;
+  const pl = findPlan(p.plan.id);
+  if (!pl || !pl.w || !pl.h) return null;
+  const view = getCurrentViewState();
+  if (!view) return null;
+  return { p, pl, yaw: view.yaw, hfov: view.hfov };
+}
+
+function updateMiniPlanCone() {
+  const s = getMiniPlanConeState();
+  if (!s) {
+    hideMiniPlanCone();
+    return false;
+  }
+  const zoom = miniPlanMap.getZoom();
+  const clampedFov = Math.max(1, Math.min(359, s.hfov));
+  const axis = s.p.plan.heading + s.yaw;
+  const key = `${s.p.id}:${s.pl.id}:${zoom}:${axis.toFixed(2)}:${clampedFov.toFixed(2)}`;
+  if (key === miniPlanConeLastKey && miniPlanCone) return true;
+  miniPlanConeLastKey = key;
+
+  const planEl = document.getElementById('viewer-minimap-plan');
+  const minSide = Math.min(planEl.clientWidth || 155, planEl.clientHeight || 96);
+  const lenPx = Math.max(32, 0.25 * minSide);
+  const scale = miniPlanMap.options.crs.scale(zoom) || 1;
+  const r = lenPx / scale;
+
+  const cy = (1 - s.p.plan.y) * s.pl.h;
+  const cx = s.p.plan.x * s.pl.w;
+  const steps = Math.max(4, Math.ceil(clampedFov / 8));
+  const pts = [[cy, cx]];
+  const startDeg = axis - clampedFov / 2;
+  for (let i = 0; i <= steps; i++) {
+    const rad = (startDeg + (clampedFov * i) / steps) * Math.PI / 180;
+    pts.push([cy + r * Math.cos(rad), cx + r * Math.sin(rad)]);
+  }
+
+  if (!miniPlanCone) {
+    miniPlanCone = L.polygon(pts, {
+      color: '#f59e0b',
+      weight: 1.5,
+      opacity: 0.85,
+      fillColor: '#f59e0b',
+      fillOpacity: 0.35,
+      interactive: false,
+    }).addTo(miniPlanMap);
+    const activeMarker = miniPlanMarkers.get(s.p.id);
+    if (activeMarker) activeMarker.bringToFront();
+  } else {
+    miniPlanCone.setLatLngs(pts);
+  }
+  return true;
+}
+
+function syncMiniPlanConeLoop() {
+  const active = updateMiniPlanCone();
+  if (!active) {
+    stopMiniPlanConeLoop();
+    return;
+  }
+  if (miniPlanConeRaf) return;
+  const tick = () => {
+    miniPlanConeRaf = 0;
+    if (!updateMiniPlanCone()) return;
+    miniPlanConeRaf = requestAnimationFrame(tick);
+  };
+  miniPlanConeRaf = requestAnimationFrame(tick);
+}
+
+function destroyMiniPlanMap() {
+  stopMiniPlanConeLoop();
+  miniPlanCone = null;
+  miniPlanConeLastKey = '';
+  if (miniPlanMap) {
+    miniPlanMap.remove();
+    miniPlanMap = null;
+  }
+  miniPlanMarkers.clear();
+  miniPlanId = null;
+  miniPlanActiveId = null;
+}
+
+function ensureMiniPlanMap(pl) {
+  if (miniPlanMap && miniPlanId === pl.id) return false;
+  destroyMiniPlanMap();
+  const bounds = [[0, 0], [pl.h, pl.w]];
+  miniPlanMap = L.map('viewer-minimap-plan', {
+    crs: L.CRS.Simple,
+    attributionControl: false,
+    zoomControl: true,
+    minZoom: -6,
+    maxZoom: 3,
+    zoomSnap: 0.25,
+    zoomDelta: 0.5,
+  });
+  // Leaflet needs a view/bounds before vector markers can be styled.
+  miniPlanMap.fitBounds(bounds, { padding: [6, 6] });
+  L.imageOverlay(pl.img, bounds).addTo(miniPlanMap);
+  miniPlanMap.on('zoomend', () => updateMiniPlanCone());
+
+  for (const pano of PANORAMAS) {
+    if (!hasPlanSpot(pano) || pano.plan.id !== pl.id) continue;
+    const m = L.circleMarker([(1 - pano.plan.y) * pl.h, pano.plan.x * pl.w], MINIMAP_DEFAULT_STYLE).addTo(miniPlanMap);
+    const tip = displayName(pano) || pano.date;
+    if (tip) {
+      m.bindTooltip(() => {
+        const el = document.createElement('span');
+        el.textContent = tip;
+        return el;
+      }, { direction: 'top', offset: [0, -6] });
+    }
+    m.on('click', (e) => {
+      L.DomEvent.stopPropagation(e);
+      if (pano.id !== viewerId) openViewer(pano.id, { historyMode: 'push' });
+    });
+    miniPlanMarkers.set(pano.id, m);
+  }
+  miniPlanId = pl.id;
+  return true;
+}
+
+function ensureMiniMap(p) {
+  if (miniMap) return;
+  miniMap = L.map('viewer-minimap-canvas', {
+    attributionControl: false,
+    zoomControl: true,
+    worldCopyJump: true,
+    minZoom: 1,
+    maxZoom: 20,
+  });
+  // Leaflet needs a view before vector markers can be styled (setStyle computes pixel bounds).
+  miniMap.setView([p.lat, p.lon], MINIMAP_DEFAULT_ZOOM);
+  miniBaseLayers = createBaseLayers();
+  syncMiniMapBaseLayer();
+
+  for (const pano of PANORAMAS) {
+    if (!hasCoords(pano)) continue;
+    const m = L.circleMarker([pano.lat, pano.lon], MINIMAP_DEFAULT_STYLE).addTo(miniMap);
+    const tip = displayName(pano) || pano.date;
+    if (tip) {
+      m.bindTooltip(() => {
+        const el = document.createElement('span');
+        el.textContent = tip;
+        return el;
+      }, { direction: 'top', offset: [0, -6] });
+    }
+    m.on('click', (e) => {
+      L.DomEvent.stopPropagation(e);
+      if (pano.id !== viewerId) openViewer(pano.id, { historyMode: 'push' });
+    });
+    miniMarkerById.set(pano.id, m);
+  }
+}
+
+function updateMiniMap(p) {
+  const wrap = document.getElementById('viewer-minimap');
+  const mapCanvas = document.getElementById('viewer-minimap-canvas');
+  const planCanvas = document.getElementById('viewer-minimap-plan');
+
+  if (p && hasPlanSpot(p)) {
+    const pl = findPlan(p.plan.id);
+    miniMode = 'plan';
+    wrap.hidden = false;
+    updateMiniMapToggle();
+    updateMiniMapAttribution();
+    if (miniMapCollapsed) {
+      stopMiniPlanConeLoop();
+      hideMiniPlanCone();
+      return;
+    }
+
+    mapCanvas.hidden = true;
+    planCanvas.hidden = false;
+    const recreated = ensureMiniPlanMap(pl);
+    miniPlanMap.invalidateSize();
+    if (recreated) miniPlanMap.fitBounds([[0, 0], [pl.h, pl.w]], { padding: [6, 6] });
+
+    if (miniPlanActiveId !== null && miniPlanMarkers.has(miniPlanActiveId)) {
+      miniPlanMarkers.get(miniPlanActiveId).setStyle(MINIMAP_DEFAULT_STYLE);
+    }
+    const activeMarker = miniPlanMarkers.get(p.id);
+    if (activeMarker) {
+      activeMarker.setStyle(MINIMAP_ACTIVE_STYLE);
+      activeMarker.bringToFront();
+    }
+    miniPlanActiveId = p.id;
+    syncMiniPlanConeLoop();
+    return;
+  }
+
+  stopMiniPlanConeLoop();
+  hideMiniPlanCone();
+  if (!p || !hasCoords(p) || !hasAnyCoords()) {
+    wrap.hidden = true;
+    document.getElementById('viewer-minimap-attr').hidden = true;
+    return;
+  }
+  miniMode = 'map';
+  wrap.hidden = false;
+  updateMiniMapToggle();
+  updateMiniMapAttribution();
+  if (miniMapCollapsed) return;
+
+  planCanvas.hidden = true;
+  mapCanvas.hidden = false;
+  ensureMiniMap(p);
+  if (miniActiveId !== null && miniMarkerById.has(miniActiveId)) {
+    miniMarkerById.get(miniActiveId).setStyle(MINIMAP_DEFAULT_STYLE);
+  }
+  const activeMarker = miniMarkerById.get(p.id);
+  if (activeMarker) {
+    activeMarker.setStyle(MINIMAP_ACTIVE_STYLE);
+    activeMarker.bringToFront();
+  }
+  miniActiveId = p.id;
+
+  miniMap.invalidateSize();
+  const zoom = miniMapHasCentered ? miniMap.getZoom() : MINIMAP_DEFAULT_ZOOM;
+  miniMap.setView([p.lat, p.lon], zoom);
+  miniMapHasCentered = true;
+}
+
+function renderRoomsStrip(p, strip) {
+  if (!PANORAMAS.length) {
+    strip.hidden = true;
+    return;
+  }
+  strip.hidden = false;
+
+  const title = document.createElement('div');
+  title.className = 'nearby-title';
+  title.textContent = t('rooms');
+  strip.appendChild(title);
+
+  const list = document.createElement('div');
+  list.className = 'nearby-list';
+  let activeCard = null;
+  for (const np of PANORAMAS) {
+    const labelText = displayName(np);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'nearby-card' + (np.id === p.id ? ' active' : '');
+    if (np.id === p.id) {
+      card.setAttribute('aria-current', 'true');
+      activeCard = card;
+    }
+    card.title = labelText;
+    card.onclick = (e) => {
+      e.stopPropagation();
+      openViewer(np.id, { historyMode: 'push' });
+    };
+
+    const img = document.createElement('img');
+    img.src = np.thumb;
+    img.alt = labelText;
+    card.appendChild(img);
+
+    const meta = document.createElement('div');
+    meta.className = 'nearby-meta';
+    meta.textContent = labelText;
+    card.appendChild(meta);
+
+    list.appendChild(card);
+  }
+  strip.appendChild(list);
+  if (activeCard && activeCard.scrollIntoView) {
+    requestAnimationFrame(() => {
+      try { activeCard.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (_) {}
+    });
+  }
+}
+
+function renderNearbyStrip(p, strip) {
+  const neighbors = getNearbyPanoramas(p);
+  if (!neighbors.length) {
+    strip.hidden = true;
+    return;
+  }
+  strip.hidden = false;
+
+  const title = document.createElement('div');
+  title.className = 'nearby-title';
+  title.textContent = t('nearby');
+  strip.appendChild(title);
+
+  const list = document.createElement('div');
+  list.className = 'nearby-list';
+  for (const item of neighbors) {
+    const np = item.pano;
+    const labelText = displayName(np);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'nearby-card';
+    // Under 10 m (another edit / export of the same spot) a direction means nothing.
+    const sameSpot = item.dist < 10;
+    const distText = sameSpot ? t('same_spot') : formatDistance(item.dist);
+    const dirText = sameSpot ? '' : formatBearing(item.bearing);
+    card.title = `${labelText ? labelText + ' — ' : ''}${distText} ${dirText}`.trim();
+    card.onclick = (e) => {
+      e.stopPropagation();
+      openViewer(np.id, { historyMode: 'push' });
+    };
+
+    const img = document.createElement('img');
+    img.src = np.thumb;
+    img.alt = labelText;
+    card.appendChild(img);
+
+    const meta = document.createElement('div');
+    meta.className = 'nearby-meta';
+    meta.textContent = sameSpot ? distText : `${distText} • ${dirText}`;
+    card.appendChild(meta);
+
+    list.appendChild(card);
+  }
+  strip.appendChild(list);
+}
+
+function renderBottomStrip(p) {
+  const strip = document.getElementById('viewer-nearby');
+  strip.innerHTML = '';
+  if (!p) {
+    strip.hidden = true;
+    return;
+  }
+  const hasTourLinks = Array.isArray(p.links) && p.links.length > 0;
+  const hasAnyLabel = PANORAMAS.some(x => Boolean(x && x.label));
+  if (hasTourLinks || hasAnyLabel) {
+    renderRoomsStrip(p, strip);
+  } else {
+    renderNearbyStrip(p, strip);
+  }
+}
+
+function updateTourPanels(p) {
+  // The tour panels are extras: a failure there must never stop the panorama from showing.
+  try { updateMiniMap(p); } catch (e) { document.getElementById('viewer-minimap').hidden = true; }
+  try { renderBottomStrip(p); } catch (e) { document.getElementById('viewer-nearby').hidden = true; }
+}
+
+async function openViewer(id, opts) {
+  const p = findPano(id);
+  if (!p) return;
+
+  const isInitialOpen = viewerId === null;
+  if (!isInitialOpen && viewerId === id) return;
+
+  const historyMode = (opts && opts.historyMode) || (isInitialOpen ? 'reset' : 'push');
+  const seq = ++viewerLoadSeq;
+  const preservedView = isInitialOpen ? null : getCurrentViewState();
+  let targetView = preservedView;
+  // When arriving via an arrow, face away from the return arrow (into the room) if one exists.
+  if (opts && opts.viaArrowFrom !== undefined && Array.isArray(p.links)) {
+    const back = p.links.find(l => l.to === opts.viaArrowFrom);
+    if (back) {
+      targetView = {
+        yaw: normalizeYaw(back.yaw + 180),
+        pitch: 0,
+        hfov: preservedView && Number.isFinite(preservedView.hfov) ? preservedView.hfov : undefined,
+      };
+    }
+  }
+
+  if (isInitialOpen) {
+    tourHistory = [];
+    miniMapHasCentered = false;
+    miniMapCollapsed = isMobileLayout();
+    viewerId = id;
+    document.getElementById('viewer-overlay').classList.add('open');
+    if (pannellumViewer) {
+      pannellumViewer.destroy();
+      pannellumViewer = null;
+    }
+    document.getElementById('viewer-pano').innerHTML = '';
+    renderViewerInfo(p);
+    updateViewerNav(id);
+    updateTourPanels(p);
+  }
+
+  setViewerStatus(t('loading'), false);
+  try {
+    const dataUri = await loadViewScript(p);
+    // Abort if the modal was closed or a newer navigation started.
+    if (!isViewerOpen() || seq !== viewerLoadSeq) return;
+
+    if (!isInitialOpen) {
+      if (historyMode === 'push' && viewerId !== null && viewerId !== id) {
+        tourHistory.push(viewerId);
+      } else if (historyMode === 'pop' && tourHistory.length) {
+        tourHistory.pop();
+      }
+      viewerId = id;
+      renderViewerInfo(p);
+      updateViewerNav(id);
+      updateTourPanels(p);
+    }
+
+    clearViewerStatus();
+    mountPannellum(p, dataUri, targetView);
+  } catch (e) {
+    if (!isViewerOpen() || seq !== viewerLoadSeq) return;
+    setViewerStatus(t('load_error'), true);
+  }
+}
+
+function closeViewer() {
+  viewerLoadSeq++;
+  viewerId = null;
+  tourHistory = [];
+  miniMapHasCentered = false;
+  closeOpenNoteHotSpot();
+  noteHotSpotEls.clear();
+  clearViewerStatus();
+  document.getElementById('viewer-overlay').classList.remove('open');
+  if (pannellumViewer) {
+    pannellumViewer.destroy();
+    pannellumViewer = null;
+  }
+  destroyMiniPlanMap();
+  document.getElementById('viewer-pano').innerHTML = '';
+  document.getElementById('viewer-minimap').hidden = true;
+  document.getElementById('viewer-minimap-plan').hidden = true;
+  document.getElementById('viewer-minimap-attr').hidden = true;
+  document.getElementById('viewer-nearby').hidden = true;
+  document.getElementById('viewer-nearby').innerHTML = '';
+  document.getElementById('viewer-back').hidden = true;
+  document.getElementById('viewer-meta').textContent = '';
+  document.getElementById('viewer-show-map').hidden = true;
+}
+
+function setLang(lang) {
+  if (!T[lang]) return;
+  LANG = lang;
+  applyLang();
+  addLayerControl();
+  if (mapNoticeEl) mapNoticeEl.textContent = t('map_bg_unavail');
+  if (map && map.closePopup) map.closePopup();
+  if (planMap && planMap.closePopup) planMap.closePopup();
+  renderList();
+  if (viewerId !== null) {
+    const p = findPano(viewerId);
+    renderViewerInfo(p);
+    updateMiniMapToggle();
+    renderBottomStrip(p);
+    for (const btn of document.querySelectorAll('.note-hotspot-close')) {
+      btn.title = t('close');
+      btn.setAttribute('aria-label', t('close'));
+    }
+  }
+}
+
+for (const b of document.querySelectorAll('.lang button')) {
+  b.onclick = () => setLang(b.dataset.lang);
+}
+
+document.getElementById('viewer-close').onclick = closeViewer;
+
+document.getElementById('viewer-back').onclick = (e) => {
+  e.stopPropagation();
+  if (!tourHistory.length) return;
+  openViewer(tourHistory[tourHistory.length - 1], { historyMode: 'pop' });
+};
+
+document.getElementById('viewer-minimap-toggle').onclick = (e) => {
+  e.stopPropagation();
+  miniMapCollapsed = !miniMapCollapsed;
+  updateMiniMap(findPano(viewerId));
+};
+
+// Keep mini-map and nearby strip interactions isolated from Pannellum and backdrop clicks.
+const miniMapWrapEl = document.getElementById('viewer-minimap');
+if (window.L && L.DomEvent) {
+  L.DomEvent.disableClickPropagation(miniMapWrapEl);
+  L.DomEvent.disableScrollPropagation(miniMapWrapEl);
+}
+const nearbyEl = document.getElementById('viewer-nearby');
+for (const ev of ['mousedown', 'touchstart', 'wheel', 'click']) {
+  nearbyEl.addEventListener(ev, (e) => e.stopPropagation());
+}
+document.getElementById('viewer-pano').addEventListener('pointerdown', () => {
+  if (!viewerIsLoading) clearViewerStatus();
+});
+
+// Close any open note bubble on tap/click outside without blocking panorama dragging.
+document.getElementById('viewer-overlay').addEventListener('pointerdown', (e) => {
+  if (openNoteId !== null && !(e.target && e.target.closest && e.target.closest('.note-hotspot'))) {
+    closeOpenNoteHotSpot();
+  }
+});
+
+// Close only on a real click on the backdrop, not after dragging outside from inside the viewer.
+let viewerDownOnBackdrop = false;
+document.getElementById('viewer-overlay').addEventListener('mousedown', (e) => {
+  viewerDownOnBackdrop = e.target.id === 'viewer-overlay';
+});
+document.getElementById('viewer-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'viewer-overlay' && viewerDownOnBackdrop) closeViewer();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('viewer-overlay').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') document.getElementById('viewer-prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('viewer-next').click();
+  if (e.key === 'Escape' && !document.fullscreenElement) closeViewer();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopMiniPlanConeLoop();
+  else syncMiniPlanConeLoop();
+});
+
+applyLang();
+initMainView();
+renderList();
+</script>
+</body>
+</html>
