@@ -102,6 +102,35 @@
   .ktabs button{font:500 13px var(--mono); padding:7px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--dim); cursor:pointer}
   .ktabs button[aria-pressed=true]{background:var(--accent); color:#171009; border-color:var(--accent)}
   .cmp.sq{aspect-ratio:1/1; max-width:min(100%,520px)}
+
+  .heronote{margin:-4px 0 0; font-size:14.5px}
+  .heronote a{color:var(--teal); text-decoration:none; font-weight:500}
+  .heronote a:hover{text-decoration:underline}
+  .heronote a:focus-visible{outline:2px solid var(--teal); outline-offset:3px; border-radius:4px}
+  .heronote .heronew{color:var(--accent); font-family:var(--display); font-weight:600}
+
+  .ixpromo{display:grid; grid-template-columns:1fr; gap:18px; align-items:center;
+           border:1px solid var(--accent); border-radius:12px; padding:18px; background:var(--surface)}
+  .ixpromo > *{min-width:0}
+  .ixshot{display:block; border-radius:10px; overflow:hidden; border:1px solid var(--line); background:var(--ground)}
+  .ixshot:hover{border-color:var(--teal)}
+  .ixshot:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+  .ixshot img{display:block; width:100%; max-width:100%; height:auto}
+  .ixbody{display:flex; flex-direction:column; gap:12px}
+  .ixmeta{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .ixbadge{font:600 11.5px var(--mono); letter-spacing:.08em; text-transform:uppercase;
+           background:var(--accent); color:#171009; padding:2px 8px; border-radius:999px}
+  .ixplat{font:500 12px var(--mono); color:var(--dim); border:1px solid var(--line);
+          padding:2px 8px; border-radius:999px}
+  .ixpromo h2{font-size:clamp(21px,2.8vw,27px); line-height:1.18; margin:0}
+  .ixlead{margin:0; font-size:16.5px}
+  .ixlead a{color:var(--teal)}
+  .ixlist{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; color:var(--dim); font-size:15px}
+  .ixlist li::marker{color:var(--accent)}
+  .ixpromo .herobtns{margin-top:4px}
+  @media (min-width:800px){
+    .ixpromo{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:24px; padding:24px}
+  }
 </style>
 </head>
 <body>
@@ -130,6 +159,7 @@
     <h1 data-t="h1">You don't need a newer drone: the full quality is already on your card</h1>
     <p class="lede" data-t="lede">For every sphere the drone also saves the original frames, as JPG and RAW (DNG). zenpano stitches them into a 360 sphere up to 16384 px wide instead of the 4096 px DJI Fly gives you, on your phone or your PC, in a few minutes.</p>
     <p class="herobtns"><a class="btn" href="#download" data-t="hb1">Free trial</a> <a class="btn ghost" href="dji-360-panorama.html" data-t="hb2">Why the DJI Fly sphere looks soft</a></p>
+    <p class="heronote"><a href="indexer.html"><span class="heronew" data-t="hixn">New:</span> <span data-t="hix">zenpano indexer — your 360° archive on a map →</span></a></p>
     <a class="pano" href="https://kuula.co/post/LjRVK" target="_blank" rel="noopener"><img src="img/pano_0425.jpg" width="2400" height="1200" alt="360 panorama of a reservoir in autumn: forested hills around still water, blue sky closed above"></a>
     <p class="cap"><span data-t="cap1">DJI Mini 2 · 26 DNG frames edited in Lightroom Classic, stitched by zenpano through the plug-in · 16384 × 8192</span> · <a href="https://kuula.co/post/LjRVK" target="_blank" rel="noopener" data-t="cap2">Look around in 360 →</a></p>
   </div>
@@ -140,6 +170,29 @@
     <div class="fact"><b data-t="f3h">Sky closed</b><span data-t="f3">The hole the drone leaves above itself is filled, ready for any 360 viewer.</span></div>
     <div class="fact"><b data-t="f4h">Wide-angle and 180° too</b><span data-t="f4">The drone's Wide-angle and 180° panoramas (Mini 2 / 2 SE / 4K), with crop to the format and projection you want.</span></div>
   </div>
+
+  <section class="ixpromo" id="indexer" aria-labelledby="ix-h">
+    <a class="ixshot" href="indexer.html">
+      <img src="img/indexer/map.jpg" width="1600" height="1000" alt="zenpano indexer on Windows: satellite map with grouped 360 panorama pins, an open preview popup with an Open 360 button, and panorama cards on the right">
+    </a>
+    <div class="ixbody">
+      <div class="ixmeta">
+        <span class="ixbadge" data-t="ixnew">New</span>
+        <span class="ixplat" data-t="ixwin">Windows</span>
+      </div>
+      <h2 id="ix-h" data-t="ixbh">See every 360° photo hiding on your PC, on one map</h2>
+      <p class="ixlead"><span data-t="ixlead">Lots of 360° panoramas scattered across folders? If you want them organised and on a map, the new</span> <a href="indexer.html">zenpano indexer</a><span data-t="ixlead2"> does it for you.</span></p>
+      <ul class="ixlist">
+        <li data-t="ixb1">Finds every 360° photo across your folders, puts them on a map and opens them in a 360° viewer.</li>
+        <li data-t="ixb2">Builds virtual tours with arrows, notes and a floor plan, and exports a standalone HTML package for a client.</li>
+        <li data-t="ixb3">One local portable .exe — no cloud, no subscription, free trial on your own archive.</li>
+      </ul>
+      <p class="herobtns">
+        <a class="btn" href="demo-tour/index.html" target="_blank" rel="noopener" data-t="ixbtn1">Try the live demo tour</a>
+        <a class="btn ghost" href="indexer.html" data-t="ixbtn2">See zenpano indexer</a>
+      </p>
+    </div>
+  </section>
 
   <section id="look">
     <h2 data-t="kh">Turn it around yourself</h2>
@@ -302,8 +355,8 @@
   </section>
 
   <div class="cta">
-    <p data-t="ixp">Already have hundreds of 360° photos? zenpano indexer (Windows) puts them on a map and turns them into virtual tours with floor plans.</p>
-    <p><a class="cardlink" href="indexer.html" data-t="ixa">See zenpano indexer →</a></p>
+    <p data-t="ixp">Already have dozens or hundreds of 360° spheres? zenpano indexer (Windows) keeps the whole archive on a map and exports client-ready tours — free trial on your own folders.</p>
+    <p><a class="cardlink" href="indexer.html" data-t="ixa">Details &amp; free trial for zenpano indexer →</a></p>
   </div>
 
   <section id="download">
@@ -428,8 +481,20 @@
     sunc: 'DJI Mini 2 · sfera DJI Fly, 4096 px lățime · zenpano din cadrele DNG, 16384 px lățime',
     lrh: 'Editezi întâi cadrele în Lightroom',
     lrp: 'Pe Windows, zenpano lipește și cadrele editate în Lightroom Classic. Developezi un cadru, sincronizezi setările pe celelalte și le exporți cu plugin-ul zenpano: le salvează ca TIFF pe 16 biți, deschide zenpano și pornește lipirea. Când închizi zenpano, panorama terminată intră înapoi în catalog, ca JPG și, cu licență, ca TIFF pe 16 biți pentru editare mai departe. Plugin-ul vine cu descărcarea pentru Windows.',
-    ixp: 'Ai deja sute de fotografii 360°? zenpano indexer (Windows) le pune pe hartă și le transformă în tururi virtuale cu planuri de etaj.',
-    ixa: 'Vezi zenpano indexer →'
+    hixn: 'Nou:',
+    hix: 'zenpano indexer — arhiva ta 360° pe hartă →',
+    ixnew: 'Nou',
+    ixwin: 'Windows',
+    ixbh: 'Vezi pe o singură hartă toate pozele 360° rătăcite prin PC',
+    ixlead: 'Ai multe panorame 360° împrăștiate prin foldere și vrei să le organizezi și să le vezi pe hartă? Te ajută noul',
+    ixlead2: '.',
+    ixb1: 'Găsește toate fotografiile 360° din foldere, le pune pe hartă și le deschide într-un viewer 360°.',
+    ixb2: 'Face tururi virtuale cu săgeți, note și plan de etaj și exportă un pachet HTML de sine stătător pentru client.',
+    ixb3: 'Un singur .exe portabil, local — fără cloud, fără abonament, cu probă gratuită pe propria arhivă.',
+    ixbtn1: 'Încearcă turul demo live',
+    ixbtn2: 'Vezi zenpano indexer',
+    ixp: 'Ai deja zeci sau sute de sfere 360°? zenpano indexer (Windows) îți ține toată arhiva pe hartă și exportă tururi gata de trimis clienților — probă gratuită pe propriile foldere.',
+    ixa: 'Detalii și probă gratuită pentru zenpano indexer →'
   };
   var EN = {};
   document.querySelectorAll('[data-t]').forEach(function (n) { EN[n.dataset.t] = n.textContent; });
