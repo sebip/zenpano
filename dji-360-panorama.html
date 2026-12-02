@@ -94,7 +94,7 @@
     {"@type": "Question", "name": "What actually ends up on Facebook when you share a DJI Fly 360 sphere?",
      "acceptedAnswer": {"@type": "Answer", "text": "The sphere DJI Fly saves is a compressed preview built from compressed photos at a reduced size. On a phone screen it looks passable, but when you zoom in on a house, street, or path, details blur, the sky clips to white next to the sun, and over water the far shore can step up or down at a seam."}},
     {"@type": "Question", "name": "What is already sitting on your SD card?",
-     "acceptedAnswer": {"@type": "Answer", "text": "When your drone shoots a sphere, it stores the individual frames in DCIM\\PANORAMA, one subfolder per flight: 26 frames on a Mini 2, Mini 2 SE, or Mini 4K (JPG and, with RAW enabled, DNG), 35 frames on a Mini 3 Pro or Mini 4 Pro (DNG when set to RAW), and 25 frames on a Mavic Air. Stitching the original DNGs in zenpano reaches 16384 × 8192 px on a Mini 2 and about 16500 × 8250 px on a Mini 3 Pro or Mini 4 Pro."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "When your drone shoots a sphere, it stores the individual frames in DCIM\\PANORAMA, one subfolder per flight: 26 frames on a Mini 2, Mini 2 SE, or Mini 4K (JPG and, with RAW enabled, DNG), 35 frames on a Mini 3 Pro or Mini 4 Pro (DNG when set to RAW), 33 frames on an Air 3S, and 25 frames on a Mavic Air. Stitching the original DNGs in zenpano gives 16524 × 8262 px on every supported drone; the Mini 2 camera JPGs alone give 10752 × 5376 px."}},
     {"@type": "Question", "name": "How do you go from card to finished sphere on your phone?",
      "acceptedAnswer": {"@type": "Answer", "text": "In zenpano on Android, pick the folder, choose the source (JPG frames for the fast route, or DNG / DNG+ with Shadow recovery and Highlight reduction sliders), and start—no PC needed. On a Mini 2 sphere, 26 DNG frames take about four minutes with DNG+. Afterwards, zenpano fills the overhead gap at the zenith to match the surrounding sky, with a Margin setting to leave out propellers on windy flights."}},
     {"@type": "Question", "name": "What happens when something moves between shots?",
@@ -104,7 +104,7 @@
     {"@type": "Question", "name": "What does the Windows version add, and does it work with Lightroom Classic?",
      "acceptedAnswer": {"@type": "Answer", "text": "The Windows version adds quick adjustments (like Dehaze and Clarity), complex repairs with individual frame adjustments, and 16-bit TIFF or linear DNG export. It also comes with a Lightroom Classic plug-in that writes 16-bit TIFFs with gimbal metadata, launches zenpano, starts the stitch, and returns the sphere to your Lightroom catalog as a JPG and, with a licence, as a 16-bit TIFF."}},
     {"@type": "Question", "name": "Which DJI drones are supported and how does the free trial work?",
-     "acceptedAnswer": {"@type": "Answer", "text": "zenpano supports the DJI Mini 2, Mini 2 SE, Mini 4K, Mini 4 Pro, and Mavic Air, with beta support for the Mini 3, Mini 3 Pro, Air 3, Air 2S, Mini 5 Pro, and Mavic Pro, on Android and Windows. The free trial has no panorama limit and adds a \"zenpano · trial\" watermark; a licence removes it (€19 for one device or €29 for PC + phone, one payment, no subscription)."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "zenpano supports the DJI Mini 2, Mini 2 SE, Mini 4K, Mini 4 Pro, and Mavic Air, with beta support for the Mini 3, Mini 3 Pro, Air 3, Air 3S, Air 2S, Mini 5 Pro, and Mavic Pro, on Android and Windows. The free trial has no panorama limit and adds a \"zenpano · trial\" watermark; a licence removes it (€19 for one device or €29 for PC + phone, one payment, no subscription)."}}
   ]
 }
 </script>
@@ -115,7 +115,7 @@
     <a class="brand" href="./">zenpano</a>
     <div class="hright"><nav aria-label="Primary"><a href="./">Home</a><a href="dji-360-panorama.html" aria-current="page">Guide</a><a href="dji-360-settings.html">Shooting tips</a><a href="indexer.html">Indexer</a><a class="triallink" href="./#download">Free trial</a><a class="buylink" href="buy.html">Buy a licence</a></nav></div>
   </header>
-  <div class="kicker">For DJI Mini 2 · Mini 2 SE · Mini 4K · Mini 4 Pro · Mavic Air · beta: Mini 3 · Mini 3 Pro · Air 3 · Air 2S · Mini 5 Pro · Mavic Pro</div>
+  <div class="kicker">For DJI Mini 2 · Mini 2 SE · Mini 4K · Mini 4 Pro · Mavic Air · beta: Mini 3 · Mini 3 Pro · Air 3 · Air 3S · Air 2S · Mini 5 Pro · Mavic Pro</div>
 
   <div>
     <h1>You don't need a newer drone: the full quality is already on your card</h1>
@@ -154,15 +154,15 @@
 
   <div class="cta">
     <h2>Try it on your own spheres</h2>
-    <p>Android and Windows. Supported: DJI Mini 2, Mini 2 SE, Mini 4K, Mini 4 Pro, Mavic Air; in beta: Mini 3, Mini 3 Pro, Air 3, Air 2S, Mini 5 Pro, Mavic Pro. Free trial with a watermark; a licence is €19 for one device or €29 for PC + phone, one payment.</p>
+    <p>Android and Windows. Supported: DJI Mini 2, Mini 2 SE, Mini 4K, Mini 4 Pro, Mavic Air; in beta: Mini 3, Mini 3 Pro, Air 3, Air 3S, Air 2S, Mini 5 Pro, Mavic Pro. Free trial with a watermark; a licence is €19 for one device or €29 for PC + phone, one payment.</p>
     <a class="btn" href="./#download">Download zenpano</a>
     <p>Shooting a new sphere? Read <a href="dji-360-settings.html">how to shoot a DJI sphere for cleaner stitches</a> first: RAW in Pano mode, exposure towards the sun, wind.</p>
   </div>
 
   <section>
     <h2>What is already sitting on your SD card</h2>
-    <p>When your drone shoots a sphere, it stores the individual frames in <code>DCIM\PANORAMA</code>, one subfolder per flight. A Mini 2, Mini 2 SE, or Mini 4K saves 26 frames (<code>DJI_0001</code> to <code>DJI_0026</code>) as JPG and, with RAW enabled, as DNG. A Mini 3 Pro or Mini 4 Pro saves 35 frames, as DNG when the panorama format is set to RAW. A Mavic Air saves 25 frames. Copy that subfolder to your phone or PC before formatting the card.</p>
-    <p>DJI Fly outputs 4096 × 2048 px on the Mini 2, Mini 2 SE, and Mini 4K; 8192 × 4096 px on the Mini 3 Pro; and 12000 × 6000 px on the Mini 4 Pro. When I stitch the original DNGs in zenpano, a Mini 2 sphere reaches 16384 × 8192 px (four times the width), and Mini 3 Pro or Mini 4 Pro spheres reach about 16500 × 8250 px.</p>
+    <p>When your drone shoots a sphere, it stores the individual frames in <code>DCIM\PANORAMA</code>, one subfolder per flight. A Mini 2, Mini 2 SE, or Mini 4K saves 26 frames (<code>DJI_0001</code> to <code>DJI_0026</code>) as JPG and, with RAW enabled, as DNG. A Mini 3 Pro or Mini 4 Pro saves 35 frames, as DNG when the panorama format is set to RAW. An Air 3S saves 33 frames and a Mavic Air 25. Copy that subfolder to your phone or PC before formatting the card.</p>
+    <p>DJI Fly outputs 4096 × 2048 px on the Mini 2, Mini 2 SE, and Mini 4K; 8192 × 4096 px on the Mini 3 Pro; and 12000 × 6000 px on the Mini 4 Pro and Air 3S. DJI GO 4 gives 8192 × 4096 px on the Mavic Air. When I stitch the original DNGs in zenpano, every sphere comes out at 16524 × 8262 px, four times the width of the Mini 2 sphere from DJI Fly.</p>
     <figure>
       <img class="shot" src="img/card_panorama.jpg" alt="Diagram of the PANORAMA folder on a DJI Mini 2 card: one subfolder with 26 frames, each saved as JPG and DNG">
       <figcaption class="cap">One sphere on a Mini 2 card: 26 frames, each as JPG and DNG. In DCIM/100MEDIA a small DJI_0434.html file only points to this subfolder; DJI Fly stitches its own sphere on the phone.</figcaption>
