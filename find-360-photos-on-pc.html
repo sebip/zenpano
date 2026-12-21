@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to find all the 360° photos on your PC and see them on a map · zenpano</title>
+<meta name="description" content="Scan local folders and network drives on Windows for 360° JPEGs from Insta360, GoPro Max, Ricoh Theta and drones, group variants, filter by camera or date, and place shots without GPS.">
+<link rel="canonical" href="https://sebip.github.io/zenpano/find-360-photos-on-pc.html">
+<meta property="og:title" content="How to find all the 360° photos on your PC and see them on a map">
+<meta property="og:description" content="Scan folders and network drives on Windows for 360° JPEGs, filter by camera, date or map area, and place shots without GPS.">
+<meta property="og:image" content="https://sebip.github.io/zenpano/img/indexer/hero.jpg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+ :root{
+  color-scheme: dark;
+  --ground:#14161c; --surface:#1b1f27; --line:#2e3441;
+  --text:#e8eaf0; --dim:#98a1b2; --faint:#6b7486;
+  --accent:#f2a03d; --teal:#74d7d2;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --ui:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+ }
+ *{box-sizing:border-box}
+ body{background:var(--ground); color:var(--text); font-family:var(--ui); font-size:16px; line-height:1.6; margin:0}
+ .wrap{max-width:820px; margin:0 auto; padding-inline:18px; padding-block:28px 64px; display:flex; flex-direction:column; gap:40px}
+ header{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+ .brand{font-family:var(--display); font-weight:700; font-size:24px; letter-spacing:-.01em; color:var(--text); text-decoration:none}
+ .hright{display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+ header nav{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+ header nav a{color:var(--dim); font:500 14px var(--display); text-decoration:none}
+ header nav a:hover,header nav a:focus-visible,header nav a[aria-current]{color:var(--text); text-decoration:underline}
+ header nav a.triallink{color:var(--teal); font-weight:600}
+ header nav a.buylink{color:var(--accent); font-weight:600}
+ .kicker{font-family:var(--display); font-weight:600; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent)}
+ h1{font-family:var(--display); font-weight:700; font-size:clamp(28px,4.6vw,44px); line-height:1.1; letter-spacing:-.02em; margin:10px 0 14px; text-wrap:balance}
+ .byline{font:500 13px var(--mono); color:var(--dim); margin:-4px 0 14px}
+ .lede{color:var(--dim); font-size:17px; margin:0}
+ .toc{border:1px solid var(--line); border-radius:10px; padding:14px 18px; background:var(--surface)}
+ .toc h2{font-family:var(--display); font-weight:600; font-size:15px; margin:0 0 8px; color:var(--text)}
+ .toc ul{margin:0; padding-left:18px}
+ .toc li{color:var(--dim); margin-bottom:4px; font-size:14.5px}
+ .toc li:last-child{margin-bottom:0}
+ section h2{font-family:var(--display); font-weight:600; font-size:clamp(21px,3vw,27px); margin:0 0 10px; letter-spacing:-.01em; text-wrap:balance}
+ section p, section li{color:var(--dim)}
+ section p{margin:0 0 12px}
+ section ul, section ol{margin:0 0 12px; padding-left:22px}
+ section li{margin-bottom:6px}
+ b, strong{color:var(--text); font-weight:600}
+ code{font-family:var(--mono); font-size:14px; background:var(--surface); border:1px solid var(--line); border-radius:5px; padding:1px 6px; color:var(--text)}
+ .cap{font-family:var(--mono); font-size:12.5px; color:var(--faint); margin:8px 0 0}
+ figure{margin:10px 0 18px}
+ .shot{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:var(--surface)}
+ .cta{border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:12px; background:var(--surface)}
+ .cta h2{margin:0}
+ .cta p{margin:0; color:var(--dim)}
+ .btn{align-self:flex-start; background:var(--accent); color:#171009; font:600 16px var(--display); text-decoration:none; padding:12px 20px; border-radius:10px}
+ .btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+ a{color:var(--teal)}
+ footer{color:var(--faint); font-size:13px; border-top:1px solid var(--line); padding-top:16px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to find all the 360° photos on your PC and see them on a map",
+  "description": "Scan local folders and network drives on Windows for 360° JPEGs from Insta360, GoPro Max, Ricoh Theta and drones, group variants, filter by camera or date, and place shots without GPS.",
+  "image": "https://sebip.github.io/zenpano/img/indexer/hero.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Sebastian Pintea"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Sebastian Pintea"
+  },
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "mainEntityOfPage": "https://sebip.github.io/zenpano/find-360-photos-on-pc.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "zenpano",
+      "item": "https://sebip.github.io/zenpano/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "zenpano indexer",
+      "item": "https://sebip.github.io/zenpano/indexer.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to find all the 360° photos on your PC and see them on a map",
+      "item": "https://sebip.github.io/zenpano/find-360-photos-on-pc.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <a class="brand" href="./">zenpano</a>
+  <div class="hright"><nav aria-label="Primary"><a href="./">Home</a><a href="dji-360-panorama.html">Guide</a><a href="dji-360-settings.html">Shooting tips</a><a href="indexer.html">Indexer</a><a class="triallink" href="indexer.html#download">Free trial</a><a class="buylink" href="buy.html#indexer">Buy a licence</a></nav></div>
+ </header>
+ <div class="kicker">Windows · Insta360 · GoPro Max · Ricoh Theta · Drones · 2:1 JPEGs · One .exe · Pay once</div>
+
+ <div>
+  <h1>How to find all the 360° photos on your PC and see them on a map</h1>
+  <p class="byline">By Sebastian Pintea · Updated 21 December 2026 · 5 min read</p>
+  <p class="lede">After a few years with a 360° camera or a drone, spheres end up scattered across date folders, SD card backups, export subfolders and external or network drives. You don't need to sort or rename them into one place first: <a href="indexer.html">zenpano indexer</a> scans your folders where they sit, groups re-exports, and puts everything on a map with a 360° viewer.</p>
+ </div>
+
+ <nav class="toc" aria-label="In this guide">
+  <h2>In this guide</h2>
+  <ul>
+   <li><a href="#scan">1. Scan local folders and network drives without moving files</a></li>
+   <li><a href="#detection">2. How 360° JPEGs are detected and variants grouped</a></li>
+   <li><a href="#filters">3. Filter by camera, software, date, altitude or map area</a></li>
+   <li><a href="#no-gps">4. Place panoramas that have no GPS</a></li>
+   <li><a href="#limitations">What it doesn't do</a></li>
+  </ul>
+ </nav>
+
+ <section id="scan">
+  <h2>1. Scan local folders and network drives without moving files</h2>
+  <p><a href="indexer.html">zenpano indexer</a> is a single portable Windows program (Windows 10 or 11, 64-bit) with no installer and no account.</p>
+  <ol>
+   <li>Unzip the download into a folder you can write to, such as <code>Documents\zenpano-indexer</code>. Keep it out of <code>Program Files</code>, because the index, cached previews and licence stay next to <code>zenpano-indexer.exe</code>.</li>
+   <li>Run <code>zenpano-indexer.exe</code>, click <b>Start</b>, then click <b>Open in browser</b>.</li>
+   <li>In the page, click <b>Browse…</b> (or paste a local or network path such as <code>\\Server\panoramas</code> into <b>Add folder</b>) and click <b>Scan and add</b>.</li>
+  </ol>
+  <p>During scanning, the indexer reads only the headers of <code>.jpg</code> and <code>.jpeg</code> files without decoding full images or modifying your originals. It lists all indexed root folders underneath with their panorama counts. Later, click <b>Refresh index</b> (or the refresh button next to one folder) to add new files and drop deleted ones, or use <b>Remove folder from index</b> to drop a folder from the list while leaving the files on disk untouched.</p>
+  <figure>
+   <img class="shot" src="img/indexer/hero.jpg" width="1600" height="1000" loading="lazy" alt="zenpano indexer in a browser showing indexed folders, filter controls, map pins on the left and panorama cards on the right">
+   <figcaption class="cap">Indexed folders, filter bar, clustered map pins on the left and panorama cards on the right</figcaption>
+  </figure>
+ </section>
+
+ <section id="detection">
+  <h2>2. How 360° JPEGs are detected and variants grouped</h2>
+  <p>Spheres exported by different cameras and tools don't all carry the same metadata, so scanning checks two signals:</p>
+  <ul>
+   <li><b>Confirmed 360° (green <code>360</code> badge):</b> JPEG files carrying the Google Photo Sphere (<code>GPano</code>) XMP tag — written by modern 360° cameras (Insta360, GoPro Max, Ricoh Theta), drone apps and stitchers. When cropped dimensions are declared in XMP, the scanner checks that the image shape still matches so a flat crop isn't mistaken for a sphere.</li>
+   <li><b>Untagged 2:1 exports (amber <code>?</code> badge):</b> older exports or stitchers that omit the tag are still found when the JPEG has an aspect ratio close to <code>2:1</code> (between <code>1.9</code> and <code>2.1</code>), is at least <code>3000 px</code> wide, is not an untouched camera original, and is not a video player snapshot.</li>
+  </ul>
+  <p>Repeated re-exports nested inside <code>export</code> subfolders are deduplicated to the final copy (while copying missing GPS, date, camera, software or ISO fields from the dropped duplicate), and numeric reduced-size exports (such as <code>40.jpg</code>) are skipped automatically.</p>
+  <p>When you keep several edits of the same shot (for example <code>-Edit</code>, <code>_PureShot</code> or <code>_merged</code>), they group onto a single card with a <code>×N</code> badge. Click the card to open the 360° viewer (served from cached <code>4096 px</code> previews for fast loading), switch between variants from the bar below while keeping the exact same viewing angle, and mark your preferred version — or tick <b>all variants</b> in the header to show every file separately. Little planets saved next to a panorama as <code>*_tiny.jpg</code> are detected too.</p>
+  <figure>
+   <img class="shot" src="img/indexer/variants.jpg" width="1600" height="1000" loading="lazy" alt="Built-in 360 viewer with the Variants bar below the panorama, the preferred version marked with a star, and the details button in the corner">
+   <figcaption class="cap">Switching between grouped variants of one shot at the same viewing angle; the ℹ button shows the photo details</figcaption>
+  </figure>
+ </section>
+
+ <section id="filters">
+  <h2>3. Filter by camera, software, date, altitude or map area</h2>
+  <p>Every panorama with coordinates appears on the interactive map on the left, where you can switch between <b>Map</b> (streets) and <b>Satellite</b>. Click any pin for a thumbnail preview and <b>Open 360°</b>, or click the map icon on any card to center the map on that spot.</p>
+  <p>The top bar lets you narrow thousands of spheres down in seconds by:</p>
+  <ul>
+   <li><b>Search path/name</b> (matches file paths, filenames and any room names you added);</li>
+   <li><b>Date range</b> (read from EXIF capture time, parent folder dates such as <code>2021-11-20</code>, or file creation date as a fallback);</li>
+   <li><b>Camera</b>, <b>Software</b>, <b>ISO</b>, <b>Altitude min / max</b> (from EXIF), and <b>Folder</b>;</li>
+   <li><b>Detection type</b> (<code>GPano</code>, untagged <code>2:1</code>, <b>also those without GPS</b>, or <b>only with a little planet</b>);</li>
+   <li><b>only in the map area</b>, so the card list updates automatically as you pan and zoom across the map;</li>
+   <li><b>group by folder (for duplicates)</b>, to line up shots from the same session side by side.</li>
+  </ul>
+  <p>Inside the viewer you can also jump straight to the file in Windows Explorer with <b>Open location</b>, open the sphere in zenpano stitcher with <b>Send to zenpano</b>, or send an unwanted duplicate to the Windows Recycle Bin after confirmation.</p>
+ </section>
+
+ <section id="no-gps">
+  <h2>4. Place panoramas that have no GPS</h2>
+  <p>360° cameras often shoot indoors or without a phone GPS link, and re-exports sometimes strip location metadata. Keep <b>also those without GPS</b> ticked, then place those spheres in any of three ways:</p>
+  <ol>
+   <li><b>Click on the map:</b> click the pin icon on a card, then click the spot on the map. If other shots in that same folder also lack GPS, tick <b>also the other N without GPS from this folder</b> in the top bar to place the whole session in one click.</li>
+   <li><b>Paste coordinates:</b> copy <code>latitude, longitude</code> (for example from a map) into the top placement bar and click <b>Set</b>.</li>
+   <li><b>Sync with GPX / SRT:</b> click <b>Sync with GPX / SRT</b> and pick one or more <code>.gpx</code> tracks (from a phone or watch) or DJI <code>.srt</code> telemetry files. The indexer matches each photo's EXIF capture time against the track (within 2 minutes) and asks before placing the matches.</li>
+  </ol>
+  <p>Hand-set locations are stored locally next to <code>zenpano-indexer.exe</code> so your original JPEGs remain untouched and rescans never wipe your pins. With a licence, <b>Write locations into files</b> saves your hand-set coordinates into the JPEG EXIF GPS fields without re-encoding the image and keeping the file date (skipping files that already have GPS or extra metadata blocks such as thumbnails or MakerNotes that could be lost), and <b>Export KML</b> exports the shown located panoramas for Google Earth.</p>
+  <figure>
+   <img class="shot" src="img/indexer/place.jpg" width="1600" height="1000" loading="lazy" alt="Top placement bar open over the satellite map showing coordinate input and batch folder placement option">
+   <figcaption class="cap">Placing a panorama without GPS by clicking on the map or pasting coordinates</figcaption>
+  </figure>
+ </section>
+
+ <section id="limitations">
+  <h2>What it doesn't do</h2>
+  <ul>
+   <li><b>Windows only:</b> indexing, placing pins and editing require Windows 10 or 11 (64-bit). There is no macOS, Linux or mobile app for indexing, though you can tick <b>Reachable from the network</b> before starting to let phones or tablets on your local network browse the map and 360° viewer in read-only mode.</li>
+   <li><b>No raw camera files or TIFFs:</b> camera and drone raw files (<code>.insv</code>, <code>.insp</code>, <code>.360</code>, <code>.dng</code>) and <code>.tif</code> / <code>.tiff</code> files are skipped until exported as 360° / 2:1 JPEGs.</li>
+   <li><b>No panorama stitching:</b> zenpano indexer organizes already-stitched spheres. If you fly a DJI drone and want to stitch raw DNG or JPG frames into a full-resolution sphere, use <a href="./">zenpano (stitcher)</a>.</li>
+   <li><b>Map tiles require internet:</b> street and satellite map tiles load from Esri (and at most once a day the app checks a small map-keys file from <code>sebip.github.io</code>, without sending archive data). Without internet, scanning, pins, list, filters and the 360° viewer still work.</li>
+   <li><b>Untagged flat 2:1 photos:</b> a regular cropped <code>2:1</code> JPEG at least <code>3000 px</code> wide with no panorama tag can appear under the amber <code>?</code> filter; untick <b>probably a panorama</b> to show only confirmed <code>360</code> files.</li>
+   <li><b>Free trial limits:</b> scanning finds your whole archive and shows the summary, with the first 15 scenes active (up to 3 variants of one shot share one slot). Remaining scenes appear as grey dots on the map and locked rows showing only date and GPS status. Writing locations into files and KML export require the €19 one-time licence.</li>
+  </ul>
+ </section>
+
+ <div class="cta">
+  <h2>Try it on your own folders</h2>
+  <p>Download the portable Windows .exe, scan your archive, and test the map, filters, GPX/SRT sync and 360° viewer on your own files before buying. A licence is €19 once, with no subscription.</p>
+  <a class="btn" href="indexer.html#download">Get zenpano indexer →</a>
+  <p>Want to turn mapped rooms into a shareable tour? Read <a href="offline-virtual-tour.html">how to make a 360° virtual tour without a subscription</a>.</p>
+ </div>
+
+ <footer>zenpano is an independent app, not affiliated with DJI, Insta360, GoPro or Ricoh. All brand names are trademarks of their owners. · <a href="./">zenpano home</a> · <a href="indexer.html">zenpano indexer</a> · <a href="https://www.youtube.com/@zenpano" target="_blank" rel="noopener">YouTube</a></footer>
+</div>
+<script data-goatcounter="https://zenpano.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -52,6 +52,8 @@
 
 - [Why the DJI Fly sphere looks soft and how to stitch 16K spheres from RAW](https://sebip.github.io/zenpano/dji-360-panorama.html): Detailed guide to SD card frame counts, DNG+ processing on Android and Windows, zenith sky filling, seam repair, cropping and Lightroom Classic export.
 - [How to shoot a DJI 360 sphere: settings for RAW, exposure and wind](https://sebip.github.io/zenpano/dji-360-settings.html): Field shooting tips covering Pano RAW settings, metering toward the sun, dusk shutter speeds, wind and moving subjects.
+- [How to find all the 360° photos on your PC and see them on a map](https://sebip.github.io/zenpano/find-360-photos-on-pc.html): Step-by-step guide to scanning archives and network drives with zenpano indexer, filtering shots, grouping variants and placing panoramas without GPS.
+- [Make a 360° virtual tour without a subscription](https://sebip.github.io/zenpano/offline-virtual-tour.html): Step-by-step guide to naming rooms, placing navigation arrows and info pins, aligning floor plans and exporting a standalone offline `.zip` tour.
 
 ## Legal and support
 
