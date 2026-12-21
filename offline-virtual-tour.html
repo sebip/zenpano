@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Make a 360° virtual tour without a subscription (offline client package) · zenpano</title>
+<title>Make a 360° virtual tour without a subscription: offline package for a client (or friend) · zenpano</title>
 <meta name="description" content="Build a 360° virtual tour on Windows with room names, arrows, info notes and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.">
 <link rel="canonical" href="https://sebip.github.io/zenpano/offline-virtual-tour.html">
-<meta property="og:title" content="Make a 360° virtual tour without a subscription (an offline package for your client)">
+<meta property="og:title" content="Make a 360° virtual tour without a subscription: an offline package for a client (or friend)">
 <meta property="og:description" content="Add room names, navigation arrows, info pins and floor plans on Windows, then export a standalone HTML .zip your client opens locally or on any web host.">
 <meta property="og:image" content="https://sebip.github.io/zenpano/img/indexer/pack.jpg">
 <meta property="og:type" content="article">
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Make a 360° virtual tour without a subscription (an offline package for your client)",
+  "headline": "Make a 360° virtual tour without a subscription: an offline package for a client (or friend)",
   "description": "Build a 360° virtual tour on Windows with room names, arrows, info notes and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.",
   "image": "https://sebip.github.io/zenpano/img/indexer/pack.jpg",
   "author": {
@@ -99,7 +99,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Make a 360° virtual tour without a subscription (an offline package for your client)",
+      "name": "Make a 360° virtual tour without a subscription: an offline package for a client (or friend)",
       "item": "https://sebip.github.io/zenpano/offline-virtual-tour.html"
     }
   ]
@@ -115,7 +115,7 @@
  <div class="kicker">Windows · Insta360 · GoPro Max · Ricoh Theta · Drones · 2:1 JPEGs · One .exe · Pay once</div>
 
  <div>
-  <h1>Make a 360° virtual tour without a subscription (an offline package for your client)</h1>
+  <h1>Make a 360° virtual tour without a subscription: an offline package for a client (or friend)</h1>
   <p class="byline">By Sebastian Pintea · Updated 21 December 2026 · 5 min read</p>
   <p class="lede">When you shoot a house, site or venue with a 360° camera or drone, paying a monthly hosting fee per tour adds up quickly — and if a subscription ends, the link dies. <a href="indexer.html">zenpano indexer</a> lets you link rooms, add info notes and floor plans locally on Windows, then export a standalone HTML <code>.zip</code> package your client keeps and opens in any browser.</p>
  </div>
@@ -126,7 +126,7 @@
    <li><a href="#rooms-arrows">1. Name rooms and place arrows between panoramas</a></li>
    <li><a href="#notes">2. Add info pins for key details</a></li>
    <li><a href="#floor-plan">3. Place rooms on a floor plan and align the view cone</a></li>
-   <li><a href="#export">4. Export the standalone .zip package for your client</a></li>
+   <li><a href="#export">4. Export the standalone .zip package for a client (or friend)</a></li>
    <li><a href="#limitations">What it doesn't do</a></li>
   </ul>
  </nav>
@@ -139,6 +139,10 @@
    <li><b>Add navigation arrows:</b> rotate the 360° view toward a doorway, hallway or next spot, click <b>Arrow here</b>, and pick the target panorama. By default the picker lists panoramas from the same folder; tick <b>all folders</b> to link across folders (up to 12 arrows per panorama).</li>
   </ol>
   <p>Every edit is stored in the indexer's own folder next to <code>zenpano-indexer.exe</code> — your original JPEG files stay untouched. Below the bar, arrow chips let you turn the view straight toward any arrow or remove it. When two rooms link to each other with opposing arrows, stepping through the tour automatically opens the next room facing forward in the direction you walked.</p>
+  <figure>
+   <img class="shot" src="img/indexer/tour-lake.jpg" width="1280" height="799" loading="lazy" alt="Outdoor tour from drone 360 spheres: a lake shore panorama with a navigation arrow over the water leading to the next spot, named Bay">
+   <figcaption class="cap">Tours work outdoors too: three drone spheres around a lake, linked with arrows</figcaption>
+  </figure>
  </section>
 
  <section id="notes">
@@ -166,14 +170,14 @@
  </section>
 
  <section id="export">
-  <h2>4. Export the standalone .zip package for your client</h2>
+  <h2>4. Export the standalone .zip package for a client (or friend)</h2>
   <p>When your rooms, arrows, notes and plans are ready:</p>
   <ol>
    <li>Use the top filters (for instance <b>Folder</b> or <b>Date</b>) so the list shows only the panoramas you want in this tour (up to 150 panoramas per package).</li>
    <li>Click <b>Package for a client</b>, enter a title, and save the <code>.zip</code> archive. (With a licence, the app also asks whether to keep or omit the <code>Made with zenpano indexer</code> footer.)</li>
   </ol>
   <p>The <code>.zip</code> contains a self-contained <code>index.html</code> viewer, thumbnails, <code>4096 px</code> 360° views bundled so they open straight from disk in modern browsers, your floor plan images, room names, arrows and notes — with zero local disk paths included.</p>
-  <p>Send the <code>.zip</code> to your client: they unzip it and open <code>index.html</code> directly in any browser with no indexer, no server and no account, or you upload the unzipped folder to your own web hosting. The tour displays floor plan and/or map tabs, a collapsible corner mini-plan or minimap, a bottom <b>Rooms</b> strip (or <b>Nearby</b> within 5 km for outdoor sets with GPS), a <b>Back</b> button after stepping through arrows, and an EN/RO language switcher. You can inspect a real exported package in <a href="demo-tour/index.html" target="_blank" rel="noopener">the live demo tour</a>.</p>
+  <p>Send the <code>.zip</code> to your client: they unzip it and open <code>index.html</code> directly in any browser with no indexer, no server and no account, or you upload the unzipped folder to your own web hosting. Whoever gets it, a client or a friend, needs no software at all: the tour works in any modern browser on Windows, macOS, Linux, Android, iPhone and iPad. The tour displays floor plan and/or map tabs, a collapsible corner mini-plan or minimap, a bottom <b>Rooms</b> strip (or <b>Nearby</b> within 5 km for outdoor sets with GPS), a <b>Back</b> button after stepping through arrows, and an EN/RO language switcher. You can inspect a real exported package in <a href="demo-tour/index.html" target="_blank" rel="noopener">the live demo tour</a>.</p>
   <figure>
    <img class="shot" src="img/indexer/pack.jpg" width="1600" height="1000" loading="lazy" alt="Exported client package opened in a browser showing a room panorama with info notes, a corner mini-plan with orientation cone and the bottom Rooms strip">
    <figcaption class="cap">The exported client package open in a browser: no server or account required</figcaption>
