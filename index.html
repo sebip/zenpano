@@ -131,7 +131,51 @@
   @media (min-width:800px){
     .ixpromo{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:24px; padding:24px}
   }
+  .trust{color:var(--dim); font:500 13px var(--mono); margin:-6px 0 0}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "zenpano",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows, Android",
+  "url": "https://sebip.github.io/zenpano/",
+  "image": "https://sebip.github.io/zenpano/img/pano.jpg",
+  "description": "Stitches the original frames of a DJI drone sphere (JPG or RAW DNG) into a 360 panorama up to 16524 x 8262 px, on Android and Windows, offline. Fills the sky hole at the zenith, levels the horizon, repairs seams and makes little planets.",
+  "featureList": [
+    "360 sphere from the drone's original JPG or RAW (DNG) frames, up to 16524 x 8262 px",
+    "Shadows, highlights, exposure and noise sliders with a quick preview before stitching",
+    "Automatic zenith fill: the sky hole at the top of DJI spheres",
+    "Horizon levelling",
+    "Repair a seam or a moving subject in one area",
+    "Little planet and inverted little planet (sky in the middle)",
+    "Wide-angle photo, 180 degree band or fixed formats cropped from the sphere",
+    "Open a finished panorama to edit it, level it, refill the zenith or make a little planet",
+    "Works offline, no account, photos stay on the device"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Sebastian Pintea"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "One device (Windows PC or Android phone)",
+      "price": "19",
+      "priceCurrency": "EUR",
+      "url": "https://sebip.github.io/zenpano/buy.html"
+    },
+    {
+      "@type": "Offer",
+      "name": "PC + phone (one Windows PC and one Android phone)",
+      "price": "29",
+      "priceCurrency": "EUR",
+      "url": "https://sebip.github.io/zenpano/buy.html"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -157,6 +201,7 @@
   <div class="hero">
     <div class="kicker" data-t="kicker">For DJI Mini 2 · Mini 2 SE · Mini 4K · Mini 4 Pro · Mavic Air · beta: Mini 3 · Mini 3 Pro · Air 3 · Air 3S · Air 2S · Mini 5 Pro · Mavic Pro</div>
     <h1 data-t="h1">You don't need a newer drone: the full quality is already on your card</h1>
+    <p class="trust" data-t="trust">Android &amp; Windows · Works offline · No account · Photos stay on your device · One payment, no subscription</p>
     <p class="lede" data-t="lede">For every sphere the drone also saves the original frames, as JPG and RAW (DNG). zenpano stitches them into a 360 sphere up to 16524 px wide instead of the 4096 px DJI Fly gives you on a Mini 2, on your phone or your PC, in a few minutes.</p>
     <p class="herobtns"><a class="btn" href="#download" data-t="hb1">Free trial</a> <a class="btn ghost" href="dji-360-panorama.html" data-t="hb2">Why the DJI Fly sphere looks soft</a></p>
     <p class="heronote"><a href="indexer.html"><span class="heronew" data-t="hixn">New:</span> <span data-t="hix">zenpano indexer — your 360° archive on a map →</span></a></p>
@@ -422,6 +467,7 @@
   var RO = {
     kicker: 'Pentru DJI Mini 2 · Mini 2 SE · Mini 4K · Mini 4 Pro · Mavic Air · în beta: Mini 3 · Mini 3 Pro · Air 3 · Air 3S · Air 2S · Mini 5 Pro · Mavic Pro',
     h1: 'Nu ai nevoie de o dronă mai nouă: calitatea maximă e deja pe card',
+    trust: 'Android și Windows · Merge fără internet · Fără cont · Pozele rămân pe dispozitiv · O singură plată, fără abonament',
     lede: 'Pentru fiecare sferă, drona salvează și cadrele originale, ca JPG și RAW (DNG). zenpano le lipește într-o sferă 360 de până la 16524 px lățime, în loc de 4096 px cât dă DJI Fly pe un Mini 2, pe telefon sau pe PC, în câteva minute.',
     hb1: 'Probă gratuită', hb2: 'De ce sfera din DJI Fly e moale',
     kh: 'Rotește-o singur', kp: 'Același zbor de toamnă peste baraj, în trei variante. Comută între ele și mărește copacii, barca sau malul îndepărtat.',

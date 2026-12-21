@@ -90,7 +90,82 @@
   .faq details[open] summary::after{content:"−"}
   .faq summary:focus-visible{outline:2px solid var(--teal); outline-offset:-2px; border-radius:10px}
   .faq details p{margin:0; padding:0 18px 16px; color:var(--dim); font-size:15px; max-width:66ch}
+  .trust{color:var(--dim); font:500 13px var(--mono); margin:-6px 0 0}
+  a.linkcard{text-decoration:none; color:var(--text)}
+  a.linkcard:hover,a.linkcard:focus-visible{border-color:var(--teal); outline:none}
+  .cardlink{color:var(--teal); font:600 14px var(--display); margin-top:auto}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "zenpano indexer",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows",
+  "url": "https://sebip.github.io/zenpano/indexer.html",
+  "image": "https://sebip.github.io/zenpano/img/indexer/hero.jpg",
+  "description": "One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.",
+  "author": {
+    "@type": "Person",
+    "name": "Sebastian Pintea"
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "Licence · one Windows PC",
+    "price": "19",
+    "priceCurrency": "EUR",
+    "url": "https://sebip.github.io/zenpano/buy.html#indexer"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which cameras work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any 360° camera, drone or stitching tool that exports 2:1 JPEG panoramas — including Insta360, GoPro Max, Ricoh Theta and DJI drones. Files with a 360° panorama tag are confirmed automatically; untagged 2:1 JPEGs are detected too. Raw camera formats (.insv, .insp, .360, .dng) and TIFF files are skipped until exported as 2:1 JPEG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work without internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, without sending any archive data.)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my data stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour arrows, notes and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I change my computer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A licence key is tied to one Windows PC, using the device code shown in «Activate». If you replace or reset your computer, write to us with the new device code and we will send a new key free of charge."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it stitch panoramas too?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — zenpano indexer works with already-stitched 360° / 2:1 JPEGs. If you fly a DJI drone and want to stitch the card's RAW (DNG) or JPG frames into a sharp 360° sphere, use zenpano (stitcher)."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -114,6 +189,7 @@
   <div class="hero">
     <div class="kicker" data-t="kicker">Windows · Insta360 · GoPro Max · Ricoh Theta · Drones · 2:1 JPEGs · One .exe · Pay once</div>
     <h1 data-t="h1">Your 360° photos on a map — and offline virtual tours, without a subscription</h1>
+    <p class="trust" data-t="trust">Works offline (except map tiles) · No account · Photos stay on your PC · One payment, no subscription</p>
     <p class="lede" data-t="lede">One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.</p>
     <p class="herobtns"><a class="btn" href="#download" data-t="hb1">Free trial</a></p>
     <figure>
@@ -261,6 +337,7 @@
     nbuy: 'Cumpără o licență',
     kicker: 'Windows · Insta360 · GoPro Max · Ricoh Theta · Drone · JPEG 2:1 · Un singur .exe · Plătești o dată',
     h1: 'Panoramele tale 360° pe hartă și tururi virtuale offline, fără abonament',
+    trust: 'Merge fără internet (cu excepția hărții) · Fără cont · Pozele rămân pe PC · O singură plată, fără abonament',
     lede: 'Un singur .exe pe Windows îți găsește panoramele 360° de pe disc, le pune pe hartă cu viewer 360° și exportă tururi virtuale HTML de sine stătătoare, cu săgeți, note și plan de etaj. Plătești o dată, fișierele rămân locale.',
     hb1: 'Probă gratuită',
     heroc: 'Harta cu pini grupați în stânga, cardurile cu ecusoane 360°, variante, tur și plan în dreapta',
@@ -327,6 +404,13 @@
     q5: 'Face și lipire?',
     a5a: 'Nu — zenpano indexer lucrează cu panorame JPEG 360° / 2:1 deja lipite. Dacă zbori cu dronă DJI și vrei să lipești cadrele RAW (DNG) sau JPG de pe card într-o sferă 360° clară, folosește',
     a5l: 'zenpano (stitcher)',
+    guidesh: 'Ghiduri',
+    g1h: 'Cum găsești toate pozele 360° de pe PC și le pui pe hartă',
+    g1p: 'Scanezi foldere și discuri de rețea după JPEG-uri 360° cu etichetă și exporturi 2:1, filtrezi după cameră sau dată și plasezi pozele fără GPS.',
+    g1a: 'Citește ghidul →',
+    g2h: 'Tur virtual 360° fără abonament (pachet offline pentru client)',
+    g2p: 'Nume de camere, săgeți și note de informare, plan de etaj cu con de orientare și export într-un .zip de sine stătător pentru client.',
+    g2a: 'Citește ghidul →',
     nbuy2: 'Cumpără',
     nterms: 'Termeni',
     nref: 'Politica de rambursare',
