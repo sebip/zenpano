@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Make a 360° virtual tour without a subscription: offline package to share · zenpano</title>
-<meta name="description" content="Build a 360° virtual tour on Windows with room names, arrows, info notes and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.">
+<meta name="description" content="Build a 360° virtual tour on Windows with clickable labels, texts and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.">
 <link rel="canonical" href="https://sebip.github.io/zenpano/offline-virtual-tour.html">
 <meta property="og:title" content="Make a 360° virtual tour without a subscription: an offline package to share">
-<meta property="og:description" content="Add room names, navigation arrows, info pins and floor plans on Windows, then export a standalone HTML .zip your client opens locally or on any web host.">
+<meta property="og:description" content="Add names, clickable labels, texts and floor plans on Windows, then export a standalone HTML .zip your client opens locally or on any web host.">
 <meta property="og:image" content="https://sebip.github.io/zenpano/img/indexer/pack.jpg">
 <meta property="og:type" content="article">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -64,7 +64,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Make a 360° virtual tour without a subscription: an offline package to share",
-  "description": "Build a 360° virtual tour on Windows with room names, arrows, info notes and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.",
+  "description": "Build a 360° virtual tour on Windows with clickable labels, texts and a floor plan, and export a standalone HTML .zip package your client opens straight in a browser.",
   "image": "https://sebip.github.io/zenpano/img/indexer/pack.jpg",
   "author": {
     "@type": "Person",
@@ -117,14 +117,14 @@
  <div>
   <h1>Make a 360° virtual tour without a subscription: an offline package to share</h1>
   <p class="byline">By Sebastian Pintea · Updated 21 December 2026 · 5 min read</p>
-  <p class="lede">When you shoot a house, site or venue with a 360° camera or drone, paying a monthly hosting fee per tour adds up quickly — and if a subscription ends, the link dies. <a href="indexer.html">zenpano indexer</a> lets you link rooms, add info notes and floor plans locally on Windows, then export a standalone HTML <code>.zip</code> package your client keeps and opens in any browser.</p>
+  <p class="lede">When you shoot a house, site or venue with a 360° camera or drone, paying a monthly hosting fee per tour adds up quickly — and if a subscription ends, the link dies. <a href="indexer.html">zenpano indexer</a> lets you link panoramas, add texts and floor plans locally on Windows, then export a standalone HTML <code>.zip</code> package your client keeps and opens in any browser.</p>
  </div>
 
  <nav class="toc" aria-label="In this guide">
   <h2>In this guide</h2>
   <ul>
-   <li><a href="#rooms-arrows">1. Name rooms and place arrows between panoramas</a></li>
-   <li><a href="#notes">2. Add info pins for key details</a></li>
+   <li><a href="#rooms-arrows">1. Name the panoramas and link them with labels</a></li>
+   <li><a href="#notes">2. Add texts for key details</a></li>
    <li><a href="#floor-plan">3. Place rooms on a floor plan and align the view cone</a></li>
    <li><a href="#export">4. Export the standalone .zip package to share</a></li>
    <li><a href="#limitations">What it doesn't do</a></li>
@@ -132,36 +132,39 @@
  </nav>
 
  <section id="rooms-arrows">
-  <h2>1. Name rooms and place arrows between panoramas</h2>
-  <p>First, scan your project folder in <a href="indexer.html">zenpano indexer</a> (see <a href="find-360-photos-on-pc.html">how to index 360° photos on your PC</a>). Open the first panorama in the 360° viewer on the computer running the indexer; you will see the <b>Tour</b> bar directly below the panorama.</p>
+  <h2>1. Name the panoramas and link them with labels</h2>
+  <p>First, scan your project folder in <a href="indexer.html">zenpano indexer</a> (see <a href="find-360-photos-on-pc.html">how to index 360° photos on your PC</a>). In a tour the panoramas are linked by labels placed in the picture: click a label and the next panorama opens.</p>
   <ol>
-   <li><b>Name the room:</b> type a label (up to 40 characters, such as <code>Living room</code>) in the <b>Room name</b> box and press Enter or click outside. Room names appear on cards, in search, on arrow tooltips and in the exported tour.</li>
-   <li><b>Add navigation arrows:</b> rotate the 360° view toward a doorway, hallway or next spot, click <b>Arrow here</b>, and pick the target panorama. By default the picker lists panoramas from the same folder; tick <b>all folders</b> to link across folders (up to 12 arrows per panorama).</li>
+   <li><b>Choose the panoramas:</b> tick the box in the corner of each card. As long as they are ticked, the indexer works only with them.</li>
+   <li><b>Give them names:</b> click <b>Give it a name</b> on a card, type a name (up to 40 characters, such as <code>Living room</code>) and press Tab to go to the next one. The files on disk are not renamed.</li>
+   <li><b>Place the labels:</b> open the first panorama, click <b>Add label</b> below it, click the spot in the picture where the next panorama was taken and choose that panorama. The indexer then offers to add the label that leads back.</li>
+   <li><b>Do the same in the other panoramas,</b> then click through the labels to check that you can reach every panorama and come back. A panorama holds up to 12 labels that open others.</li>
   </ol>
-  <p>Every edit is stored in the indexer's own folder next to <code>zenpano-indexer.exe</code> — your original JPEG files stay untouched. Below the bar, arrow chips let you turn the view straight toward any arrow or remove it. When two rooms link to each other with opposing arrows, stepping through the tour automatically opens the next room facing forward in the direction you walked.</p>
+  <p><b>Outdoors, with GPS in the files,</b> you do not have to find every place yourself. Click <b>Match with the map</b>, choose something you recognise both in the picture and on the satellite map (a crossroads, a large roof, the corner of a lake), click it in the picture, then on the map. The labels of the other panoramas are placed for you, and you can drag any of them.</p>
+  <p>Every edit is stored in the indexer's own folder next to <code>zenpano-indexer.exe</code>; your original JPEG files stay untouched. A label can also be shown as a small arrow, as in the picture below.</p>
   <figure>
    <img class="shot" src="img/indexer/tour-lake.jpg" width="1280" height="799" loading="lazy" alt="Outdoor tour from drone 360 spheres: a lake shore panorama with a navigation arrow over the water leading to the next spot, named Bay">
-   <figcaption class="cap">Tours work outdoors too: three drone spheres around a lake, linked with arrows</figcaption>
+   <figcaption class="cap">Tours work outdoors too: three drone spheres around a lake</figcaption>
   </figure>
  </section>
 
  <section id="notes">
-  <h2>2. Add info pins for key details</h2>
-  <p>You can attach short text notes to specific points inside any panorama — for example notes on materials, equipment, room dimensions or views:</p>
+  <h2>2. Add texts for key details</h2>
+  <p>A label can also hold just a text, for example about materials, equipment, room dimensions or a view:</p>
   <ol>
-   <li>Turn the 360° view until the detail sits in the center.</li>
-   <li>Click <b>Note here</b>, type up to 300 characters, and click <b>Save</b> (or press <code>Ctrl+Enter</code>). Each panorama holds up to 20 notes.</li>
+   <li>Click <b>Add label</b>, then click the detail in the picture.</li>
+   <li>Type up to 300 characters and press Enter. Each panorama holds up to 20 texts.</li>
   </ol>
-  <p>Inside the panorama, each note appears as an <code>i</code> marker that visitors hover or click to read. In the <b>Tour</b> bar below, chips let you rotate straight to a note, edit its text or delete it.</p>
+  <p>Of a longer text only the first line shows until the visitor clicks it. You can also turn a text into a small <code>i</code> sign. Below the panorama, each label has a button that turns the view to it, edits it or deletes it.</p>
  </section>
 
  <section id="floor-plan">
   <h2>3. Place rooms on a floor plan and align the view cone</h2>
   <p>To show where each room sits indoors and which way the viewer is looking:</p>
   <ol>
-   <li>Click <b>Plan</b> below the 360° view to open the floor plan panel on the right, then click <b>Add plan…</b> to upload a floor plan image (<code>PNG</code>, <code>JPEG</code>, <code>WebP</code>, <code>BMP</code> or <code>GIF</code>, up to 25 MB; kept as a local JPEG copy without touching your file). You can add several plans, such as Ground floor and First floor, and rename or delete them at any time.</li>
-   <li>Click on the plan to drop the current panorama (shown as an amber dot). Blue dots mark other rooms already placed on that plan — click any blue dot to jump straight to that panorama.</li>
-   <li>Check the orientation cone: as you pan inside the 360° view, an amber cone turns on the plan in real time. It aligns automatically (<b>from arrows</b>) whenever that room has an arrow to another room placed on the same plan. If a room has no arrow to another dot on the plan, click <b>Align</b>, rotate the panorama toward a clear landmark such as a door or window, and click that same landmark on the plan.</li>
+   <li>Click <b>Plan</b> below the 360° view to open the floor plan panel on the right, then click <b>Draw plan…</b> to draw a simple one, or <b>Add plan…</b> to upload a floor plan image (<code>PNG</code>, <code>JPEG</code>, <code>WebP</code>, <code>BMP</code> or <code>GIF</code>, up to 25 MB; kept as a local JPEG copy without touching your file). You can add several plans, such as Ground floor and First floor, and rename or delete them at any time.</li>
+   <li>Click on the plan to drop the current panorama (shown as an amber dot). The other rooms already placed on that plan show as round photos with their names; click one to open that panorama.</li>
+   <li>Check the orientation cone: as you pan inside the 360° view, an amber cone turns on the plan in real time. It aligns automatically (<b>from arrows</b>) whenever that room has a label to another room placed on the same plan. If a room has no label to another room on the plan, click <b>Align</b>, rotate the panorama toward a clear landmark such as a door or window, and click that same landmark on the plan.</li>
   </ol>
   <figure>
    <img class="shot" src="img/indexer/tour.jpg" width="1600" height="1000" loading="lazy" alt="360 viewer with navigation arrows and an info note on the left, and the floor plan panel with room dots and an orientation cone on the right">
@@ -171,13 +174,14 @@
 
  <section id="export">
   <h2>4. Export the standalone .zip package to share</h2>
-  <p>When your rooms, arrows, notes and plans are ready:</p>
+  <p>When your labels, texts and plans are ready:</p>
   <ol>
-   <li>Use the top filters (for instance <b>Folder</b> or <b>Date</b>) so the list shows only the panoramas you want in this tour (up to 150 panoramas per package).</li>
+   <li>Keep the panoramas of this tour ticked. With none ticked, all the panoramas shown in the list go in.</li>
+   <li>Choose the width next to <b>Package:</b>. <code>4096 px</code> keeps the package small (up to 150 panoramas). With a licence you can also choose <code>8192 px</code> (up to 60) or <code>16384 px</code> (up to 15), which keep the detail when zooming in.</li>
    <li>Click <b>Package to share</b>, enter a title, and save the <code>.zip</code> archive. (With a licence, the app also asks whether to keep or omit the <code>Made with zenpano indexer</code> footer.)</li>
   </ol>
-  <p>The <code>.zip</code> contains a self-contained <code>index.html</code> viewer, thumbnails, <code>4096 px</code> 360° views bundled so they open straight from disk in modern browsers, your floor plan images, room names, arrows and notes — with zero local disk paths included.</p>
-  <p>Send the <code>.zip</code> to your client: they unzip it and open <code>index.html</code> directly in any browser with no indexer, no server and no account, or you upload the unzipped folder to your own web hosting. Whoever gets it, a client or a friend, needs no software at all: the tour works in any modern browser on Windows, macOS, Linux, Android, iPhone and iPad. The tour displays floor plan and/or map tabs, a collapsible corner mini-plan or minimap, a bottom <b>Rooms</b> strip (or <b>Nearby</b> within 5 km for outdoor sets with GPS), a <b>Back</b> button after stepping through arrows, and an EN/RO language switcher. You can inspect a real exported package in <a href="demo-tour/index.html" target="_blank" rel="noopener">the live demo tour</a>.</p>
+  <p>The <code>.zip</code> contains a self-contained <code>index.html</code> viewer, thumbnails, 360° views bundled so they open straight from disk in modern browsers, your floor plans, names, labels and texts. The folders on your disk are not included, but the location, date, altitude and file name of each panorama are, so leave out any place that should stay private.</p>
+  <p>Send the <code>.zip</code> to your client: they unzip it and open <code>index.html</code> directly in any browser with no indexer, no server and no account, or you upload the unzipped folder to your own web hosting. Whoever gets it, a client or a friend, needs no software at all: the tour works in any modern browser on Windows, macOS, Linux, Android, iPhone and iPad. The tour displays floor plan and/or map tabs, a collapsible corner mini-plan or minimap, a bottom <b>Rooms</b> strip (or <b>Nearby</b> within 5 km for outdoor sets with GPS), a <b>Back</b> button after stepping through labels, and an EN/RO language switcher. You can inspect a real exported package in <a href="demo-tour/index.html" target="_blank" rel="noopener">the live demo tour</a>.</p>
   <figure>
    <img class="shot" src="img/indexer/pack.jpg" width="1600" height="1000" loading="lazy" alt="Exported client package opened in a browser showing a room panorama with info notes, a corner mini-plan with orientation cone and the bottom Rooms strip">
    <figcaption class="cap">The exported client package open in a browser: no server or account required</figcaption>
@@ -188,8 +192,8 @@
   <h2>What it doesn't do</h2>
   <ul>
    <li><b>Requires unzipping first:</b> your client must extract the <code>.zip</code> folder before opening <code>index.html</code>; opening the HTML file inside Windows' zipped folder preview will not load the tour data beside it.</li>
-   <li><b>Up to 150 panoramas per package:</b> each panorama embeds a <code>4096 px</code> 360° view inside the portable folder, so one <code>.zip</code> holds at most 150 panoramas; use filters to split larger sites into separate packages.</li>
-   <li><b>4096 px viewer resolution:</b> full-resolution originals (such as 16K drone spheres) stay on your PC; exported packages carry <code>4096 px</code> views so they stay quick to download and smooth in desktop and mobile browsers.</li>
+   <li><b>Limited number of panoramas per package:</b> at most 150 at <code>4096 px</code>, 60 at <code>8192 px</code> or 15 at <code>16384 px</code>. Split larger sites into separate packages.</li>
+   <li><b>Large packages are heavy:</b> a panorama takes about 7 MB at <code>8192 px</code> and about 28 MB at <code>16384 px</code>. Both also carry a <code>4096 px</code> copy for phones and weaker computers.</li>
    <li><b>Windows needed to edit and export:</b> creating tours and exporting packages runs in zenpano indexer on Windows 10 or 11 (64-bit). Once exported, the tour opens on Windows, macOS, Android and iOS browsers.</li>
    <li><b>Geographic map background needs internet:</b> if your tour includes GPS pins on a street or satellite map, Esri map tiles require an internet connection when viewed. Indoor tours built around uploaded floor plans work completely offline, and pins remain clickable even without tiles.</li>
    <li><b>Trial watermark on exported packages:</b> you can build tours, add floor plans and export packages in the free trial (up to 15 active scenes), but trial client packages carry a <code>zenpano indexer · trial</code> watermark across the 360° views and keep the <code>Made with zenpano indexer</code> footer. A €19 one-time licence removes the watermark, makes the footer optional, and covers unlimited projects and client packages with no subscription or per-tour fee.</li>

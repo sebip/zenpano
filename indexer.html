@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.">
+<meta name="description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with clickable labels and a floor plan. Pay once, keep your files local.">
 <title>zenpano indexer · 360° photo map, viewer &amp; offline virtual tours for Windows</title>
 <link rel="canonical" href="https://sebip.github.io/zenpano/indexer.html">
 <meta property="og:title" content="zenpano indexer: Your 360° photos on a map — and offline virtual tours, without a subscription">
-<meta property="og:description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.">
+<meta property="og:description" content="One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with clickable labels and a floor plan. Pay once, keep your files local.">
 <meta property="og:image" content="https://sebip.github.io/zenpano/img/indexer/hero.jpg">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -104,7 +104,7 @@
   "operatingSystem": "Windows",
   "url": "https://sebip.github.io/zenpano/indexer.html",
   "image": "https://sebip.github.io/zenpano/img/indexer/hero.jpg",
-  "description": "One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.",
+  "description": "One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with clickable labels and a floor plan. Pay once, keep your files local.",
   "author": {
     "@type": "Person",
     "name": "Sebastian Pintea"
@@ -136,7 +136,7 @@
       "name": "Does it work without internet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, without sending any archive data.)"
+        "text": "Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, and «Check for updates» asks GitHub for the latest version, only when you click it. No archive data is sent.)"
       }
     },
     {
@@ -144,7 +144,7 @@
       "name": "Where is my data stored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour arrows, notes and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing."
+        "text": "Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour labels, texts and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing."
       }
     },
     {
@@ -190,7 +190,7 @@
     <div class="kicker" data-t="kicker">Windows · Insta360 · GoPro Max · Ricoh Theta · Drones · 2:1 JPEGs · One .exe · Pay once</div>
     <h1 data-t="h1">Your 360° photos on a map — and offline virtual tours, without a subscription</h1>
     <p class="trust" data-t="trust">Works offline (except map tiles) · No account · Photos stay on your PC · One payment, no subscription</p>
-    <p class="lede" data-t="lede">One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with arrows, notes and a floor plan. Pay once, keep your files local.</p>
+    <p class="lede" data-t="lede">One portable Windows .exe finds all your 360° JPEGs on disk, puts them on a map with a 360° viewer, and exports standalone HTML virtual tours with clickable labels and a floor plan. Pay once, keep your files local.</p>
     <p class="herobtns"><a class="btn" href="#download" data-t="hb1">Free trial</a></p>
     <figure>
       <img class="shot" src="img/indexer/hero.jpg" loading="lazy" alt="zenpano indexer main window on Windows: map with grouped pins on the left and panorama cards with 360, variant, tour arrow and floor-plan badges on the right">
@@ -201,14 +201,14 @@
   <div class="facts">
     <div class="fact"><b data-t="f1h">One local .exe</b><span data-t="f1">Portable on Windows: no install, no account, no cloud.</span></div>
     <div class="fact"><b data-t="f2h">360° cameras and drones</b><span data-t="f2">Finds tagged 360° JPEGs and untagged 2:1 exports across folders and network drives.</span></div>
-    <div class="fact"><b data-t="f3h">Tours and floor plans</b><span data-t="f3">Room names, arrows between rooms, info notes and a live orientation cone.</span></div>
+    <div class="fact"><b data-t="f3h">Tours and floor plans</b><span data-t="f3">Clickable labels between panoramas, text labels and a floor plan with a live orientation cone.</span></div>
     <div class="fact"><b data-t="f4h">Package to share</b><span data-t="f4">Export a standalone HTML .zip your client or a friend opens straight in a browser, on any device, with nothing to install.</span></div>
   </div>
 
   <section>
     <h2 data-t="tourh">Virtual tour and floor plan</h2>
-    <p data-t="tourp1">Give each panorama a room name, turn toward a doorway and place an arrow to the next room, or add «i» pins with short notes on details you want to point out. Upload one or more floor plan images and click to place each room on the plan.</p>
-    <p data-t="tourp2">As you look around, an orientation cone on the plan turns in real time to show where you are facing. It aligns automatically from your arrows to other rooms on the same plan, or with a click on a landmark such as a door or window. Your original photo files stay untouched.</p>
+    <p data-t="tourp1">Give each panorama a name, click the spot in the picture where the next one was taken and choose it from the list: a label with its name and a small photo appears there. A label can also hold just a text. Outdoors, one click on a landmark in the picture and one on the satellite map place the labels of all the other panoramas. For a house, upload a floor plan or draw a simple one, then click to place each room.</p>
+    <p data-t="tourp2">As you look around, an orientation cone on the plan turns in real time to show where you are facing. It aligns automatically from your labels to other rooms on the same plan, or with a click on a landmark such as a door or window. Your original photo files stay untouched.</p>
     <figure>
       <img class="shot" src="img/indexer/tour.jpg" loading="lazy" alt="360 viewer open inside an interior panorama showing a navigation arrow, an open info note and the floor plan panel on the right with room dots and an amber orientation cone">
       <figcaption><span data-t="tourc">360° viewer with a tour arrow, an open note and the floor plan with its orientation cone</span></figcaption>
@@ -217,8 +217,8 @@
 
   <section id="demo">
     <h2 data-t="packh">Package to share</h2>
-    <p data-t="packp1">Narrow the filters to the panoramas you want to share (up to 150 per package), enter a title and export a .zip with a self-contained index.html page. Your client unzips it and opens it straight from disk in any browser — no indexer, no server, no account — or you upload the folder to your own website. Whoever gets it, a client or a friend, needs no software: it works on Windows, macOS, Linux, Android, iPhone and iPad.</p>
-    <p data-t="packp2">The package carries thumbnails, 360° views, your room names, tour arrows, notes and floor plans with orientation cones, plus a corner mini-plan or minimap and a bottom strip for rooms or nearby panoramas. No local disk paths are included, and visitors can switch between EN and RO.</p>
+    <p data-t="packp1">Tick the panoramas you want to share, enter a title and export a .zip with a self-contained index.html page. Your client unzips it and opens it straight from disk in any browser — no indexer, no server, no account — or you upload the folder to your own website. Whoever gets it, a client or a friend, needs no software: it works on Windows, macOS, Linux, Android, iPhone and iPad.</p>
+    <p data-t="packp2">The package carries 360° views 4096 px wide (or, with a licence, 8192 or 16384 px), your names, labels, texts and floor plans with orientation cones, plus a corner mini-plan or minimap and a bottom strip for rooms or nearby panoramas. No local disk paths are included, and visitors can switch between EN and RO.</p>
     <figure>
       <img class="shot" src="img/indexer/pack.jpg" loading="lazy" alt="Exported client package open in a browser: clean 360 panorama view with a corner mini-plan and a room strip along the bottom">
       <figcaption><span data-t="packc">Exported client package in a browser: 360° tour, corner mini-plan and room strip</span></figcaption>
@@ -303,11 +303,11 @@
       </details>
       <details>
         <summary data-t="q2">Does it work without internet?</summary>
-        <p data-t="a2">Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, without sending any archive data.)</p>
+        <p data-t="a2">Yes, except for the map background. Scanning, pins, list, filters, the 360° viewer, virtual tours, notes, floor plans, GPX/SRT sync and licence activation all work without internet. Only the street and satellite map background comes from Esri and requires an internet connection. (At most once a day the app also checks a small map-keys file from sebip.github.io, and «Check for updates» asks GitHub for the latest version, only when you click it. No archive data is sent.)</p>
       </details>
       <details>
         <summary data-t="q3">Where is my data stored?</summary>
-        <p data-t="a3">Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour arrows, notes and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing.</p>
+        <p data-t="a3">Everything stays locally in the folder next to zenpano-indexer.exe: the index, cached previews, copies of your floor plans, hand-set locations, tour labels, texts and the licence file. Keep the program in a writable folder, not in Program Files. Your original photo folders are never modified during indexing.</p>
       </details>
       <details>
         <summary data-t="q4">What if I change my computer?</summary>
@@ -330,7 +330,7 @@
       </a>
       <a class="dlcard linkcard" href="offline-virtual-tour.html">
         <h3 data-t="g2h">Make a 360° virtual tour without a subscription</h3>
-        <p data-t="g2p">Name rooms, add arrows and info notes, place rooms on a floor plan with an orientation cone, and export a standalone .zip for your client.</p>
+        <p data-t="g2p">Name the panoramas, link them with labels, place rooms on a floor plan with an orientation cone, and export a standalone .zip for your client.</p>
         <span class="cardlink" data-t="g2a">Read the guide →</span>
       </a>
     </div>
@@ -354,7 +354,7 @@
     kicker: 'Windows · Insta360 · GoPro Max · Ricoh Theta · Drone · JPEG 2:1 · Un singur .exe · Plătești o dată',
     h1: 'Panoramele tale 360° pe hartă și tururi virtuale offline, fără abonament',
     trust: 'Merge fără internet (cu excepția hărții) · Fără cont · Pozele rămân pe PC · O singură plată, fără abonament',
-    lede: 'Un singur .exe pe Windows îți găsește panoramele 360° de pe disc, le pune pe hartă cu viewer 360° și exportă tururi virtuale HTML de sine stătătoare, cu săgeți, note și plan de etaj. Plătești o dată, fișierele rămân locale.',
+    lede: 'Un singur .exe pe Windows îți găsește panoramele 360° de pe disc, le pune pe hartă cu viewer 360° și exportă tururi virtuale HTML de sine stătătoare, cu etichete pe care dai clic și plan de etaj. Plătești o dată, fișierele rămân locale.',
     hb1: 'Probă gratuită',
     heroc: 'Harta cu pini grupați în stânga, cardurile cu ecusoane 360°, variante, tur și plan în dreapta',
     f1h: 'Un singur .exe, local',
@@ -362,16 +362,16 @@
     f2h: 'Camere 360° și drone',
     f2: 'Găsește JPEG-uri 360° etichetate și exporturi 2:1 prin foldere și discuri de rețea.',
     f3h: 'Tur și planul casei',
-    f3: 'Nume de camere, săgeți între încăperi, note și un con de orientare în timp real.',
+    f3: 'Etichete pe care dai clic între panorame, etichete cu text și un plan cu con de orientare în timp real.',
     f4h: 'Pachet de trimis',
     f4: 'Exporți un .zip cu pagină HTML de sine stătătoare pe care clientul sau un prieten o deschide direct în browser, pe orice dispozitiv, fără să instaleze nimic.',
     tourh: 'Turul virtual și planul casei',
-    tourp1: 'Dai fiecărei panorame un nume de cameră, privești spre ușă și pui o săgeată spre camera următoare, ori adaugi pini «i» cu note scurte pe detaliile de arătat. Încarci unul sau mai multe planuri de etaj și pui fiecare cameră pe plan cu un clic.',
-    tourp2: 'Când privești în jur, un con de orientare de pe plan se rotește în timp real și arată direcția privirii. Se aliniază automat din săgețile către alte camere de pe același plan sau cu un clic pe un reper, cum ar fi o ușă ori o fereastră. Fișierele foto originale rămân neatinse.',
+    tourp1: 'Dai fiecărei panorame un nume, dai clic în poză pe locul de unde a fost făcută următoarea și o alegi din listă: acolo apare o etichetă cu numele ei și o poză mică. O etichetă poate avea și numai un text. Afară, un clic pe un reper din poză și unul pe harta din satelit pun etichetele tuturor celorlalte panorame. Pentru o casă, încarci un plan sau desenezi unul simplu, apoi pui fiecare cameră cu un clic.',
+    tourp2: 'Când privești în jur, un con de orientare de pe plan se rotește în timp real și arată direcția privirii. Se aliniază automat din etichetele către alte camere de pe același plan sau cu un clic pe un reper, cum ar fi o ușă ori o fereastră. Fișierele foto originale rămân neatinse.',
     tourc: 'Viewer 360° cu săgeată de tur, o notă deschisă și planul casei cu conul de orientare',
     packh: 'Pachetul de trimis',
-    packp1: 'Restrângi filtrele la panoramele pe care vrei să le trimiți (cel mult 150 într-un pachet), pui un titlu și exporți un .zip cu o pagină index.html de sine stătătoare. Clientul îl dezarhivează și îl deschide direct de pe disc în orice browser — fără indexer, fără server, fără cont — sau urci folderul pe propriul site. Cine îl primește, client sau prieten, nu are nevoie de niciun program: merge pe Windows, macOS, Linux, Android, iPhone și iPad.',
-    packp2: 'Pachetul include miniaturi, previzualizări 360°, numele camerelor, săgețile de tur, notele și planurile cu con de orientare, plus un mini-plan sau o mini-hartă în colț și o bandă jos pentru camere ori panorame din apropiere. Nu conține căile de pe discul tău, iar vizitatorul poate comuta între EN și RO.',
+    packp1: 'Bifezi panoramele pe care vrei să le trimiți, pui un titlu și exporți un .zip cu o pagină index.html de sine stătătoare. Clientul îl dezarhivează și îl deschide direct de pe disc în orice browser — fără indexer, fără server, fără cont — sau urci folderul pe propriul site. Cine îl primește, client sau prieten, nu are nevoie de niciun program: merge pe Windows, macOS, Linux, Android, iPhone și iPad.',
+    packp2: 'Pachetul include panoramele la 4096 px lățime (sau, cu licență, 8192 ori 16384 px), numele, etichetele, textele și planurile cu con de orientare, plus un mini-plan sau o mini-hartă în colț și o bandă jos pentru camere ori panorame din apropiere. Nu conține căile de pe discul tău, iar vizitatorul poate comuta între EN și RO.',
     packc: 'Pachetul pentru client deschis în browser: tur 360°, mini-plan în colț și banda de camere',
     demobtn: 'Deschide turul demo live →',
     maph: 'Harta, filtrele și panoramele fără GPS',
@@ -414,7 +414,7 @@
     q2: 'Merge fără internet?',
     a2: 'Da, cu excepția fundalului hărții. Scanarea, pinii, lista, filtrele, viewer-ul 360°, tururile virtuale, notele, planurile, potrivirea GPX/SRT și activarea licenței merg fără internet. Numai fundalul stradal și satelit al hărții vine de la Esri și cere conexiune la internet. (Cel mult o dată pe zi programul verifică și un fișier mic cu cheile hărții de pe sebip.github.io, fără să trimită date din arhivă.)',
     q3: 'Unde stau datele?',
-    a3: 'Totul rămâne local, în folderul de lângă zenpano-indexer.exe: indexul, previzualizările din cache, copiile planurilor, locurile puse manual, săgețile de tur, notele și fișierul de licență. Ține programul într-un folder în care poți scrie, nu în Program Files. Folderele cu pozele originale nu sunt modificate la indexare.',
+    a3: 'Totul rămâne local, în folderul de lângă zenpano-indexer.exe: indexul, previzualizările din cache, copiile planurilor, locurile puse manual, etichetele, textele și fișierul de licență. Ține programul într-un folder în care poți scrie, nu în Program Files. Folderele cu pozele originale nu sunt modificate la indexare.',
     q4: 'Ce fac dacă schimb calculatorul?',
     a4: 'O cheie de licență se face pentru un singur PC cu Windows, pe baza codului dispozitivului din «Activează». Dacă îți schimbi sau resetezi calculatorul, scrie-ne cu noul cod de dispozitiv și îți trimitem gratuit o cheie nouă.',
     q5: 'Face și lipire?',
@@ -425,7 +425,7 @@
     g1p: 'Scanezi foldere și discuri de rețea după JPEG-uri 360° cu etichetă și exporturi 2:1, filtrezi după cameră sau dată și plasezi pozele fără GPS.',
     g1a: 'Citește ghidul →',
     g2h: 'Tur virtual 360° fără abonament: pachet offline de trimis',
-    g2p: 'Nume de camere, săgeți și note de informare, plan de etaj cu con de orientare și export într-un .zip de sine stătător pentru client.',
+    g2p: 'Nume, etichete între panorame, plan de etaj cu con de orientare și export într-un .zip de sine stătător pentru client.',
     g2a: 'Citește ghidul →',
     nbuy2: 'Cumpără',
     nterms: 'Termeni',
