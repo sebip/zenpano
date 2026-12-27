@@ -65,7 +65,7 @@
   .pair{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:14px}
   .pair figure{min-width:0}
   figcaption{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; color:var(--faint)}
-  .demo-action{margin:16px 0 0}
+  .demo-action{margin:16px 0 0; display:flex; gap:12px; flex-wrap:wrap}
 
   .kframe{width:100%; aspect-ratio:16/9; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
   .dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; margin-top:4px}
@@ -223,7 +223,7 @@
       <img class="shot" src="img/indexer/pack.jpg" loading="lazy" alt="Exported client package open in a browser: 360 room view with labels, a corner mini-plan and a room strip along the bottom">
       <figcaption><span data-t="packc">Exported client package in a browser: 360° tour with labels, corner mini-plan and room strip</span></figcaption>
     </figure>
-    <p class="demo-action"><a class="btn" href="demo-tour/index.html" target="_blank" rel="noopener" data-t="demobtn">Open the live demo tour →</a></p>
+    <p class="demo-action"><a class="btn" href="demo-tour-lake/index.html" target="_blank" rel="noopener" data-t="demobtn2">Live tour: a lake, from the drone →</a> <a class="btn ghost" href="demo-tour/index.html" target="_blank" rel="noopener" data-t="demobtn">Live tour: an apartment →</a></p>
   </section>
 
   <section>
@@ -373,7 +373,8 @@
     packp1: 'Bifezi panoramele pe care vrei să le trimiți, pui un titlu și exporți un .zip cu o pagină index.html de sine stătătoare. Clientul îl dezarhivează și îl deschide direct de pe disc în orice browser — fără indexer, fără server, fără cont — sau urci folderul pe propriul site. Cine îl primește, client sau prieten, nu are nevoie de niciun program: merge pe Windows, macOS, Linux, Android, iPhone și iPad.',
     packp2: 'Pachetul include panoramele la 4096 px lățime (sau, cu licență, 8192 ori 16384 px), numele, etichetele, textele și planurile cu con de orientare, plus un mini-plan sau o mini-hartă în colț și o bandă jos pentru camere ori panorame din apropiere. Nu conține căile de pe discul tău, iar vizitatorul poate comuta între EN și RO.',
     packc: 'Pachetul pentru client deschis în browser: tur 360° cu etichete, mini-plan în colț și banda de camere',
-    demobtn: 'Deschide turul demo live →',
+    demobtn: 'Tur live: un apartament →',
+    demobtn2: 'Tur live: un lac, din dronă →',
     maph: 'Harta, filtrele și panoramele fără GPS',
     mapp1: 'Comuți între hartă stradală și satelit, dai clic pe un pin pentru previzualizare și «Deschide 360°» sau sari de pe orice card direct la locul lui. Filtrezi după dată, cameră, program, ISO, altitudine, folder, numele camerei ori «doar în zona hărții», ca lista să se actualizeze când miști harta.',
     mapp2: 'Panoramele fără GPS — dese la camerele 360° sau la re-exporturi — le pui pe hartă cu un clic (una câte una ori tot folderul odată), lipind coordonate sau sincronizând după ora pozei cu trasee .gpx (telefon, ceas) și fișiere .srt DJI. Nimic nu se scrie în fișiere până nu alegi tu.',

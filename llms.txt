@@ -46,6 +46,7 @@
 - [zenpano home](https://sebip.github.io/zenpano/): Product overview, before/after comparisons, supported DJI drones, video walkthrough and free trial downloads for Android and Windows.
 - [zenpano indexer](https://sebip.github.io/zenpano/indexer.html): Overview of the Windows 360° photo map, viewer, virtual tour editor and client package exporter, plus FAQ and trial download.
 - [Live demo virtual tour](https://sebip.github.io/zenpano/demo-tour/index.html): Example standalone HTML client package exported by zenpano indexer with rooms, notes and floor plan.
+- [Live demo tour from a drone](https://sebip.github.io/zenpano/demo-tour-lake/index.html): Three 360 panoramas over a lake, linked with labels and placed on an aerial picture used as the plan.
 - [Buy a licence](https://sebip.github.io/zenpano/buy.html): One-time licence checkout via Paddle.com for zenpano (€19 / €29) and zenpano indexer (€19).
 
 ## Guides
