@@ -47,6 +47,23 @@
   #map-area { flex: 1; min-width: 0; min-height: 0; position: relative; }
   #map, #plan-view { position: absolute; inset: 0; }
   #plan-view { background: #14161a; }
+  .plan-room > div { width: 100%; height: 100%; }
+  .plan-room .pic {
+    display: block; box-sizing: border-box; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; cursor: pointer;
+    background: #3b82f6; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.6);
+    transition: transform .12s, border-color .12s;
+  }
+  .plan-room .pic img { display: none; width: 100%; height: 100%; object-fit: cover; }
+  .plan-room.photo .pic { background: #1c1f26; border-width: 3px; }
+  .plan-room.photo .pic img { display: block; }
+  .plan-room:hover, .plan-room:focus { z-index: 1000 !important; outline: none; }
+  .plan-room:hover .pic, .plan-room:focus-visible .pic { transform: scale(1.1); border-color: #f59e0b; }
+  .plan-room .cap {
+    display: none; position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); max-width: 130px;
+    background: rgba(20,22,26,.85); color: #fff; font-size: 11px; line-height: 1.3; padding: 1px 7px;
+    border-radius: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  }
+  .plan-room.named .cap { display: block; }
   #list {
     flex: 1; min-width: 320px; overflow-y: auto; padding: 10px;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
@@ -71,6 +88,11 @@
     border-radius: 4px; padding: 3px 5px; cursor: pointer;
   }
   .map-btn:hover { background: #2a2e37; }
+  .planet-badge {
+    position: absolute; left: 5px; bottom: 5px; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(20,22,26,.78); border: 1px solid #444; display: flex; align-items: center; justify-content: center;
+  }
+  .planet-badge::after { content: ''; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #f59e0b; }
   #empty { grid-column: 1 / -1; text-align: center; color: #6b7280; padding: 40px 10px; font-size: 13px; }
   #load-more {
     grid-column: 1 / -1; padding: 10px; background: #23262e; color: #e8e8ea;
@@ -94,6 +116,12 @@
     border-radius: 6px; overflow: hidden; position: relative;
   }
   #viewer-pano { position: absolute; inset: 0; z-index: 1; }
+  #viewer-planet {
+    position: absolute; inset: 0; z-index: 30; background: #0e1013;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #viewer-planet[hidden] { display: none; }
+  #viewer-planet img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
   .tour-hotspot {
     width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
     cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
@@ -160,6 +188,39 @@
       background: #f59e0b; border-color: #14161a; color: #14161a; transform: scale(1.1);
     }
     .note-hotspot:hover .note-hotspot-tip { opacity: 1; visibility: visible; }
+  }
+  .tag-hotspot { width: 26px; height: 26px; z-index: var(--front, 1); }
+  .tag-hotspot:hover, .tag-hotspot.open { z-index: 9; }
+  .tag-dot {
+    width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; background: #f59e0b; border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.8);
+  }
+  .tag-stem {
+    position: absolute; left: 50%; bottom: calc(50% + 5px); width: 2px; margin-left: -1px; height: var(--stem, 34px);
+    background: #fff; box-shadow: 0 0 3px rgba(0,0,0,.75); pointer-events: none;
+  }
+  .tag-pill {
+    position: absolute; left: 50%; bottom: calc(50% + 5px + var(--stem, 34px)); transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: max-content; max-width: 230px; min-height: 30px;
+    padding: 4px 13px; border-radius: 22px; background: rgba(14,16,19,.88); border: 1.5px solid #f59e0b; color: #fff;
+    font-size: 13px; font-weight: 600; line-height: 1.25; text-align: left; box-shadow: 0 3px 10px rgba(0,0,0,.6);
+    transition: background .15s, color .15s;
+  }
+  .tag-pill img { width: 38px; height: 38px; flex: none; border-radius: 50%; object-fit: cover; margin-left: -10px; background: #23262e; }
+  .tag-text {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .tag-full { display: none; white-space: pre-line; overflow-wrap: anywhere; }
+  .tag-hotspot.open .tag-text { display: none; }
+  .tag-hotspot.open .tag-full { display: block; }
+  .tag-hotspot.open .tag-pill { border-radius: 12px; font-weight: 500; }
+  @media (max-width: 600px) {
+    .tag-pill { font-size: 12px; max-width: 170px; padding: 3px 10px; min-height: 26px; gap: 6px; }
+    .tag-pill img { width: 28px; height: 28px; margin-left: -7px; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tag-hotspot:hover .tag-pill { background: #f59e0b; color: #14161a; }
   }
   .viewer-status {
     position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
@@ -237,6 +298,13 @@
     width: 40px; height: 40px; line-height: 1; display: flex; align-items: center; justify-content: center;
   }
   #viewer-close:hover { background: rgba(40,44,52,.9); }
+  #labels-btn {
+    position: absolute; top: 4px; left: 40px; z-index: 12; min-height: 26px; padding: 3px 11px;
+    background: rgba(20,22,26,.82); color: #e8e8ea; border: 1px solid #f59e0b; border-radius: 13px;
+    font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer;
+  }
+  #labels-btn:hover { background: #f59e0b; color: #14161a; }
+  .labels-off .pnlm-hotspot-base, .labels-off .pnlm-hotspot-base * { visibility: hidden !important; pointer-events: none !important; }
   .viewer-nav {
     position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; font-size: 22px; color: #fff;
     cursor: pointer; background: rgba(20,22,26,.65); border: 1px solid #444; border-radius: 50%;
@@ -315,11 +383,13 @@
       <div id="viewer-minimap-attr" hidden></div>
     </div>
     <div id="viewer-nearby" hidden></div>
+    <div id="viewer-planet" hidden><img alt=""></div>
   </div>
   <div id="viewer-info">
     <button type="button" id="viewer-back" class="btn" hidden></button>
     <span id="viewer-meta"></span>
     <button type="button" id="viewer-show-map" class="btn" hidden></button>
+    <button type="button" id="viewer-planet-btn" class="btn" hidden></button>
   </div>
 </div>
 
@@ -333,7 +403,6 @@ const PANORAMAS = Array.isArray(DATA.panoramas) ? DATA.panoramas : [];
 const PLANS = Array.isArray(DATA.plans) ? DATA.plans : [];
 const MAP_KEY = (typeof DATA.mapKey === 'string') ? DATA.mapKey.trim() : '';
 
-// Interface strings in English and Romanian.
 const T = {
   en: {
     default_title: '360° Panoramas',
@@ -346,6 +415,7 @@ const T = {
     unknown_date: 'unknown date',
     open360: 'Open 360°',
     show_map: 'Show on map',
+    labels_hide: 'Hide labels', labels_show: 'Show labels',
     show_map_title: 'Center the map on this panorama',
     show_plan: 'Show on plan',
     show_plan_title: 'Center the floor plan on this panorama',
@@ -359,8 +429,11 @@ const T = {
     back: '← Back',
     back_title: 'Return to the previous panorama',
     nearby: 'Nearby',
-    rooms: 'Rooms',
+    rooms: 'Places',
     same_spot: 'same spot',
+    planet_show: 'Little planet',
+    planet_back: 'Back to 360°',
+    planet_badge: 'Has a little planet',
     minimap_label: 'Map',
     minimap_collapse: 'Collapse map',
     minimap_expand: 'Expand map',
@@ -389,6 +462,7 @@ const T = {
     unknown_date: 'dată necunoscută',
     open360: 'Deschide 360°',
     show_map: 'Arată pe hartă',
+    labels_hide: 'Ascunde etichetele', labels_show: 'Arată etichetele',
     show_map_title: 'Centrează harta pe această panoramă',
     show_plan: 'Arată pe plan',
     show_plan_title: 'Centrează planul pe această panoramă',
@@ -402,8 +476,11 @@ const T = {
     back: '← Înapoi',
     back_title: 'Înapoi la panorama anterioară',
     nearby: 'În apropiere',
-    rooms: 'Camere',
+    rooms: 'Locuri',
     same_spot: 'același loc',
+    planet_show: 'Planetă mică',
+    planet_back: 'Înapoi la 360°',
+    planet_badge: 'Are planetă mică',
     minimap_label: 'Hartă',
     minimap_collapse: 'Restrânge harta',
     minimap_expand: 'Extinde harta',
@@ -430,7 +507,6 @@ function t(key, vars) {
   return s;
 }
 
-// Romanian uses "de panorame" for numbers whose last two digits are 0 or >= 20.
 function formatCount(n) {
   if (n === 1) return t('pano_one', { n });
   const r = n % 100;
@@ -495,8 +571,6 @@ let planMap = null;
 const planMarkerById = new Map();
 let activeMainTab = { type: 'map', id: null }; // { type: 'map' | 'plan', id: number | null }
 
-// ArcGIS Location Platform basemaps: Streets via Static Basemap Tiles v1 (512 px), Satellite via World Imagery (256 px).
-// Works from both http(s) and file:// using ?token= (no Referer needed). Attribution is mandatory everywhere Esri tiles appear.
 const ESRI_STATIC_BASE = 'https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1';
 const ESRI_IMAGERY_BASE = 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer';
 const ESRI_POWERED_HTML = 'Powered by <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>';
@@ -668,6 +742,63 @@ function buildPopupEl(p) {
   return wrap;
 }
 
+const PLAN_PHOTO_MIN = 24;
+const PLAN_NAME_MIN = 38;
+const PLAN_DOT = 16;
+
+function planPhotoSizes(points, shortSide, maxSize) {
+  const cap = Math.min(maxSize, 0.17 * shortSide);
+  return points.map((a, i) => {
+    let near = Infinity;
+    for (let j = 0; j < points.length; j++) {
+      if (j === i) continue;
+      const d = Math.hypot(a.x - points[j].x, a.y - points[j].y);
+      if (d > 2 && d < near) near = d; // same spot (variants of one shot) does not count as a neighbour
+    }
+    const size = Math.floor(Math.min(cap, 0.8 * near));
+    return size >= PLAN_PHOTO_MIN ? size : 0;
+  });
+}
+
+function planRoomIcon(p) {
+  const el = document.createElement('div');
+  const pic = document.createElement('span');
+  pic.className = 'pic';
+  const img = document.createElement('img');
+  img.src = p.thumb;
+  img.alt = '';
+  img.draggable = false;
+  pic.appendChild(img);
+  el.appendChild(pic);
+  if (p.label) {
+    const cap = document.createElement('span');
+    cap.className = 'cap';
+    cap.textContent = p.label;
+    el.appendChild(cap);
+  }
+  return L.divIcon({ className: 'plan-room', html: el, iconSize: [PLAN_DOT, PLAN_DOT], popupAnchor: [0, -PLAN_DOT / 2] });
+}
+
+function layoutPlanRooms(pl) {
+  if (!planMap) return;
+  const list = [...planMarkerById.values()];
+  const pts = list.map(m => planMap.latLngToLayerPoint(m.getLatLng()));
+  const scale = planMap.options.crs.scale(planMap.getZoom());
+  const sizes = planPhotoSizes(pts, scale * Math.min(pl.w, pl.h), 76);
+  list.forEach((m, i) => {
+    const el = m.getElement();
+    if (!el) return;
+    const size = sizes[i];
+    m.planPhoto = size > 0;
+    el.classList.toggle('photo', size > 0);
+    el.classList.toggle('named', size >= PLAN_NAME_MIN);
+    const side = size || PLAN_DOT;
+    el.style.width = el.style.height = side + 'px';
+    el.style.marginLeft = el.style.marginTop = (-side / 2) + 'px';
+    m.options.icon.options.popupAnchor = [0, -side / 2];
+  });
+}
+
 function destroyPlanMap() {
   if (planMap) {
     planMap.remove();
@@ -693,12 +824,32 @@ function initPlanMap(pl) {
 
   for (const p of PANORAMAS) {
     if (!hasPlanSpot(p) || p.plan.id !== pl.id) continue;
-    const m = L.marker([(1 - p.plan.y) * pl.h, p.plan.x * pl.w]).addTo(planMap);
-    m.bindPopup(() => buildPopupEl(p));
+    const name = displayName(p);
+    const m = L.marker([(1 - p.plan.y) * pl.h, p.plan.x * pl.w], { icon: planRoomIcon(p), title: name }).addTo(planMap);
+    const el = m.getElement();
+    if (el) el.setAttribute('aria-label', name || t('open360'));
+    const enter = () => { if (m.planPhoto) openViewer(p.id); else openPlanPopup(p.id); };
+    m.on('click', enter);
+    m.on('keypress', (e) => {
+      const key = e.originalEvent && e.originalEvent.key;
+      if (key === 'Enter' || key === ' ') enter();
+    });
     planMarkerById.set(p.id, m);
   }
+  planMap.on('zoomend resize', () => layoutPlanRooms(pl));
   planMap.invalidateSize();
   planMap.fitBounds(bounds, { padding: [16, 16] });
+  layoutPlanRooms(pl);
+}
+
+function openPlanPopup(id) {
+  const m = planMarkerById.get(id);
+  const p = findPano(id);
+  if (!m || !p || !planMap) return;
+  L.popup({ offset: m.options.icon.options.popupAnchor })
+    .setLatLng(m.getLatLng())
+    .setContent(buildPopupEl(p))
+    .openOn(planMap);
 }
 
 function renderMainTabs() {
@@ -831,7 +982,7 @@ function showOnMap(id) {
     if (!m || !planMap) return;
     planMap.invalidateSize();
     planMap.panTo(m.getLatLng());
-    m.openPopup();
+    openPlanPopup(id);
     return;
   }
 
@@ -880,6 +1031,12 @@ function appendMoreCards() {
     img.src = p.thumb;
     img.alt = labelText;
     thumbBox.appendChild(img);
+    if (p.tiny) {
+      const badge = document.createElement('span');
+      badge.className = 'planet-badge';
+      badge.title = t('planet_badge');
+      thumbBox.appendChild(badge);
+    }
     card.appendChild(thumbBox);
 
     if (hasCoords(p) || hasPlanSpot(p)) {
@@ -1009,39 +1166,58 @@ function isViewerOpen() {
   return document.getElementById('viewer-overlay').classList.contains('open');
 }
 
-// Load img/v_<id>.js dynamically so file:// avoids cross-origin WebGL errors.
+const forceSmall = new Set();
+let bigViewOk = null;
+function canShowBigView() {
+  if (bigViewOk !== null) return bigViewOk;
+  const res = Number((window.ZP_DATA && window.ZP_DATA.res) || 4096);
+  let maxTex = 0;
+  try {
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (gl) maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0;
+  } catch (e) { maxTex = 0; }
+  const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 8;
+  bigViewOk = maxTex * 2 >= res && maxTex >= res / 2 && !(res > 8192 && (coarse || lowMem));
+  return bigViewOk;
+}
+
 function loadViewScript(p) {
   window.ZP_IMG = window.ZP_IMG || {};
-  if (window.ZP_IMG[p.id]) return Promise.resolve(window.ZP_IMG[p.id]);
-  if (pendingViews.has(p.id)) return pendingViews.get(p.id);
+  const small = !!p.viewSmall && (forceSmall.has(p.id) || !canShowBigView());
+  const key = small ? 's' + p.id : p.id;
+  if (window.ZP_IMG[key]) return Promise.resolve(window.ZP_IMG[key]);
+  if (pendingViews.has(key)) return pendingViews.get(key);
 
   const promise = new Promise((resolve, reject) => {
-    if (!p.view) {
+    const src = small ? p.viewSmall : p.view;
+    if (!src) {
       reject(new Error('missing_view_path'));
       return;
     }
     const s = document.createElement('script');
-    s.src = p.view;
+    s.src = src;
     s.async = true;
     s.onload = () => {
-      const uri = window.ZP_IMG && window.ZP_IMG[p.id];
+      const uri = window.ZP_IMG && window.ZP_IMG[key];
       if (uri) {
         resolve(uri);
       } else {
         s.remove();
-        pendingViews.delete(p.id);
+        pendingViews.delete(key);
         reject(new Error('missing_image_data'));
       }
     };
     s.onerror = () => {
       s.remove();
-      pendingViews.delete(p.id);
+      pendingViews.delete(key);
       reject(new Error('script_load_error'));
     };
     document.head.appendChild(s);
   });
 
-  pendingViews.set(p.id, promise);
+  pendingViews.set(key, promise);
   return promise;
 }
 
@@ -1131,8 +1307,6 @@ function handleNoteHotSpotClick(e, hid) {
   }
 }
 
-// Keep a note bubble inside the panorama: centred on the pin when it fits, pushed in from the edges otherwise,
-// and below the pin when there is no room above it (a pin near the top or a side, mostly on phones).
 function fitNoteTip(hotSpotDiv) {
   const tip = hotSpotDiv.querySelector('.note-hotspot-tip');
   const box = hotSpotDiv.closest('.pnlm-container') || document.getElementById('viewer-pano');
@@ -1201,6 +1375,69 @@ function buildNoteHotSpotElement(hotSpotDiv, noteText, hid) {
   hotSpotDiv.appendChild(tip);
 }
 
+function buildTagHotSpotElement(hotSpotDiv, labelText, photo, at) {
+  const dot = document.createElement('span');
+  dot.className = 'tag-dot';
+  const stem = document.createElement('span');
+  stem.className = 'tag-stem';
+  const pill = document.createElement('span');
+  pill.className = 'tag-pill';
+  if (photo) {
+    const img = document.createElement('img');
+    img.src = photo;
+    img.alt = '';
+    img.draggable = false;
+    pill.appendChild(img);
+  }
+  const text = document.createElement('span');
+  text.className = 'tag-text';
+  const first = labelText.split('\n')[0];
+  text.textContent = first === labelText ? first : first + ' …';
+  const full = document.createElement('span');
+  full.className = 'tag-full';
+  full.textContent = labelText;
+  pill.append(text, full);
+  hotSpotDiv.append(dot, stem, pill);
+  tagEls.push({ el: hotSpotDiv, pill, yaw: Number(at.yaw) || 0, pitch: Number(at.pitch) || 0, seen: false });
+  tagLayoutKey = '';
+}
+
+let tagEls = [];
+let tagLayoutKey = '';
+function layoutTags() {
+  tagEls = tagEls.filter(x => x.el.isConnected || !x.seen);
+  if (!tagEls.length || !pannellumViewer) return;
+  const box = document.querySelector('.pnlm-container');
+  let hfov = 0;
+  try { hfov = pannellumViewer.getHfov(); } catch (_) {}
+  if (!box || !box.clientWidth || !(hfov > 0)) return;
+  const items = tagEls.filter(x => x.el.isConnected);
+  if (!items.length) return;
+  for (const x of items) x.seen = true;
+  const key = [Math.round(hfov), box.clientWidth, ...items.map(x => x.pill.offsetWidth + 'x' + x.pill.offsetHeight)].join();
+  if (key === tagLayoutKey) return;
+  tagLayoutKey = key;
+  const ppd = box.clientWidth / (2 * Math.tan(hfov * Math.PI / 360)) * Math.PI / 180;
+  const placed = [];
+  for (const x of [...items].sort((a, b) => a.pitch - b.pitch || a.yaw - b.yaw)) {
+    const w = x.pill.offsetWidth + 6, h = x.pill.offsetHeight + 6;
+    let stem = 34;
+    for (; stem < 320; stem += 8) {
+      const bottom = stem + 5;
+      const hit = placed.some(o => {
+        const dyaw = ((x.yaw - o.yaw + 540) % 360) - 180;
+        const dx = dyaw * ppd * Math.cos(x.pitch * Math.PI / 180), up = (x.pitch - o.pitch) * ppd + bottom;
+        return Math.abs(dx) < (w + o.w) / 2 && up < o.bottom + o.h && up + h > o.bottom;
+      });
+      if (!hit) break;
+    }
+    placed.push({ yaw: x.yaw, pitch: x.pitch, w, h, bottom: stem + 5 });
+    x.el.style.setProperty('--stem', stem + 'px');
+    x.el.style.setProperty('--front', String(Math.max(1, 9 - placed.length)));
+  }
+}
+setInterval(layoutTags, 200);
+
 function buildHotSpots(p) {
   const out = [];
   if (p && Array.isArray(p.links)) {
@@ -1211,8 +1448,10 @@ function buildHotSpots(p) {
         pitch: Number(link.pitch) || 0,
         yaw: Number(link.yaw) || 0,
         type: 'custom',
-        cssClass: 'tour-hotspot',
-        createTooltipFunc: (div) => buildArrowHotSpotElement(div, displayName(target)),
+        cssClass: link.tag ? 'tour-hotspot tag-hotspot' : 'tour-hotspot',
+        createTooltipFunc: (div) => link.tag
+          ? buildTagHotSpotElement(div, displayName(target), target.thumb, link)
+          : buildArrowHotSpotElement(div, displayName(target)),
         clickHandlerFunc: (e) => {
           if (e && e.stopPropagation) e.stopPropagation();
           openViewer(target.id, { historyMode: 'push', viaArrowFrom: p.id });
@@ -1228,13 +1467,33 @@ function buildHotSpots(p) {
         pitch: Number(note.pitch) || 0,
         yaw: Number(note.yaw) || 0,
         type: 'custom',
-        cssClass: 'note-hotspot',
-        createTooltipFunc: (div) => buildNoteHotSpotElement(div, note.text, hid),
+        cssClass: note.tag ? 'note-hotspot tag-hotspot' : 'note-hotspot',
+        createTooltipFunc: (div) => {
+          if (!note.tag) { buildNoteHotSpotElement(div, note.text, hid); return; }
+          noteHotSpotEls.set(hid, div);
+          buildTagHotSpotElement(div, note.text, null, note);
+        },
         clickHandlerFunc: (e) => handleNoteHotSpotClick(e, hid),
       });
     });
   }
   return out;
+}
+
+let labelsOff = false;
+function renderLabelsButton(p) {
+  const panoEl = document.getElementById('viewer-pano');
+  let btn = document.getElementById('labels-btn');
+  panoEl.classList.toggle('labels-off', labelsOff);
+  if (!p || !buildHotSpots(p).length) { if (btn) btn.remove(); return; }
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'labels-btn';
+    btn.onclick = () => { labelsOff = !labelsOff; renderLabelsButton(findPano(viewerId)); };
+    panoEl.appendChild(btn);
+  }
+  btn.textContent = t(labelsOff ? 'labels_show' : 'labels_hide');
 }
 
 function mountPannellum(p, dataUri, viewState) {
@@ -1260,6 +1519,15 @@ function mountPannellum(p, dataUri, viewState) {
     if (Number.isFinite(viewState.hfov)) opts.hfov = viewState.hfov;
   }
   pannellumViewer = pannellum.viewer('viewer-pano', opts);
+  renderLabelsButton(p);
+  if (p.viewSmall && !forceSmall.has(p.id)) {
+    const viewer = pannellumViewer;
+    viewer.on('error', () => {  // the large view did not fit this device: show the 4096 one instead
+      if (viewer !== pannellumViewer) return;
+      forceSmall.add(p.id);
+      loadViewScript(p).then(uri => { if (viewer === pannellumViewer) mountPannellum(p, uri, viewState); }).catch(() => {});
+    });
+  }
   syncMiniPlanConeLoop();
 }
 
@@ -1270,10 +1538,31 @@ function updateBackButton() {
   btn.title = t('back_title');
 }
 
+let planetShownFor = null;
+
+function setPlanetShown(p, show) {
+  const box = document.getElementById('viewer-planet');
+  const img = box.querySelector('img');
+  const btn = document.getElementById('viewer-planet-btn');
+  planetShownFor = (show && p && p.tiny) ? p.id : null;
+  if (planetShownFor !== null) {
+    if (img.getAttribute('src') !== p.tiny) img.src = p.tiny;
+    img.alt = displayName(p);
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+    img.removeAttribute('src');
+  }
+  btn.hidden = !(p && p.tiny);
+  btn.textContent = t(planetShownFor !== null ? 'planet_back' : 'planet_show');
+  btn.onclick = (p && p.tiny) ? () => setPlanetShown(p, planetShownFor === null) : null;
+}
+
 function renderViewerInfo(p) {
   const meta = document.getElementById('viewer-meta');
   const showBtn = document.getElementById('viewer-show-map');
   updateBackButton();
+  setPlanetShown(p, !!p && planetShownFor === p.id);
   if (!p) {
     meta.textContent = '';
     showBtn.hidden = true;
@@ -1466,7 +1755,6 @@ function ensureMiniPlanMap(pl) {
     zoomSnap: 0.25,
     zoomDelta: 0.5,
   });
-  // Leaflet needs a view/bounds before vector markers can be styled.
   miniPlanMap.fitBounds(bounds, { padding: [6, 6] });
   L.imageOverlay(pl.img, bounds).addTo(miniPlanMap);
   miniPlanMap.on('zoomend', () => updateMiniPlanCone());
@@ -1501,7 +1789,6 @@ function ensureMiniMap(p) {
     minZoom: 1,
     maxZoom: 20,
   });
-  // Leaflet needs a view before vector markers can be styled (setStyle computes pixel bounds).
   miniMap.setView([p.lat, p.lon], MINIMAP_DEFAULT_ZOOM);
   miniBaseLayers = createBaseLayers();
   syncMiniMapBaseLayer();
@@ -1664,7 +1951,6 @@ function renderNearbyStrip(p, strip) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'nearby-card';
-    // Under 10 m (another edit / export of the same spot) a direction means nothing.
     const sameSpot = item.dist < 10;
     const distText = sameSpot ? t('same_spot') : formatDistance(item.dist);
     const dirText = sameSpot ? '' : formatBearing(item.bearing);
@@ -1706,7 +1992,6 @@ function renderBottomStrip(p) {
 }
 
 function updateTourPanels(p) {
-  // The tour panels are extras: a failure there must never stop the panorama from showing.
   try { updateMiniMap(p); } catch (e) { document.getElementById('viewer-minimap').hidden = true; }
   try { renderBottomStrip(p); } catch (e) { document.getElementById('viewer-nearby').hidden = true; }
 }
@@ -1720,9 +2005,9 @@ async function openViewer(id, opts) {
 
   const historyMode = (opts && opts.historyMode) || (isInitialOpen ? 'reset' : 'push');
   const seq = ++viewerLoadSeq;
+  if (planetShownFor !== null && planetShownFor !== id) setPlanetShown(null, false);
   const preservedView = isInitialOpen ? null : getCurrentViewState();
   let targetView = preservedView;
-  // When arriving via an arrow, face away from the return arrow (into the room) if one exists.
   if (opts && opts.viaArrowFrom !== undefined && Array.isArray(p.links)) {
     const back = p.links.find(l => l.to === opts.viaArrowFrom);
     if (back) {
@@ -1753,7 +2038,6 @@ async function openViewer(id, opts) {
   setViewerStatus(t('loading'), false);
   try {
     const dataUri = await loadViewScript(p);
-    // Abort if the modal was closed or a newer navigation started.
     if (!isViewerOpen() || seq !== viewerLoadSeq) return;
 
     if (!isInitialOpen) {
@@ -1799,6 +2083,7 @@ function closeViewer() {
   document.getElementById('viewer-back').hidden = true;
   document.getElementById('viewer-meta').textContent = '';
   document.getElementById('viewer-show-map').hidden = true;
+  setPlanetShown(null, false);
 }
 
 function setLang(lang) {
@@ -1813,6 +2098,7 @@ function setLang(lang) {
   if (viewerId !== null) {
     const p = findPano(viewerId);
     renderViewerInfo(p);
+    if (document.getElementById('labels-btn')) renderLabelsButton(p);
     updateMiniMapToggle();
     renderBottomStrip(p);
     for (const btn of document.querySelectorAll('.note-hotspot-close')) {
@@ -1840,7 +2126,6 @@ document.getElementById('viewer-minimap-toggle').onclick = (e) => {
   updateMiniMap(findPano(viewerId));
 };
 
-// Keep mini-map and nearby strip interactions isolated from Pannellum and backdrop clicks.
 const miniMapWrapEl = document.getElementById('viewer-minimap');
 if (window.L && L.DomEvent) {
   L.DomEvent.disableClickPropagation(miniMapWrapEl);
@@ -1854,14 +2139,12 @@ document.getElementById('viewer-pano').addEventListener('pointerdown', () => {
   if (!viewerIsLoading) clearViewerStatus();
 });
 
-// Close any open note bubble on tap/click outside without blocking panorama dragging.
 document.getElementById('viewer-overlay').addEventListener('pointerdown', (e) => {
   if (openNoteId !== null && !(e.target && e.target.closest && e.target.closest('.note-hotspot'))) {
     closeOpenNoteHotSpot();
   }
 });
 
-// Close only on a real click on the backdrop, not after dragging outside from inside the viewer.
 let viewerDownOnBackdrop = false;
 document.getElementById('viewer-overlay').addEventListener('mousedown', (e) => {
   viewerDownOnBackdrop = e.target.id === 'viewer-overlay';
