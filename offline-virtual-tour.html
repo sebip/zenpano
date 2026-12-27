@@ -75,7 +75,7 @@
     "name": "Sebastian Pintea"
   },
   "datePublished": "2026-12-21",
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-27",
   "mainEntityOfPage": "https://sebip.github.io/zenpano/offline-virtual-tour.html"
 }
 </script>
@@ -116,7 +116,7 @@
 
  <div>
   <h1>Make a 360° virtual tour without a subscription: an offline package to share</h1>
-  <p class="byline">By Sebastian Pintea · Updated 21 December 2026 · 5 min read</p>
+  <p class="byline">By Sebastian Pintea · Updated 27 December 2026 · 5 min read</p>
   <p class="lede">When you shoot a house, site or venue with a 360° camera or drone, paying a monthly hosting fee per tour adds up quickly — and if a subscription ends, the link dies. <a href="indexer.html">zenpano indexer</a> lets you link panoramas, add texts and floor plans locally on Windows, then export a standalone HTML <code>.zip</code> package your client keeps and opens in any browser.</p>
  </div>
 
@@ -141,9 +141,9 @@
    <li><b>Do the same in the other panoramas,</b> then click through the labels to check that you can reach every panorama and come back. A panorama holds up to 12 labels that open others.</li>
   </ol>
   <p><b>Outdoors, with GPS in the files,</b> you do not have to find every place yourself. Click <b>Match with the map</b>, choose something you recognise both in the picture and on the satellite map (a crossroads, a large roof, the corner of a lake), click it in the picture, then on the map. The labels of the other panoramas are placed for you, and you can drag any of them.</p>
-  <p>Every edit is stored in the indexer's own folder next to <code>zenpano-indexer.exe</code>; your original JPEG files stay untouched. A label can also be shown as a small arrow, as in the picture below.</p>
+  <p>Every edit is stored in the indexer's own folder next to <code>zenpano-indexer.exe</code>; your original JPEG files stay untouched. A label can also be shown as a small arrow, with its name only on hover.</p>
   <figure>
-   <img class="shot" src="img/indexer/tour-lake.jpg" width="1280" height="799" loading="lazy" alt="Outdoor tour from drone 360 spheres: a lake shore panorama with a navigation arrow over the water leading to the next spot, named Bay">
+   <img class="shot" src="img/indexer/tour-lake.jpg" width="1280" height="799" loading="lazy" alt="Outdoor tour from drone 360 spheres: a lake shore panorama with a label at the waterline that leads to the next spot, named Bay">
    <figcaption class="cap">Tours work outdoors too: three drone spheres around a lake</figcaption>
   </figure>
  </section>
@@ -167,7 +167,7 @@
    <li>Check the orientation cone: as you pan inside the 360° view, an amber cone turns on the plan in real time. It aligns automatically (<b>from arrows</b>) whenever that room has a label to another room placed on the same plan. If a room has no label to another room on the plan, click <b>Align</b>, rotate the panorama toward a clear landmark such as a door or window, and click that same landmark on the plan.</li>
   </ol>
   <figure>
-   <img class="shot" src="img/indexer/tour.jpg" width="1600" height="1000" loading="lazy" alt="360 viewer with navigation arrows and an info note on the left, and the floor plan panel with room dots and an orientation cone on the right">
+   <img class="shot" src="img/indexer/tour.jpg" width="1600" height="1000" loading="lazy" alt="360 viewer with a label to the entrance hall and a text label on the left, and the floor plan with the photo of each room and an orientation cone on the right">
    <figcaption class="cap">Placing rooms on a floor plan with automatic or landmark-aligned orientation cones</figcaption>
   </figure>
  </section>
@@ -183,7 +183,7 @@
   <p>The <code>.zip</code> contains a self-contained <code>index.html</code> viewer, thumbnails, 360° views bundled so they open straight from disk in modern browsers, your floor plans, names, labels and texts. The folders on your disk are not included, but the location, date, altitude and file name of each panorama are, so leave out any place that should stay private.</p>
   <p>Send the <code>.zip</code> to your client: they unzip it and open <code>index.html</code> directly in any browser with no indexer, no server and no account, or you upload the unzipped folder to your own web hosting. Whoever gets it, a client or a friend, needs no software at all: the tour works in any modern browser on Windows, macOS, Linux, Android, iPhone and iPad. The tour displays floor plan and/or map tabs, a collapsible corner mini-plan or minimap, a bottom <b>Rooms</b> strip (or <b>Nearby</b> within 5 km for outdoor sets with GPS), a <b>Back</b> button after stepping through labels, and an EN/RO language switcher. You can inspect a real exported package in <a href="demo-tour/index.html" target="_blank" rel="noopener">the live demo tour</a>.</p>
   <figure>
-   <img class="shot" src="img/indexer/pack.jpg" width="1600" height="1000" loading="lazy" alt="Exported client package opened in a browser showing a room panorama with info notes, a corner mini-plan with orientation cone and the bottom Rooms strip">
+   <img class="shot" src="img/indexer/pack.jpg" width="1600" height="1000" loading="lazy" alt="Exported client package opened in a browser showing a room panorama with text labels, a corner mini-plan with orientation cone and the bottom strip of places">
    <figcaption class="cap">The exported client package open in a browser: no server or account required</figcaption>
   </figure>
  </section>
